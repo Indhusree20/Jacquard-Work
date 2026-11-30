@@ -10,6 +10,14 @@ export const authApi = {
     return res.data;
   },
 
+  googleAuth: async (payload: { credential?: string; token?: string; role?: string; districtId?: string; district?: string; [key: string]: any }) => {
+    const res = await apiClient.post<{ success: boolean; message?: string; data: { token: string; user: IUser } }>(
+      '/auth/google',
+      payload
+    );
+    return res.data;
+  },
+
   register: async (formData: any) => {
     const res = await apiClient.post<{ success: boolean; data: { token: string; user: IUser } }>(
       '/auth/register',
@@ -31,3 +39,4 @@ export const authApi = {
     return res.data;
   }
 };
+

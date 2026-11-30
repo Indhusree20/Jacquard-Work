@@ -34,37 +34,37 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       'group relative inline-flex items-center justify-center font-bold tracking-tight rounded-xl transition-all duration-200 select-none focus:outline-hidden focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none active:scale-[0.985] cursor-pointer';
 
     const variants = {
-      // Primary: Deep Handloom Indigo with subtle warp sheen & elevation
+      // Primary: Vibrant Royal Indigo to Violet with glow & elevation
       primary:
-        'bg-gradient-to-b from-indigo-900 to-indigo-950 text-white shadow-craft-sm hover:shadow-craft hover:from-indigo-850 hover:to-indigo-900 focus:ring-indigo-700/40 border border-indigo-800/80 hover:-translate-y-0.5 active:translate-y-0',
+        'bg-gradient-to-r from-indigo-700 via-indigo-800 to-indigo-950 dark:from-indigo-600 dark:via-indigo-700 dark:to-violet-800 text-white shadow-craft-sm hover:shadow-craft dark:shadow-indigo-500/25 hover:dark:shadow-indigo-500/40 border border-indigo-700/80 dark:border-indigo-500/50 hover:-translate-y-0.5 active:translate-y-0 focus:ring-indigo-600/40',
       
-      // Secondary: Warm Ochre Craft Accent
+      // Secondary: Warm Vibrant Amber Gold
       secondary:
-        'bg-gradient-to-b from-amber-500 to-amber-600 text-slate-950 shadow-craft-sm hover:shadow-craft hover:from-amber-400 hover:to-amber-500 focus:ring-amber-500/40 border border-amber-600/40 hover:-translate-y-0.5 active:translate-y-0',
+        'bg-gradient-to-r from-amber-500 to-amber-600 dark:from-amber-400 dark:to-amber-500 text-slate-950 shadow-craft-sm hover:shadow-craft dark:shadow-amber-500/25 hover:dark:shadow-amber-500/40 border border-amber-600/40 dark:border-amber-400/50 hover:-translate-y-0.5 active:translate-y-0 focus:ring-amber-500/40 font-extrabold',
       
-      // Outline: Clean White with Natural Textile Stone Border
+      // Outline: Clean White / Dark Slate with Natural Textile Stone Border
       outline:
-        'bg-white hover:bg-stone-50 text-slate-800 border border-stone-200 shadow-craft-xs hover:shadow-craft-sm hover:border-stone-300 focus:ring-indigo-500/20 hover:-translate-y-0.5 active:translate-y-0',
+        'bg-white dark:bg-slate-900 hover:bg-stone-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-stone-200 dark:border-slate-700 shadow-craft-xs hover:shadow-craft-sm hover:border-stone-300 dark:hover:border-slate-600 focus:ring-indigo-500/20 hover:-translate-y-0.5 active:translate-y-0',
       
-      // Ghost: Light interactive
+      // Ghost: Interactive transparent
       ghost:
-        'text-slate-700 hover:bg-stone-100/80 hover:text-slate-900 focus:ring-stone-400/30 border border-transparent',
+        'text-slate-700 dark:text-slate-200 hover:bg-stone-100/80 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white focus:ring-stone-400/30 border border-transparent',
       
-      // Success: Natural Leaf Emerald
+      // Success: Vibrant Leaf Emerald
       success:
-        'bg-gradient-to-b from-emerald-600 to-emerald-700 text-white shadow-craft-sm hover:shadow-craft hover:from-emerald-500 hover:to-emerald-600 focus:ring-emerald-600/40 border border-emerald-600/60 hover:-translate-y-0.5 active:translate-y-0',
+        'bg-gradient-to-r from-emerald-600 to-teal-700 dark:from-emerald-500 dark:to-teal-600 text-white shadow-craft-sm hover:shadow-craft dark:shadow-emerald-500/25 border border-emerald-600/60 dark:border-emerald-500/50 hover:-translate-y-0.5 active:translate-y-0 focus:ring-emerald-600/40',
       
-      // Danger: Natural Madder Red
+      // Danger: Vibrant Madder Red
       danger:
-        'bg-gradient-to-b from-red-600 to-red-700 text-white shadow-craft-sm hover:shadow-craft hover:from-red-500 hover:to-red-600 focus:ring-red-600/40 border border-red-600/60 hover:-translate-y-0.5 active:translate-y-0',
+        'bg-gradient-to-r from-red-600 to-rose-700 dark:from-red-500 dark:to-rose-600 text-white shadow-craft-sm hover:shadow-craft dark:shadow-red-500/25 border border-red-600/60 dark:border-red-500/50 hover:-translate-y-0.5 active:translate-y-0 focus:ring-red-600/40',
       
       // Warning: Soft Alert Ochre
       warning:
-        'bg-gradient-to-b from-amber-600 to-amber-700 text-white shadow-craft-sm hover:shadow-craft hover:from-amber-500 hover:to-amber-600 focus:ring-amber-600/40 border border-amber-600/60 hover:-translate-y-0.5 active:translate-y-0',
+        'bg-gradient-to-r from-amber-600 to-amber-700 dark:from-amber-500 dark:to-amber-600 text-white shadow-craft-sm hover:shadow-craft dark:shadow-amber-500/25 border border-amber-600/60 dark:border-amber-500/50 hover:-translate-y-0.5 active:translate-y-0 focus:ring-amber-600/40',
       
-      // Accent: Warm Golden Sand
+      // Accent: Warm Golden Sand / Dark Amber Pill
       accent:
-        'bg-amber-100 hover:bg-amber-200/80 text-amber-950 border border-amber-300/80 shadow-craft-xs hover:shadow-craft-sm focus:ring-amber-500/30 hover:-translate-y-0.5 active:translate-y-0'
+        'bg-amber-100 dark:bg-amber-950/60 hover:bg-amber-200/80 dark:hover:bg-amber-900/60 text-amber-950 dark:text-amber-200 border border-amber-300/80 dark:border-amber-700/60 shadow-craft-xs hover:shadow-craft-sm focus:ring-amber-500/30 hover:-translate-y-0.5 active:translate-y-0'
     };
 
     const sizes = {

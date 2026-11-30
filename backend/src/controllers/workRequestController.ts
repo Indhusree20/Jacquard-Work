@@ -26,6 +26,7 @@ const requestItemSchema = z.object({
 const createWorkRequestSchema = z.object({
   serviceId: z.string().optional(),
   workTypeId: z.string().optional(),
+  preferredMasterId: z.string().optional(),
   selectedOptions: z.record(z.any()).default({}),
   items: z.array(requestItemSchema).optional(),
   quantity: z.preprocess((val) => Number(val), z.number().min(1).default(1)),
@@ -200,6 +201,33 @@ export const createWorkRequest = async (
       }
     }
 
+    let preferredMasterDoc: any = null;
+    if (validated.preferredMasterId) {
+      preferredMasterDoc = await User.findOne({
+        _id: validated.preferredMasterId,
+        role: 'JACQUARD_WORKER',
+        status: 'ACTIVE'
+      });
+      if (!preferredMasterDoc) {
+        res.status(400).json({
+          success: false,
+          message: 'The selected Preferred Master is inactive or does not exist.'
+        });
+        return;
+      }
+      if (
+        preferredMasterDoc.location?.district &&
+        validated.location?.district &&
+        preferredMasterDoc.location.district.trim().toLowerCase() !== validated.location.district.trim().toLowerCase()
+      ) {
+        res.status(400).json({
+          success: false,
+          message: `Selected Preferred Master serves ${preferredMasterDoc.location.district} and is not available in ${validated.location.district}.`
+        });
+        return;
+      }
+    }
+
     const requestId = await generateRequestId();
     const primaryDateStr = validated.preferredDate1 || validated.requiredDate || new Date().toISOString();
     const primaryDate = new Date(primaryDateStr);
@@ -222,6 +250,16 @@ export const createWorkRequest = async (
       preferredTime: validated.preferredTime,
       location: validated.location,
       status: 'REQUESTED',
+      preferredWorkerId: preferredMasterDoc ? preferredMasterDoc._id : undefined,
+      preferredStatus: preferredMasterDoc ? 'PENDING' : 'NONE',
+      assignmentHistory: preferredMasterDoc ? [
+        {
+          workerId: preferredMasterDoc._id,
+          action: 'PREFERRED_REQUEST',
+          timestamp: new Date(),
+          note: `Weaver preferred Master ${preferredMasterDoc.name} on submission`
+        }
+      ] : [],
       paymentStatus: 'UNPAID',
       paidAmount: 0,
       estimatedAmount: calculatedAmount,
@@ -234,43 +272,87 @@ export const createWorkRequest = async (
       previousStatus: 'NONE',
       newStatus: 'REQUESTED',
       changedBy: req.user._id,
-      note: 'Work request submitted with fixed admin-configured price snapshot.'
+      note: preferredMasterDoc
+        ? `Work request submitted with Preferred Master request directed to ${preferredMasterDoc.name}.`
+        : 'Work request submitted with fixed admin-configured price snapshot.'
     });
 
     await recordAuditLog(req, 'CREATE_WORK_REQUEST', 'WorkRequest', workRequest._id.toString(), {
       requestId,
       totalAmount: calculatedAmount,
       pricingVersion: pricingSnapshot?.pricingVersion,
-      itemsCount: calculatedItems.length
+      itemsCount: calculatedItems.length,
+      preferredMasterId: preferredMasterDoc?._id
     });
 
-    // 1. In-app notifications & socket events for eligible Jacquard Masters in the district
+    // Notifications & Socket events
     try {
-      const eligibleMasters = await User.find({
-        role: 'JACQUARD_WORKER',
-        status: 'ACTIVE',
-        $or: [
-          { 'location.district': workRequest.location.district },
-          { 'location.district': { $exists: false } },
-          { 'location.district': '' }
-        ]
-      }).select('_id');
+      if (preferredMasterDoc) {
+        // Direct notification ONLY to the preferred Master
+        await Notification.create({
+          userId: preferredMasterDoc._id,
+          title: {
+            en: 'Direct Work Request from Weaver',
+            ta: 'நெசவாளர் உங்களை நேரடியாக தேர்வு செய்துள்ளார்'
+          },
+          message: {
+            en: `A Weaver has specifically requested you for Work Request ${workRequest.requestId} in ${workRequest.location.district}. Base amount: ₹${calculatedAmount}.`,
+            ta: `நெசவாளர் உங்களை நேரடியாக பணி கோரிக்கை ${workRequest.requestId}-க்கு (${workRequest.location.district}) தேர்வு செய்துள்ளார். அடிப்படை தொகை: ₹${calculatedAmount}.`
+          },
+          type: 'WORK_REQUEST_SUBMITTED',
+          read: false,
+          link: `/worker/requests/${workRequest._id}`,
+          metadata: { requestId: workRequest.requestId, district: workRequest.location.district, isPreferred: true }
+        });
 
-      const masterNotifications = eligibleMasters.map((master) => ({
-        userId: master._id,
-        title: {
-          en: 'New Jacquard Work Request',
-          ta: 'புதிய ஜாக்கார்ட் பணி கோரிக்கை'
-        },
-        message: {
-          en: `New work request ${workRequest.requestId} submitted for ${workRequest.location.district}. Base amount ₹${calculatedAmount}.`,
-          ta: `${workRequest.location.district} மாவட்டத்திற்கு புதிய பணி கோரிக்கை ${workRequest.requestId} வந்துள்ளது. அடிப்படை தொகை ₹${calculatedAmount}.`
-        },
-        type: 'WORK_REQUEST_SUBMITTED' as const,
-        read: false,
-        link: `/worker/requests/${workRequest._id}`,
-        metadata: { requestId: workRequest.requestId, district: workRequest.location.district }
-      }));
+        // Direct realtime event to preferred Master
+        SocketService.emitToUser(preferredMasterDoc._id.toString(), 'NEW_WORK_REQUEST', {
+          requestId: workRequest.requestId,
+          district: workRequest.location.district,
+          quantity: workRequest.quantity,
+          totalAmount: calculatedAmount,
+          isPreferred: true
+        });
+      } else {
+        // General broadcast to all eligible Jacquard Masters in the district
+        const eligibleMasters = await User.find({
+          role: 'JACQUARD_WORKER',
+          status: 'ACTIVE',
+          $or: [
+            { 'location.district': workRequest.location.district },
+            { 'location.district': { $exists: false } },
+            { 'location.district': '' }
+          ]
+        }).select('_id');
+
+        const masterNotifications = eligibleMasters.map((master) => ({
+          userId: master._id,
+          title: {
+            en: 'New Jacquard Work Request',
+            ta: 'புதிய ஜாக்கார்ட் பணி கோரிக்கை'
+          },
+          message: {
+            en: `New work request ${workRequest.requestId} submitted for ${workRequest.location.district}. Base amount ₹${calculatedAmount}.`,
+            ta: `${workRequest.location.district} மாவட்டத்திற்கு புதிய பணி கோரிக்கை ${workRequest.requestId} வந்துள்ளது. அடிப்படை தொகை ₹${calculatedAmount}.`
+          },
+          type: 'WORK_REQUEST_SUBMITTED' as const,
+          read: false,
+          link: `/worker/requests/${workRequest._id}`,
+          metadata: { requestId: workRequest.requestId, district: workRequest.location.district }
+        }));
+
+        if (masterNotifications.length > 0) {
+          await Notification.insertMany(masterNotifications);
+        }
+
+        // Broadcast realtime event to all Jacquard workers
+        SocketService.emitToRole('JACQUARD_WORKER', 'NEW_WORK_REQUEST', {
+          requestId: workRequest.requestId,
+          district: workRequest.location.district,
+          quantity: workRequest.quantity,
+          totalAmount: calculatedAmount
+        });
+      }
 
       // In-app notifications for Admins
       const adminUsers = await User.find({
@@ -281,33 +363,30 @@ export const createWorkRequest = async (
       const adminNotifications = adminUsers.map((admin) => ({
         userId: admin._id,
         title: {
-          en: 'New Work Request Received',
-          ta: 'புதிய வேலை கோரிக்கை பெறப்பட்டது'
+          en: preferredMasterDoc ? 'Preferred Work Request Submitted' : 'New Work Request Received',
+          ta: preferredMasterDoc ? 'விருப்ப ஆசாரி பணி கோரிக்கை பதிவு செய்யப்பட்டது' : 'புதிய வேலை கோரிக்கை பெறப்பட்டது'
         },
         message: {
-          en: `${workRequest.requestId} has been submitted by a Weaver and is awaiting Master review.`,
-          ta: `நெசவாளர் புதிய பணி கோரிக்கை ${workRequest.requestId} சமர்ப்பித்துள்ளார். ஆசாரி ஆய்வில் உள்ளது.`
+          en: preferredMasterDoc
+            ? `${workRequest.requestId} submitted by Weaver specifically requesting Master ${preferredMasterDoc.name}.`
+            : `${workRequest.requestId} has been submitted by a Weaver and is awaiting Master review.`,
+          ta: preferredMasterDoc
+            ? `நெசவாளர் பணி கோரிக்கை ${workRequest.requestId}-ஐ ஆசாரி ${preferredMasterDoc.name}-க்கு நேரடியாக அனுப்பியுள்ளார்.`
+            : `நெசவாளர் புதிய பணி கோரிக்கை ${workRequest.requestId} சமர்ப்பித்துள்ளார். ஆசாரி ஆய்வில் உள்ளது.`
         },
         type: 'WORK_REQUEST_SUBMITTED' as const,
         read: false,
         link: `/admin/jobs-quotes`,
-        metadata: { requestId: workRequest.requestId, district: workRequest.location.district }
+        metadata: { requestId: workRequest.requestId, district: workRequest.location.district, preferredMaster: preferredMasterDoc?.name }
       }));
 
-      if (masterNotifications.length > 0 || adminNotifications.length > 0) {
-        await Notification.insertMany([...masterNotifications, ...adminNotifications]);
+      if (adminNotifications.length > 0) {
+        await Notification.insertMany(adminNotifications);
       }
     } catch (notifErr) {
       console.error('Non-blocking error creating work request notifications:', notifErr);
     }
 
-    // Broadcast realtime event to Jacquard workers and Admins
-    SocketService.emitToRole('JACQUARD_WORKER', 'NEW_WORK_REQUEST', {
-      requestId: workRequest.requestId,
-      district: workRequest.location.district,
-      quantity: workRequest.quantity,
-      totalAmount: calculatedAmount
-    });
     SocketService.emitToRole('ADMIN', 'NEW_WORK_REQUEST', {
       requestId: workRequest.requestId,
       district: workRequest.location.district,
@@ -353,6 +432,20 @@ export const getWorkRequests = async (
         query.assignedWorkerId = req.user._id;
       } else if (req.query.scope === 'available') {
         query.status = { $in: ['REQUESTED', 'UNDER_REVIEW', 'QUOTED'] };
+        // Master must not be in excludedWorkerIds
+        query.excludedWorkerIds = { $ne: req.user._id };
+        // Available only if:
+        // 1. Regular request (preferredStatus is NONE or unset)
+        // 2. Released request (weaver allowed all masters after decline)
+        // 3. Pending direct request for THIS specific worker
+        query.$and = query.$and || [];
+        query.$and.push({
+          $or: [
+            { preferredStatus: { $in: ['NONE', undefined, null] } },
+            { preferredStatus: 'RELEASED' },
+            { preferredStatus: 'PENDING', preferredWorkerId: req.user._id }
+          ]
+        });
       }
     }
 
@@ -374,6 +467,7 @@ export const getWorkRequests = async (
       WorkRequest.find(query)
         .populate('weaverId', 'name email phone businessName location avatar')
         .populate('assignedWorkerId', 'name email phone experienceYears avatar')
+        .populate('preferredWorkerId', 'name email phone experienceYears avatar specialization location')
         .populate('serviceId')
         .populate('workTypeId')
         .sort({ createdAt: -1 })
@@ -407,6 +501,8 @@ export const getWorkRequestById = async (
     const workRequest = await WorkRequest.findById(id)
       .populate('weaverId', 'name email phone businessName location avatar')
       .populate('assignedWorkerId', 'name email phone experienceYears avatar specialization')
+      .populate('preferredWorkerId', 'name email phone experienceYears avatar specialization location isAvailable')
+      .populate('assignmentHistory.workerId', 'name email phone avatar role')
       .populate('serviceId')
       .populate('workTypeId');
 
@@ -421,6 +517,29 @@ export const getWorkRequestById = async (
     ) {
       res.status(403).json({ success: false, message: 'Unauthorized access to this work request.' });
       return;
+    }
+
+    // Jacquard Worker Security:
+    if (req.user?.role === 'JACQUARD_WORKER') {
+      const isAssigned = workRequest.assignedWorkerId && workRequest.assignedWorkerId._id.toString() === req.user._id.toString();
+      const isPreferred = workRequest.preferredWorkerId && workRequest.preferredWorkerId._id.toString() === req.user._id.toString();
+      const isExcluded = workRequest.excludedWorkerIds?.some((wId) => wId.toString() === req.user!._id.toString());
+
+      if (workRequest.preferredStatus === 'PENDING' && !isPreferred) {
+        res.status(403).json({
+          success: false,
+          message: 'This work request is exclusively reserved for the preferred master.'
+        });
+        return;
+      }
+
+      if (isExcluded && !isAssigned) {
+        res.status(403).json({
+          success: false,
+          message: 'You have previously declined this work request.'
+        });
+        return;
+      }
     }
 
     let quotes: any[] = [];
@@ -757,6 +876,27 @@ export const masterAcceptAndSetFinalCharges = async (
       return;
     }
 
+    // Security check: If request has preferred master in pending state, only that master can accept
+    if (
+      workRequest.preferredStatus === 'PENDING' &&
+      workRequest.preferredWorkerId &&
+      workRequest.preferredWorkerId.toString() !== req.user._id.toString()
+    ) {
+      res.status(403).json({
+        success: false,
+        message: 'This work request was specifically directed to a preferred master.'
+      });
+      return;
+    }
+
+    if (workRequest.excludedWorkerIds?.some((wId) => wId.toString() === req.user!._id.toString())) {
+      res.status(403).json({
+        success: false,
+        message: 'You have previously declined this work request and cannot accept it.'
+      });
+      return;
+    }
+
     // Authoritative backend calculation
     const baseServiceAmount = workRequest.estimatedAmount || workRequest.pricingSnapshot?.totalAmount || 0;
     const petrolAllowance = Math.max(0, validated.petrolAllowance);
@@ -783,6 +923,18 @@ export const masterAcceptAndSetFinalCharges = async (
     workRequest.approvalDeadline = approvalDeadline;
     workRequest.finalAmount = calculatedFinalAmount;
     workRequest.status = 'FINAL_CHARGES_PENDING_USER';
+
+    if (workRequest.preferredStatus === 'PENDING') {
+      workRequest.preferredStatus = 'ACCEPTED';
+    }
+
+    workRequest.assignmentHistory = workRequest.assignmentHistory || [];
+    workRequest.assignmentHistory.push({
+      workerId: req.user._id,
+      action: 'ACCEPTED',
+      timestamp: new Date(),
+      note: `Master ${req.user.name} accepted request and configured charges (Petrol: ₹${petrolAllowance}, Viluthu: ₹${viluthuCharge})`
+    });
 
     workRequest.finalChargeSnapshot = {
       baseServiceAmount,
@@ -1073,6 +1225,285 @@ export const checkAndExpirePendingConfirmations = async (
       success: true,
       message: `Processed ${expiredCount} expired work request confirmations.`,
       data: { expiredCount }
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * Industry-grade: Get list of eligible Masters for a work request based on district & availability
+ */
+export const getEligibleMasters = async (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const { district, serviceId } = req.query;
+
+    const query: any = {
+      role: 'JACQUARD_WORKER',
+      status: 'ACTIVE',
+      isAvailable: { $ne: false }
+    };
+
+    if (district && typeof district === 'string' && district.trim()) {
+      const cleanDistrict = district.trim();
+      query.$or = [
+        { 'location.district': { $regex: new RegExp(`^${cleanDistrict}$`, 'i') } },
+        { 'location.district': { $exists: false } },
+        { 'location.district': '' },
+        { 'location.district': null }
+      ];
+    }
+
+    const masters = await User.find(query)
+      .select('_id name phone experienceYears specialization avatar location isAvailable businessName')
+      .sort({ experienceYears: -1, name: 1 });
+
+    res.status(200).json({
+      success: true,
+      data: { masters }
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * Industry-grade: Master Declines a Work Request (Preferred or Open)
+ */
+export const masterDeclineWorkRequest = async (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    if (!req.user || req.user.role !== 'JACQUARD_WORKER') {
+      res.status(403).json({ success: false, message: 'Only Jacquard Masters can decline work requests.' });
+      return;
+    }
+
+    const { id } = req.params;
+    const { reason } = req.body;
+
+    const workRequest = await WorkRequest.findById(id).populate('weaverId', 'name email phone preferredLanguage');
+    if (!workRequest) {
+      res.status(404).json({ success: false, message: 'Work request not found.' });
+      return;
+    }
+
+    if (workRequest.status !== 'REQUESTED' && workRequest.status !== 'UNDER_REVIEW') {
+      res.status(400).json({
+        success: false,
+        message: `Cannot decline a request that is currently in ${workRequest.status} status.`
+      });
+      return;
+    }
+
+    if (
+      workRequest.preferredWorkerId &&
+      workRequest.preferredWorkerId.toString() !== req.user._id.toString()
+    ) {
+      res.status(403).json({
+        success: false,
+        message: 'You are not the designated preferred master for this request.'
+      });
+      return;
+    }
+
+    workRequest.preferredStatus = 'DECLINED';
+    workRequest.preferredDeclinedAt = new Date();
+    workRequest.preferredDeclinedReason = reason || 'Master is unable to accept the request at this time.';
+
+    // Add worker to excludedWorkerIds to prevent receiving broadcast notifications
+    workRequest.excludedWorkerIds = workRequest.excludedWorkerIds || [];
+    if (!workRequest.excludedWorkerIds.some((wId) => wId.toString() === req.user!._id.toString())) {
+      workRequest.excludedWorkerIds.push(req.user._id);
+    }
+
+    // Add to assignment history
+    workRequest.assignmentHistory = workRequest.assignmentHistory || [];
+    workRequest.assignmentHistory.push({
+      workerId: req.user._id,
+      action: 'DECLINED',
+      timestamp: new Date(),
+      note: reason || `Master ${req.user.name} declined the preferred request.`
+    });
+
+    await workRequest.save();
+
+    // Log status history
+    await JobStatusHistory.create({
+      requestId: workRequest._id,
+      previousStatus: workRequest.status,
+      newStatus: workRequest.status,
+      changedBy: req.user._id,
+      note: `Preferred Master ${req.user.name} declined request: "${reason || 'Unavailable'}". Request awaiting Weaver action to release to other masters.`
+    });
+
+    await recordAuditLog(req, 'PREFERRED_MASTER_DECLINED', 'WorkRequest', id, {
+      requestId: workRequest.requestId,
+      masterId: req.user._id,
+      reason
+    });
+
+    // Notify Weaver
+    const weaver = workRequest.weaverId as any;
+    if (weaver) {
+      await Notification.create({
+        userId: weaver._id,
+        title: {
+          en: 'Preferred Master Declined Work Request',
+          ta: 'விருப்ப ஆசாரி கோரிக்கையை ஏற்க இயலவில்லை'
+        },
+        message: {
+          en: `Your preferred Master, ${req.user.name}, is unable to accept Work Request ${workRequest.requestId}. You can now allow other eligible Masters to accept.`,
+          ta: `உங்கள் விருப்ப ஆசாரி (${req.user.name}) பணி கோரிக்கை ${workRequest.requestId}-ஐ ஏற்க இயலவில்லை. மற்ற ஆசாரிகள் ஏற்க நீங்கள் அனுமதிக்கலாம்.`
+        },
+        type: 'WORK_REQUEST',
+        link: `/weaver/requests/${workRequest._id}`,
+        metadata: {
+          requestId: workRequest.requestId,
+          preferredMasterId: req.user._id,
+          preferredMasterName: req.user.name,
+          reason
+        }
+      });
+
+      SocketService.emitToUser(weaver._id.toString(), 'PREFERRED_MASTER_DECLINED', {
+        requestId: workRequest.requestId,
+        workRequestId: workRequest._id,
+        masterName: req.user.name,
+        reason
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: 'Work request declined successfully. Weaver has been notified.',
+      data: { workRequest }
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * Industry-grade: Weaver releases declined preferred request to all eligible masters in district
+ */
+export const allowOtherMasters = async (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    if (!req.user || req.user.role !== 'WEAVER') {
+      res.status(403).json({ success: false, message: 'Only weavers can release work requests to other masters.' });
+      return;
+    }
+
+    const { id } = req.params;
+    const workRequest = await WorkRequest.findById(id).populate('preferredWorkerId', 'name email');
+    if (!workRequest) {
+      res.status(404).json({ success: false, message: 'Work request not found.' });
+      return;
+    }
+
+    if (workRequest.weaverId.toString() !== req.user._id.toString()) {
+      res.status(403).json({ success: false, message: 'Unauthorized. You do not own this work request.' });
+      return;
+    }
+
+    if (workRequest.status !== 'REQUESTED' && workRequest.status !== 'UNDER_REVIEW') {
+      res.status(400).json({
+        success: false,
+        message: `Cannot release request in ${workRequest.status} status.`
+      });
+      return;
+    }
+
+    if (workRequest.preferredStatus !== 'DECLINED') {
+      res.status(400).json({
+        success: false,
+        message: 'This work request has not been declined by a preferred master.'
+      });
+      return;
+    }
+
+    workRequest.preferredStatus = 'RELEASED';
+    workRequest.assignmentHistory = workRequest.assignmentHistory || [];
+    workRequest.assignmentHistory.push({
+      action: 'RELEASED_TO_ALL',
+      timestamp: new Date(),
+      note: 'Weaver released request to all eligible masters after preferred master declined.'
+    });
+
+    await workRequest.save();
+
+    // Log status history
+    await JobStatusHistory.create({
+      requestId: workRequest._id,
+      previousStatus: workRequest.status,
+      newStatus: workRequest.status,
+      changedBy: req.user._id,
+      note: `Weaver acknowledged rejection and allowed other eligible masters in ${workRequest.location.district} to accept request.`
+    });
+
+    await recordAuditLog(req, 'RELEASE_TO_OTHER_MASTERS', 'WorkRequest', id, {
+      requestId: workRequest.requestId
+    });
+
+    // Notify all eligible masters in district EXCLUDING excludedWorkerIds
+    try {
+      const eligibleMasters = await User.find({
+        role: 'JACQUARD_WORKER',
+        status: 'ACTIVE',
+        isAvailable: { $ne: false },
+        _id: { $nin: workRequest.excludedWorkerIds || [] },
+        $or: [
+          { 'location.district': workRequest.location.district },
+          { 'location.district': { $exists: false } },
+          { 'location.district': '' }
+        ]
+      }).select('_id');
+
+      const masterNotifications = eligibleMasters.map((master) => ({
+        userId: master._id,
+        title: {
+          en: 'New Jacquard Work Request Available',
+          ta: 'புதிய ஜாக்கார்ட் பணி கோரிக்கை உள்ளது'
+        },
+        message: {
+          en: `New work request ${workRequest.requestId} is now available in ${workRequest.location.district}. Base amount: ₹${workRequest.estimatedAmount || 0}.`,
+          ta: `${workRequest.location.district} மாவட்டத்தில் பணி கோரிக்கை ${workRequest.requestId} ஏற்க தயாராக உள்ளது. அடிப்படை தொகை: ₹${workRequest.estimatedAmount || 0}.`
+        },
+        type: 'WORK_REQUEST_SUBMITTED' as const,
+        read: false,
+        link: `/worker/requests/${workRequest._id}`,
+        metadata: { requestId: workRequest.requestId, district: workRequest.location.district }
+      }));
+
+      if (masterNotifications.length > 0) {
+        await Notification.insertMany(masterNotifications);
+      }
+
+      // Broadcast realtime event to all Jacquard workers
+      SocketService.emitToRole('JACQUARD_WORKER', 'NEW_WORK_REQUEST', {
+        requestId: workRequest.requestId,
+        district: workRequest.location.district,
+        quantity: workRequest.quantity,
+        totalAmount: workRequest.estimatedAmount || 0
+      });
+    } catch (notifErr) {
+      console.error('Non-blocking error creating broadcast notifications:', notifErr);
+    }
+
+    res.status(200).json({
+      success: true,
+      message: 'Work request is now available for all eligible masters.',
+      data: { workRequest }
     });
   } catch (error) {
     next(error);

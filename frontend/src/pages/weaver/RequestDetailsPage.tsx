@@ -24,7 +24,9 @@ import {
   ExternalLink,
   ShieldCheck,
   Briefcase,
-  AlertCircle
+  AlertCircle,
+  UserCheck,
+  Sparkles
 } from 'lucide-react';
 
 export const RequestDetailsPage: React.FC = () => {
@@ -37,6 +39,7 @@ export const RequestDetailsPage: React.FC = () => {
   const [history, setHistory] = useState<IJobStatusHistory[]>([]);
   const [job, setJob] = useState<IJob | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isReleasingToOthers, setIsReleasingToOthers] = useState(false);
 
   // Quote Action Modal
   const [selectedQuote, setSelectedQuote] = useState<IQuote | null>(null);
@@ -106,6 +109,21 @@ export const RequestDetailsPage: React.FC = () => {
     }
   };
 
+  const handleAllowOtherMasters = async () => {
+    if (!id) return;
+    setIsReleasingToOthers(true);
+    try {
+      const res = await workRequestApi.allowOtherMasters(id);
+      if (res.success) {
+        fetchDetails();
+      }
+    } catch (err: any) {
+      alert(err.response?.data?.message || 'Failed to release request to other masters.');
+    } finally {
+      setIsReleasingToOthers(false);
+    }
+  };
+
   if (isLoading) {
     return <div className="p-12 text-center text-xs text-slate-500">Loading details...</div>;
   }
@@ -136,6 +154,18 @@ export const RequestDetailsPage: React.FC = () => {
             <div className="flex items-center gap-2.5">
               <span className="font-mono text-xs font-bold text-slate-900">{request.requestId}</span>
               <Badge status={request.status} />
+              {request.preferredWorkerId && request.preferredStatus === 'PENDING' && (
+                <span className="inline-flex items-center gap-1 text-[11px] font-black text-indigo-900 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-md">
+                  <UserCheck className="w-3 h-3 text-indigo-700" />
+                  {language === 'ta' ? 'விருப்ப ஆசாரி ஆய்வு' : 'Preferred Master Review'}
+                </span>
+              )}
+              {request.preferredStatus === 'DECLINED' && (
+                <span className="inline-flex items-center gap-1 text-[11px] font-black text-rose-900 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-md">
+                  <AlertCircle className="w-3 h-3 text-rose-700" />
+                  {language === 'ta' ? 'விருப்ப ஆசாரி மறுப்பு' : 'Preferred Master Declined'}
+                </span>
+              )}
             </div>
             <h1 className="text-xl font-black text-slate-900 mt-1">
               {request.workTypeId?.name ? (request.workTypeId.name[language] || request.workTypeId.name.en) : 'Jacquard Service'}
@@ -163,6 +193,93 @@ export const RequestDetailsPage: React.FC = () => {
           <StatusTimeline currentStatus={request.status} history={history} />
         </CardContent>
       </Card>
+
+      {/* Case A: Preferred Master Declined Action Banner */}
+      {request.preferredStatus === 'DECLINED' && request.status === 'REQUESTED' && (
+        <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-amber-500/20 via-rose-500/10 to-amber-50/30 border border-amber-300 text-amber-950 shadow-craft flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <div className="space-y-2 flex-1">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-rose-900 bg-rose-100 border border-rose-200 px-3 py-0.5 rounded-full">
+                <AlertCircle className="w-3.5 h-3.5 text-rose-700" />
+                {language === 'ta' ? 'விருப்ப ஆசாரி ஏற்க இயலவில்லை' : 'Preferred Master Unavailable'}
+              </span>
+            </div>
+            <h3 className="text-base sm:text-lg font-black text-slate-900">
+              {language === 'ta'
+                ? `உங்கள் விருப்ப ஆசாரி (${request.preferredWorkerId?.name || 'ஆசாரி'}) இந்த வேலையை ஏற்க இயலவில்லை.`
+                : `Your preferred Master (${request.preferredWorkerId?.name || 'Master'}) is unable to accept this work request.`}
+            </h3>
+            {request.preferredDeclinedReason && (
+              <p className="text-xs text-slate-700 italic bg-white/80 p-2.5 rounded-xl border border-amber-200/80 max-w-xl font-medium">
+                <span className="font-bold not-italic text-slate-900 mr-1.5">{language === 'ta' ? 'காரணம்:' : 'Reason:'}</span>
+                "{request.preferredDeclinedReason}"
+              </p>
+            )}
+            <p className="text-xs text-slate-600 leading-relaxed">
+              {language === 'ta'
+                ? 'உங்கள் மாவட்டத்தில் உள்ள மற்ற தகுதியான ஆசாரிகள் இந்த வேலையை பார்க்க மற்றும் ஏற்க நீங்கள் இப்போது அனுமதிக்கலாம்.'
+                : 'You can now allow other eligible Jacquard masters in your district cluster to review and accept this work request.'}
+            </p>
+          </div>
+
+          <Button
+            size="md"
+            variant="primary"
+            onClick={handleAllowOtherMasters}
+            isLoading={isReleasingToOthers}
+            withArrow
+            className="shrink-0 w-full sm:w-auto shadow-craft-sm"
+          >
+            <span>{language === 'ta' ? 'மற்ற ஆசாரிகளை அனுமதிக்கவும்' : 'Allow Other Masters'}</span>
+          </Button>
+        </div>
+      )}
+
+      {/* Case B: Preferred Master Pending Review Notice */}
+      {request.preferredStatus === 'PENDING' && request.status === 'REQUESTED' && (
+        <div className="p-4 sm:p-5 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-950 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <div className="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-900 flex items-center justify-center shrink-0">
+              <UserCheck className="w-5 h-5 text-indigo-700" />
+            </div>
+            <div>
+              <span className="text-xs font-bold text-indigo-900 uppercase tracking-wider block">
+                {language === 'ta' ? 'விருப்ப ஆசாரிக்கு பிரத்யேகமாக அனுப்பப்பட்டது' : 'Exclusively Directed to Preferred Master'}
+              </span>
+              <h4 className="text-sm font-extrabold text-slate-900 mt-0.5">
+                {request.preferredWorkerId?.name || 'Preferred Master'}
+              </h4>
+              <p className="text-xs text-slate-600 mt-0.5">
+                {language === 'ta'
+                  ? 'ஆசாரியின் பதிலுக்காக காத்திருக்கிறது. அவர் ஏற்றதும் இறுதி கட்டணம் மற்றும் தேதி உங்களுக்கு அறிவிக்கப்படும்.'
+                  : 'Awaiting response from your preferred master. Once accepted, they will propose the work date and charges.'}
+              </p>
+            </div>
+          </div>
+          <span className="text-xs font-bold text-indigo-900 bg-indigo-100/90 border border-indigo-200 px-3 py-1 rounded-full shrink-0 self-start sm:self-auto">
+            Waiting for Master
+          </span>
+        </div>
+      )}
+
+      {/* Case C: Released to All Notice */}
+      {request.preferredStatus === 'RELEASED' && request.status === 'REQUESTED' && (
+        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 shadow-2xs flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <div>
+              <span className="text-xs font-extrabold text-emerald-900 block">
+                {language === 'ta' ? 'அனைத்து ஆசாரிகளுக்கும் திறக்கப்பட்டுள்ளது' : 'Open to All Cluster Masters'}
+              </span>
+              <span className="text-xs text-slate-600">
+                {language === 'ta'
+                  ? `${request.location?.district} மாவட்டத்தில் உள்ள தகுதியான ஆசாரிகள் இந்த வேலையை ஏற்கலாம்.`
+                  : `Work request is now active and available to all eligible masters in ${request.location?.district}.`}
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Final Charges Action Banner */}
       {request.status === 'FINAL_CHARGES_PENDING_USER' && (
@@ -261,6 +378,35 @@ export const RequestDetailsPage: React.FC = () => {
                 </div>
               )}
 
+              {request.preferredWorkerId && (
+                <div className="p-3.5 bg-indigo-50/70 rounded-xl border border-indigo-200/80 flex items-center justify-between text-xs">
+                  <div>
+                    <span className="text-[10px] font-bold text-indigo-900 uppercase tracking-wider block">
+                      {language === 'ta' ? 'தேர்வு செய்யப்பட்ட விருப்ப ஆசாரி' : 'Selected Preferred Master'}
+                    </span>
+                    <span className="font-extrabold text-slate-900 text-sm">
+                      {request.preferredWorkerId.name}
+                    </span>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
+                      Preference Status
+                    </span>
+                    <span className="font-bold text-indigo-950">
+                      {request.preferredStatus === 'PENDING'
+                        ? 'Pending Response'
+                        : request.preferredStatus === 'DECLINED'
+                        ? 'Declined by Master'
+                        : request.preferredStatus === 'ACCEPTED'
+                        ? 'Accepted by Master'
+                        : request.preferredStatus === 'RELEASED'
+                        ? 'Released to All'
+                        : request.preferredStatus}
+                    </span>
+                  </div>
+                </div>
+              )}
+
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs pt-1">
                 <div className="p-3 bg-white rounded-xl border border-stone-200">
                   <span className="text-slate-400 block text-[10px] uppercase font-bold">Looms Count</span>
@@ -326,6 +472,46 @@ export const RequestDetailsPage: React.FC = () => {
               )}
             </CardContent>
           </Card>
+
+          {/* Assignment Audit History */}
+          {request.assignmentHistory && request.assignmentHistory.length > 0 && (
+            <Card className="border-stone-200/90 shadow-craft-xs">
+              <CardHeader
+                title={language === 'ta' ? 'ஆசாரி ஒதுக்கீடு வரலாறு' : 'Master Assignment & Audit Trail'}
+                subtitle="Timeline of preferred requests, declines & cluster notifications"
+              />
+              <CardContent className="space-y-3">
+                <div className="space-y-2 text-xs">
+                  {request.assignmentHistory.map((item, idx) => (
+                    <div key={idx} className="flex items-start gap-3 p-3 rounded-xl bg-stone-50 border border-stone-200/70">
+                      <div className={`w-2.5 h-2.5 rounded-full mt-1 shrink-0 ${
+                        item.action === 'ACCEPTED' ? 'bg-emerald-500' : item.action === 'DECLINED' ? 'bg-rose-500' : 'bg-indigo-500'
+                      }`} />
+                      <div className="flex-1 space-y-0.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-bold text-slate-900">
+                            {item.action === 'PREFERRED_REQUEST'
+                              ? 'Preferred Master Requested'
+                              : item.action === 'DECLINED'
+                              ? 'Preferred Master Declined'
+                              : item.action === 'RELEASED_TO_ALL'
+                              ? 'Released to All District Masters'
+                              : item.action === 'ACCEPTED'
+                              ? 'Master Accepted Request'
+                              : item.action}
+                          </span>
+                          <span className="text-[10px] text-slate-400">
+                            {new Date(item.timestamp).toLocaleString()}
+                          </span>
+                        </div>
+                        {item.note && <p className="text-slate-600">{item.note}</p>}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          )}
 
           {/* Geolocation Map */}
           {request.location && (

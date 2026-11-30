@@ -29,25 +29,49 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
+    let isMounted = true;
     const initAuth = async () => {
       const savedToken = localStorage.getItem('jacquard_token');
       if (savedToken) {
         try {
           const res = await authApi.getMe();
-          if (res.success && res.data.user) {
-            setUser(res.data.user);
-            localStorage.setItem('jacquard_user', JSON.stringify(res.data.user));
+          if (isMounted) {
+            if (res.success && res.data?.user) {
+              setUser(res.data.user);
+              setToken(savedToken);
+              localStorage.setItem('jacquard_user', JSON.stringify(res.data.user));
+            } else {
+              logout();
+            }
           }
-        } catch (err) {
-          console.warn('[Auth] Session validation failed:', err);
-          logout();
+        } catch (err: any) {
+          if (isMounted) {
+            if (err.response?.status === 401 || err.response?.status === 403) {
+              console.warn('[Auth] Session expired or invalid token.');
+              logout();
+            } else {
+              console.warn('[Auth] Network issue during session validation, retaining cached credentials.');
+            }
+          }
+        }
+      } else {
+        if (isMounted) {
+          setUser(null);
+          setToken(null);
         }
       }
-      setIsLoading(false);
+      if (isMounted) {
+        setIsLoading(false);
+      }
     };
 
     initAuth();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
+
 
   const login = (newToken: string, newUser: IUser) => {
     setToken(newToken);

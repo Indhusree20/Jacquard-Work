@@ -13,7 +13,6 @@ import {
   History,
   Users,
   ShieldCheck,
-  Tag,
   Layers,
   MapPin,
   BarChart3,
@@ -32,7 +31,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
 
   if (!user) return null;
 
-  // Weaver Navigation: Focused strictly on Work Requests and Account (No My Jobs)
+  // Weaver Navigation: Focused strictly on Work Requests and Account
   const weaverSections = [
     {
       title: language === 'ta' ? 'தறி கோரிக்கைகள்' : 'Work Requests',
@@ -71,7 +70,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
       links: [
         { to: '/admin/jobs-quotes', label: language === 'ta' ? 'வேலைகள் & ஒப்பந்தங்கள்' : 'Work Requests & Jobs', icon: Briefcase, perm: 'MANAGE_JOBS' },
         { to: '/admin/services', label: language === 'ta' ? 'ஜாக்கார்ட் சேவைகள்' : 'Jacquard Services', icon: Layers, perm: 'MANAGE_WORK_TYPES' },
-        { to: '/admin/work-types', label: language === 'ta' ? 'விலை நிர்ணய முறைகள்' : 'Pricing & Work Types', icon: Tag, perm: 'MANAGE_WORK_TYPES' },
         { to: '/admin/payment-reports', label: language === 'ta' ? 'கட்டணங்கள் & நிலுவை' : 'Payments & Unpaid', icon: IndianRupee }
       ]
     },
@@ -108,45 +106,45 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
       {/* Mobile Backdrop */}
       {isOpen && (
         <div
-          className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 lg:hidden"
+          className="fixed inset-0 bg-slate-900/40 dark:bg-slate-950/70 backdrop-blur-xs z-40 lg:hidden"
           onClick={onClose}
         />
       )}
 
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-white border-r border-stone-200/90 flex flex-col transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static lg:z-auto ${
-          isOpen ? 'translate-x-0 shadow-craft-lg' : '-translate-x-full'
+        className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-white dark:bg-slate-950/95 border-r border-stone-200/90 dark:border-slate-800/80 flex flex-col transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static lg:z-auto ${
+          isOpen ? 'translate-x-0 shadow-craft-lg dark:shadow-2xl' : '-translate-x-full'
         }`}
       >
         {/* Sidebar Header (Mobile close) */}
-        <div className="flex items-center justify-between p-4 border-b border-stone-100 lg:hidden bg-stone-50/50">
-          <span className="font-extrabold text-xs text-slate-800 uppercase tracking-wider">
+        <div className="flex items-center justify-between p-4 border-b border-stone-100 dark:border-slate-800 lg:hidden bg-stone-50/50 dark:bg-slate-900/50">
+          <span className="font-extrabold text-xs text-slate-800 dark:text-slate-100 uppercase tracking-wider">
             {language === 'ta' ? 'வழிசெலுத்தல் பட்டி' : 'Navigation Menu'}
           </span>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-500 hover:bg-stone-200/60 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-stone-200/60 dark:hover:bg-slate-800 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* User Role Card */}
-        <div className="p-4 bg-gradient-to-br from-stone-50 via-white to-amber-50/30 border-b border-stone-200/70 relative overflow-hidden">
+        <div className="p-4 bg-gradient-to-br from-stone-50 via-white to-amber-50/30 dark:from-slate-900/90 dark:via-slate-950 dark:to-indigo-950/30 border-b border-stone-200/70 dark:border-slate-800/80 relative overflow-hidden">
           <ThariWatermark variant="craft-seal" position="top-right" size="sm" opacity={0.05} className="-mr-4 -mt-4" />
           <div className="flex items-center gap-3 relative z-10">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-950 to-indigo-900 text-amber-300 font-black flex items-center justify-center text-sm shadow-craft-xs shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-950 to-indigo-900 dark:from-indigo-600 dark:to-violet-700 text-amber-300 font-black flex items-center justify-center text-sm shadow-craft-xs shrink-0">
               {user.name.charAt(0).toUpperCase()}
             </div>
             <div className="overflow-hidden">
-              <p className="text-xs font-black text-slate-900 truncate leading-snug">{user.name}</p>
-              <span className="inline-block text-[10px] font-extrabold text-indigo-900 bg-indigo-50 border border-indigo-200/70 px-2 py-0.5 rounded-full mt-0.5">
+              <p className="text-xs font-black text-slate-900 dark:text-slate-100 truncate leading-snug">{user.name}</p>
+              <span className="inline-block text-[10px] font-extrabold text-indigo-900 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200/70 dark:border-indigo-800/50 px-2 py-0.5 rounded-full mt-0.5">
                 {t(`roles.${user.role}`, user.role)}
               </span>
             </div>
           </div>
           {user.businessName && (
-            <p className="text-[11px] text-slate-500 mt-2 truncate font-medium">🏛️ {user.businessName}</p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 truncate font-medium">🏛️ {user.businessName}</p>
           )}
         </div>
 
@@ -161,7 +159,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
             return (
               <div key={sIdx} className="space-y-1">
                 {section.title && (
-                  <h4 className="px-3 text-[10px] font-black uppercase tracking-wider text-slate-400">
+                  <h4 className="px-3 text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">
                     {section.title}
                   </h4>
                 )}
@@ -176,8 +174,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
                       className={({ isActive }) =>
                         `flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${
                           isActive
-                            ? 'bg-indigo-900 text-white shadow-craft-xs'
-                            : 'text-slate-600 hover:text-slate-950 hover:bg-stone-100/80'
+                            ? 'bg-gradient-to-r from-indigo-700 to-indigo-900 dark:from-indigo-600 dark:to-violet-700 text-white shadow-craft-xs dark:shadow-indigo-500/25'
+                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-stone-100/80 dark:hover:bg-slate-900/80'
                         }`
                       }
                     >
@@ -192,17 +190,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
         </div>
 
         {/* Footer District Hub Status */}
-        <div className="p-3.5 border-t border-stone-200/80 bg-stone-50/70 relative overflow-hidden">
+        <div className="p-3.5 border-t border-stone-200/80 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/60 relative overflow-hidden">
           <div className="flex items-center justify-between text-[11px]">
-            <div className="flex items-center gap-2 font-bold text-slate-700">
+            <div className="flex items-center gap-2 font-bold text-slate-700 dark:text-slate-300">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span className="truncate">
                 {language === 'ta' ? 'தமிழ்நாடு தறி நெட்வொர்க்' : 'TN Loom Network'}
               </span>
             </div>
-            <span className="text-[10px] font-mono font-bold text-amber-800 bg-amber-100/70 px-1.5 py-0.5 rounded">
-              v1.0
-            </span>
+            <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500 font-semibold">Active</span>
           </div>
         </div>
       </aside>

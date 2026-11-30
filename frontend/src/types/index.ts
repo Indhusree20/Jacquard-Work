@@ -37,6 +37,9 @@ export interface IUser {
   phone: string;
   role: UserRole;
   status: UserStatus;
+  authProvider?: 'local' | 'google' | 'both';
+  googleId?: string;
+  googleLinkedAt?: string;
   avatar?: string;
   preferredLanguage?: 'en' | 'ta';
   experienceYears?: number;
@@ -49,6 +52,7 @@ export interface IUser {
   createdAt: string;
   updatedAt?: string;
 }
+
 
 export interface IWorkType {
   _id: string;
@@ -268,11 +272,26 @@ export type WorkRequestStatus =
   | 'REJECTED'
   | 'CANCELLED';
 
+export type PreferredMasterStatus = 'NONE' | 'PENDING' | 'ACCEPTED' | 'DECLINED' | 'RELEASED';
+
+export interface IAssignmentHistoryItem {
+  workerId?: string | IUser;
+  action: 'PREFERRED_REQUEST' | 'BROADCAST' | 'DECLINED' | 'ACCEPTED' | 'RELEASED_TO_ALL';
+  timestamp: string;
+  note?: string;
+}
+
 export interface IWorkRequest {
   _id: string;
   requestId: string;
   weaverId: IUser;
   assignedWorkerId?: IUser;
+  preferredWorkerId?: IUser;
+  preferredStatus?: PreferredMasterStatus;
+  excludedWorkerIds?: string[];
+  assignmentHistory?: IAssignmentHistoryItem[];
+  preferredDeclinedReason?: string;
+  preferredDeclinedAt?: string;
   serviceId?: IService | string;
   selectedOptions?: Record<string, any>;
   pricingSnapshot?: IPricingSnapshot;

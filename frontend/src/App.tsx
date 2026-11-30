@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { SocketProvider } from './context/SocketContext';
 import { NotificationProvider } from './context/NotificationContext';
@@ -36,7 +37,6 @@ import { WorkerProfilePage } from './pages/worker/WorkerProfilePage';
 import { AdminDashboard } from './pages/admin/AdminDashboard';
 import { AdminUsersPage } from './pages/admin/AdminUsersPage';
 import { AdminAdminsPage } from './pages/admin/AdminAdminsPage';
-import { AdminWorkTypesPage } from './pages/admin/AdminWorkTypesPage';
 import { AdminServiceCataloguePage } from './pages/admin/AdminServiceCataloguePage';
 import { AdminDistrictsPage } from './pages/admin/AdminDistrictsPage';
 import { AdminJobsQuotesPage } from './pages/admin/AdminJobsQuotesPage';
@@ -47,8 +47,9 @@ import { AdminReportsPage } from './pages/admin/AdminReportsPage';
 export const App: React.FC = () => {
   return (
     <BrowserRouter>
-      <LanguageProvider>
-        <AuthProvider>
+      <ThemeProvider>
+        <LanguageProvider>
+          <AuthProvider>
           <SocketProvider>
             <NotificationProvider>
               <ThariBackground intensity="default">
@@ -120,7 +121,7 @@ export const App: React.FC = () => {
                     <Route path="payment-reports" element={<AdminPaymentReportsPage />} />
                     <Route path="users" element={<AdminUsersPage />} />
                     <Route path="admins" element={<AdminAdminsPage />} />
-                    <Route path="work-types" element={<AdminWorkTypesPage />} />
+                    <Route path="work-types" element={<Navigate to="/admin/services" replace />} />
                     <Route path="jobs-quotes" element={<AdminJobsQuotesPage />} />
                     <Route path="payments" element={<AdminPaymentsPage />} />
                     <Route path="reports" element={<AdminReportsPage />} />
@@ -135,6 +136,7 @@ export const App: React.FC = () => {
           </SocketProvider>
         </AuthProvider>
       </LanguageProvider>
-    </BrowserRouter>
+    </ThemeProvider>
+  </BrowserRouter>
   );
 };

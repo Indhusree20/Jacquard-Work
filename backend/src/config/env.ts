@@ -12,5 +12,9 @@ export const ENV = {
   CLIENT_URL: process.env.CLIENT_URL || 'http://localhost:3000',
   STORAGE_PROVIDER: (process.env.STORAGE_PROVIDER || 'local') as 'local' | 'cloudinary',
   UPLOAD_DIR: process.env.UPLOAD_DIR || 'uploads',
-  EMAIL_PROVIDER: process.env.EMAIL_PROVIDER || 'console'
+  EMAIL_PROVIDER: process.env.EMAIL_PROVIDER || 'console',
+  GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID || '',
+  GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET || '',
+  GOOGLE_CALLBACK_URL: process.env.GOOGLE_CALLBACK_URL || 'http://localhost:3000/login'
 };
+

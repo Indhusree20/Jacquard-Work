@@ -8,6 +8,7 @@ import { Card, CardHeader, CardContent } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { Input } from '../../components/ui/Input';
+import { Modal } from '../../components/ui/Modal';
 import { LocationMapViewer } from '../../components/ui/LocationMapViewer';
 import { ThariWatermark } from '../../components/ui/ThariWatermark';
 import {
@@ -25,7 +26,9 @@ import {
   Calculator,
   Fuel,
   Wrench,
-  AlertCircle
+  AlertCircle,
+  Sparkles,
+  XCircle
 } from 'lucide-react';
 
 export const WorkerRequestDetailsPage: React.FC = () => {
@@ -45,6 +48,11 @@ export const WorkerRequestDetailsPage: React.FC = () => {
   const [isSubmittingCharges, setIsSubmittingCharges] = useState(false);
   const [chargesSuccess, setChargesSuccess] = useState(false);
   const [chargesError, setChargesError] = useState<string | null>(null);
+
+  // Decline Modal State
+  const [declineModalOpen, setDeclineModalOpen] = useState(false);
+  const [declineReason, setDeclineReason] = useState('');
+  const [isDeclining, setIsDeclining] = useState(false);
 
   const fetchRequestDetails = async () => {
     if (!id) return;
@@ -105,6 +113,22 @@ export const WorkerRequestDetailsPage: React.FC = () => {
     }
   };
 
+  const handleDeclineRequest = async () => {
+    if (!id) return;
+    setIsDeclining(true);
+    try {
+      const res = await workRequestApi.declineWorkRequest(id, declineReason);
+      if (res.success) {
+        setDeclineModalOpen(false);
+        navigate('/worker/available');
+      }
+    } catch (err: any) {
+      alert(err.response?.data?.message || 'Failed to decline request.');
+    } finally {
+      setIsDeclining(false);
+    }
+  };
+
   if (isLoading) {
     return <div className="p-12 text-center text-xs text-slate-500">Loading details...</div>;
   }
@@ -137,12 +161,50 @@ export const WorkerRequestDetailsPage: React.FC = () => {
           <div className="flex items-center gap-2.5">
             <span className="font-mono text-xs font-bold text-slate-900">{request.requestId}</span>
             <Badge status={request.status} />
+            {request.preferredStatus === 'PENDING' && (
+              <span className="inline-flex items-center gap-1 text-[11px] font-black text-amber-900 bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded-md shadow-2xs">
+                <Sparkles className="w-3 h-3 text-amber-700" />
+                {language === 'ta' ? 'விருப்ப ஆசாரி (நேரடி தேர்வு)' : 'Preferred by Weaver'}
+              </span>
+            )}
           </div>
           <h1 className="text-xl font-black text-slate-900 mt-1">
             {request.workTypeId?.name ? (request.workTypeId.name[language] || request.workTypeId.name.en) : 'Jacquard Service'}
           </h1>
         </div>
       </div>
+
+      {/* Direct Preferred Request Highlight Banner */}
+      {request.preferredStatus === 'PENDING' && (
+        <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-amber-500/10 to-transparent border border-amber-300/80 text-amber-950 shadow-2xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <div className="w-9 h-9 rounded-xl bg-amber-200/80 text-amber-900 flex items-center justify-center shrink-0 shadow-2xs">
+              <Sparkles className="w-5 h-5 text-amber-700" />
+            </div>
+            <div>
+              <h3 className="text-sm font-extrabold text-amber-950">
+                {language === 'ta'
+                  ? 'நெசவாளர் உங்களை நேரடியாக தேர்வு செய்துள்ளார்'
+                  : 'Direct Request: Preferred by Weaver'}
+              </h3>
+              <p className="text-xs text-amber-900/80 mt-0.5">
+                {language === 'ta'
+                  ? `நெசவாளர் (${request.weaverId?.name || 'Weaver'}) இந்த வேலைக்காக உங்களை நேரடியாக விரும்பியுள்ளார். நீங்கள் ஏற்கலாம் அல்லது மறுக்கலாம்.`
+                  : `A Weaver (${request.weaverId?.name || 'Weaver'}) has specifically requested you for this Jacquard work request. You can accept or decline.`}
+              </p>
+            </div>
+          </div>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => setDeclineModalOpen(true)}
+            className="border-red-200 text-red-700 hover:bg-red-50 shrink-0"
+          >
+            <XCircle className="w-4 h-4 mr-1.5" />
+            {language === 'ta' ? 'கோரிக்கையை நிராகரி' : 'Decline Request'}
+          </Button>
+        </div>
+      )}
 
       {/* Main Grid: Request Overview & Quote Builder */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -460,25 +522,91 @@ export const WorkerRequestDetailsPage: React.FC = () => {
                   </span>
                 </div>
 
-                <Button
-                  type="submit"
-                  size="lg"
-                  variant="primary"
-                  isLoading={isSubmittingCharges}
-                  className="w-full shadow-craft-sm"
-                  withArrow
-                >
-                  <span>
-                    {language === 'ta'
-                      ? 'கோரிக்கையை ஏற்று கட்டணம் சமர்ப்பி'
-                      : 'Accept & Submit Final Charges'}
-                  </span>
-                </Button>
+                <div className="space-y-2">
+                  <Button
+                    type="submit"
+                    size="lg"
+                    variant="primary"
+                    isLoading={isSubmittingCharges}
+                    className="w-full shadow-craft-sm"
+                    withArrow
+                  >
+                    <span>
+                      {language === 'ta'
+                        ? 'கோரிக்கையை ஏற்று கட்டணம் சமர்ப்பி'
+                        : 'Accept & Submit Final Charges'}
+                    </span>
+                  </Button>
+
+                  {['REQUESTED', 'UNDER_REVIEW'].includes(request.status) && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setDeclineModalOpen(true)}
+                      className="w-full border-red-200 text-red-700 hover:bg-red-50"
+                    >
+                      <XCircle className="w-4 h-4 mr-1.5" />
+                      <span>{language === 'ta' ? 'கோரிக்கையை நிராகரி' : 'Decline Work Request'}</span>
+                    </Button>
+                  )}
+                </div>
               </form>
             </CardContent>
           </Card>
         </div>
       </div>
+
+      {/* Master Decline Request Modal */}
+      <Modal
+        isOpen={declineModalOpen}
+        onClose={() => setDeclineModalOpen(false)}
+        title={language === 'ta' ? 'கோரிக்கையை நிராகரிக்கவா?' : 'Decline Work Request?'}
+      >
+        <div className="space-y-4">
+          <p className="text-xs sm:text-sm text-slate-600">
+            {language === 'ta'
+              ? 'இந்த பணி கோரிக்கையை நீங்கள் ஏற்க இயலவில்லை என்றால், நெசவாளருக்கு தெரிவிக்கப்படும். நெசவாளர் ஒப்புதலுக்குப் பிறகு மற்ற தகுதியான ஆசாரிகளுக்கு இந்த வேலை திறக்கப்படும்.'
+              : 'If you are unavailable for this work request, declining will inform the Weaver. The Weaver can then release the request to other eligible masters.'}
+          </p>
+
+          <div>
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+              {language === 'ta' ? 'நிராகரிப்பு காரணம் (விருப்பமானது)' : 'Reason for Declining (Optional)'}
+            </label>
+            <textarea
+              rows={3}
+              placeholder={
+                language === 'ta'
+                  ? 'எ.கா. தற்போதைய வேலை பளு காரணமாக அடுத்த வாரம் வர இயலாது.'
+                  : 'e.g. Schedule is currently fully booked for this week.'
+              }
+              value={declineReason}
+              onChange={(e) => setDeclineReason(e.target.value)}
+              className="w-full rounded-xl border border-stone-300 p-3 text-xs focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-700"
+            />
+          </div>
+
+          <div className="flex justify-end gap-3 pt-3 border-t border-stone-200">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setDeclineModalOpen(false)}
+              disabled={isDeclining}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="danger"
+              size="sm"
+              onClick={handleDeclineRequest}
+              isLoading={isDeclining}
+            >
+              Confirm Decline
+            </Button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 };

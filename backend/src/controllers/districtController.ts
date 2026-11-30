@@ -29,9 +29,12 @@ const createDistrictSchema = z.object({
     .optional()
 });
 
+import { seedDistricts } from '../seeds/seed';
+
 /**
  * Public / User endpoint: Get all currently ACTIVE districts.
  * Returns only districts enabled by Admin.
+ * Self-healing: Automatically initializes master Tamil Nadu repository if collection is empty.
  */
 export const getActiveDistricts = async (
   req: Request,
@@ -39,10 +42,21 @@ export const getActiveDistricts = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const districts = await District.find({ active: true }).sort({ 'name.en': 1 });
+    let districts = await District.find({ active: true }).sort({ displayOrder: 1, 'name.en': 1 });
+
+    // Self-healing check: If 0 active districts found, check if repository needs initial seeding
+    if (districts.length === 0) {
+      const totalDistricts = await District.countDocuments();
+      if (totalDistricts === 0) {
+        console.log('[DistrictController] Empty district repository detected. Auto-seeding master districts on demand...');
+        await seedDistricts();
+        districts = await District.find({ active: true }).sort({ displayOrder: 1, 'name.en': 1 });
+      }
+    }
 
     res.status(200).json({
       success: true,
+      count: districts.length,
       districts,
       data: { districts }
     });
@@ -50,6 +64,7 @@ export const getActiveDistricts = async (
     next(error);
   }
 };
+
 
 /**
  * Admin endpoint: List all districts with optional status and search filtering.

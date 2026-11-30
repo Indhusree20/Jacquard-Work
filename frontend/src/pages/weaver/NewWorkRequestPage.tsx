@@ -26,7 +26,10 @@ import {
   Check,
   CheckCircle2,
   Info,
-  ArrowRight
+  ArrowRight,
+  UserCheck,
+  Users,
+  Award
 } from 'lucide-react';
 
 const CATEGORIES: { key: ServiceCategory | 'ALL'; labelEn: string; labelTa: string }[] = [
@@ -91,8 +94,37 @@ export const NewWorkRequestPage: React.FC = () => {
     lng: user?.location?.lng || 78.146
   });
 
+  const [preferredMasterId, setPreferredMasterId] = useState<string>('');
+  const [eligibleMasters, setEligibleMasters] = useState<any[]>([]);
+  const [isLoadingMasters, setIsLoadingMasters] = useState<boolean>(false);
+
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+
+  // Fetch eligible masters dynamically when district changes
+  useEffect(() => {
+    const fetchEligibleMasters = async () => {
+      if (!location.district) {
+        setEligibleMasters([]);
+        return;
+      }
+      setIsLoadingMasters(true);
+      try {
+        const res = await workRequestApi.getEligibleMasters({ district: location.district });
+        if (res.success && res.data?.masters) {
+          setEligibleMasters(res.data.masters);
+          if (preferredMasterId && !res.data.masters.some((m: any) => m._id === preferredMasterId)) {
+            setPreferredMasterId('');
+          }
+        }
+      } catch (err) {
+        console.error('Error fetching eligible masters:', err);
+      } finally {
+        setIsLoadingMasters(false);
+      }
+    };
+    fetchEligibleMasters();
+  }, [location.district]);
 
   // 1. Fetch active Jacquard services strictly from Admin Configuration
   useEffect(() => {
@@ -264,6 +296,9 @@ export const NewWorkRequestPage: React.FC = () => {
       }
       formData.append('requiredDate', preferredDate1);
       formData.append('location', JSON.stringify(location));
+      if (preferredMasterId) {
+        formData.append('preferredMasterId', preferredMasterId);
+      }
 
       designFiles.forEach((file) => {
         formData.append('designFiles', file);
@@ -779,7 +814,163 @@ export const NewWorkRequestPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        {/* Step 5: Clean, Light Deterministic Work Summary Calculation UI */}
+        {/* Step 5: Preferred Master (Optional) */}
+        <Card className="border-stone-200/90 shadow-craft-xs">
+          <CardHeader
+            title={
+              <div className="flex items-center justify-between w-full">
+                <div className="flex items-center gap-2">
+                  <UserCheck className="w-5 h-5 text-indigo-700" />
+                  <span>
+                    {language === 'ta'
+                      ? '5. விருப்ப ஆசாரி தேர்வு (விருப்பமானது)'
+                      : '5. Preferred Master (Optional)'}
+                  </span>
+                </div>
+                <span className="text-[10px] font-bold text-slate-500 bg-stone-100 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                  {language === 'ta' ? 'விருப்பமானது' : 'Optional'}
+                </span>
+              </div>
+            }
+            subtitle={
+              language === 'ta'
+                ? 'உங்கள் மாவட்டத்திற்குரிய தகுதியான ஆசாரியை தேர்ந்தெடுக்கலாம் அல்லது பொது ஒளிபரப்பை தேர்ந்தெடுக்கலாம்'
+                : 'Direct this request to a specific eligible Master, or leave as "No Preference" for automatic cluster notification'
+            }
+          />
+          <CardContent className="space-y-4">
+            <div className="p-3.5 bg-indigo-50/70 border border-indigo-200/80 rounded-2xl text-xs text-indigo-950 flex items-start gap-2.5">
+              <Info className="w-4 h-4 text-indigo-700 shrink-0 mt-0.5" />
+              <div className="space-y-0.5">
+                <span className="font-bold block">
+                  {language === 'ta'
+                    ? 'விருப்ப ஆசாரி முன்னுரிமை கொள்கை:'
+                    : 'Preferred Master Policy:'}
+                </span>
+                <span className="text-slate-600 leading-relaxed">
+                  {language === 'ta'
+                    ? 'நீங்கள் குறிப்பிட்ட ஆசாரியை தேர்வு செய்தால், முதலில் அவரிடம் மட்டுமே கோரிக்கை அனுப்பப்படும். அவர் ஏற்க இயலாத பட்சத்தில், நீங்கள் மற்ற ஆசாரிகள் ஏற்க உடனடியாக அனுமதிக்கலாம்.'
+                    : 'If you select a Preferred Master, this request will be sent exclusively to them first. If declined, you will be notified and can easily release it to all other eligible cluster masters.'}
+                </span>
+              </div>
+            </div>
+
+            {isLoadingMasters ? (
+              <div className="p-6 text-center text-xs text-slate-500 animate-pulse">
+                {language === 'ta'
+                  ? 'தகுதியான ஆசாரிகள் பட்டியல் ஏற்றப்படுகிறது...'
+                  : 'Finding eligible masters in your district...'}
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {/* Option 1: No Preference */}
+                <label
+                  className={`p-4 rounded-xl border text-xs flex items-start justify-between cursor-pointer transition-all ${
+                    preferredMasterId === ''
+                      ? 'border-indigo-900 bg-indigo-50/70 shadow-2xs ring-1 ring-indigo-900'
+                      : 'border-stone-200 bg-white hover:bg-stone-50'
+                  }`}
+                >
+                  <div className="flex items-start gap-3">
+                    <input
+                      type="radio"
+                      name="preferredMaster"
+                      value=""
+                      checked={preferredMasterId === ''}
+                      onChange={() => setPreferredMasterId('')}
+                      className="mt-0.5 text-indigo-900 focus:ring-indigo-600"
+                    />
+                    <div>
+                      <span className="font-black text-slate-900 text-sm block">
+                        {language === 'ta'
+                          ? 'விருப்பம் ஏதுமில்லை (அனைத்து தகுதியான ஆசாரிகளுக்கும் அறிவிக்கப்படும்)'
+                          : 'No Preference (Broadcast to all eligible cluster Masters)'}
+                      </span>
+                      <p className="text-slate-500 mt-0.5 text-xs">
+                        {language === 'ta'
+                          ? 'உங்கள் மாவட்டத்தில் உள்ள அனைத்து செயலில் உள்ள ஆசாரிகளுக்கும் கோரிக்கை செல்லும்.'
+                          : 'All active and available Jacquard masters serving your district can review and accept.'}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-[10px] font-extrabold text-emerald-800 bg-emerald-100/70 px-2 py-0.5 rounded shrink-0">
+                    Fastest Response
+                  </span>
+                </label>
+
+                {/* Option 2..N: Eligible Masters */}
+                {eligibleMasters.map((master) => {
+                  const isSelected = preferredMasterId === master._id;
+                  return (
+                    <label
+                      key={master._id}
+                      className={`p-4 rounded-xl border text-xs flex items-start justify-between cursor-pointer transition-all ${
+                        isSelected
+                          ? 'border-indigo-900 bg-indigo-50/70 shadow-2xs ring-1 ring-indigo-900'
+                          : 'border-stone-200 bg-white hover:bg-stone-50'
+                      }`}
+                    >
+                      <div className="flex items-start gap-3 flex-1">
+                        <input
+                          type="radio"
+                          name="preferredMaster"
+                          value={master._id}
+                          checked={isSelected}
+                          onChange={() => setPreferredMasterId(master._id)}
+                          className="mt-0.5 text-indigo-900 focus:ring-indigo-600"
+                        />
+                        <div className="space-y-1.5 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-black text-slate-900 text-sm">
+                              {master.name}
+                            </span>
+                            {master.location?.district && (
+                              <span className="text-[11px] font-bold text-slate-600 bg-stone-100 px-2 py-0.5 rounded">
+                                {master.location.district}
+                              </span>
+                            )}
+                            {master.experienceYears && (
+                              <span className="text-[11px] font-medium text-amber-900 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                                {master.experienceYears} yrs experience
+                              </span>
+                            )}
+                          </div>
+
+                          {master.specialization && master.specialization.length > 0 && (
+                            <div className="flex flex-wrap gap-1 pt-0.5">
+                              {master.specialization.map((spec: string, sIdx: number) => (
+                                <span
+                                  key={sIdx}
+                                  className="text-[10px] font-semibold bg-white text-slate-700 px-2 py-0.5 rounded-md border border-stone-200"
+                                >
+                                  {spec}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      <span className="text-[10px] font-bold text-indigo-900 bg-indigo-100/70 px-2.5 py-1 rounded shrink-0">
+                        Select Master
+                      </span>
+                    </label>
+                  );
+                })}
+
+                {eligibleMasters.length === 0 && (
+                  <div className="p-4 bg-stone-50 rounded-xl border border-dashed border-stone-200 text-center text-xs text-slate-500">
+                    {language === 'ta'
+                      ? 'இந்த மாவட்டத்தில் குறிப்பிட்ட ஆசாரிகள் பதிவு செய்யப்படவில்லை. "விருப்பம் ஏதுமில்லை" என்பதை தேர்வு செய்து சமர்ப்பிக்கவும்.'
+                      : `No individually registered masters listed for ${location.district || 'this district'} yet. You can submit with "No Preference" to broadcast cluster-wide.`}
+                  </div>
+                )}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Step 6: Clean, Light Deterministic Work Summary Calculation UI */}
         <div className="bg-white rounded-2xl p-6 sm:p-7 border border-stone-200 shadow-craft space-y-5 relative overflow-hidden">
           <ThariWatermark variant="craft-seal" position="bottom-right" size="md" opacity={0.04} className="-mr-4 -mt-4" />
 
@@ -790,7 +981,7 @@ export const NewWorkRequestPage: React.FC = () => {
               </div>
               <div>
                 <h3 className="font-black text-base text-slate-900 tracking-tight">
-                  {language === 'ta' ? 'கட்டண சுருக்கம் (நிர்வாக விலை)' : 'Work Summary & Calculation'}
+                  {language === 'ta' ? '6. கட்டண சுருக்கம் (நிர்வாக விலை)' : '6. Work Summary & Calculation'}
                 </h3>
                 <p className="text-xs text-slate-500">
                   {language === 'ta' ? 'நிர்வாக விலை விதிகளின் அடிப்படையில் தானியங்கி கணக்கீடு' : 'Deterministic calculation from Admin pricing rules'}

@@ -55,7 +55,7 @@ export const WeaverDashboard: React.FC = () => {
   return (
     <div className="space-y-6 relative pb-12">
       {/* Thari Watermark in Dashboard Header */}
-      <div className="relative bg-gradient-to-r from-stone-50 via-white to-amber-50/40 rounded-2xl p-6 sm:p-8 border border-stone-200/90 shadow-craft-xs overflow-hidden">
+      <div className="relative bg-gradient-to-r from-stone-50 via-white to-amber-50/40 dark:from-slate-900/90 dark:via-slate-950 dark:to-indigo-950/40 rounded-2xl p-6 sm:p-8 border border-stone-200/90 dark:border-slate-800/90 shadow-craft-xs dark:shadow-2xl overflow-hidden transition-colors duration-300">
         <ThariWatermark
           variant="loom-watermark"
           position="top-right"
@@ -65,14 +65,14 @@ export const WeaverDashboard: React.FC = () => {
         />
 
         <div className="relative z-10 max-w-2xl space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200/80 text-indigo-950 text-xs font-black shadow-2xs">
-            <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-950 dark:text-indigo-200 text-xs font-black shadow-2xs">
+            <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
             <span>{t('weaver.dashboardTitle', 'Weaver Control Center')}</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">
             {language === 'ta' ? `வணக்கம், ${user?.name}` : `Welcome, ${user?.name}`}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             {t(
               'weaver.dashboardSubtitle',
               'Manage your Jacquard setup requests, worker quotations, and loom operations.'
@@ -89,58 +89,58 @@ export const WeaverDashboard: React.FC = () => {
         </div>
       </div>
 
-      {/* Metrics Row: Work Request Lifecycle */}
+      {/* Metrics Row: Work Request Lifecycle with Vibrant Accents */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="p-5 border-stone-200/85">
+        <Card className="p-5 border-indigo-100/90 dark:border-indigo-500/25 bg-gradient-to-br from-indigo-50/40 via-white to-indigo-50/20 dark:from-indigo-950/40 dark:via-slate-900 dark:to-slate-900 shadow-craft-xs hover:shadow-craft dark:hover:border-indigo-400/40 transition-all">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold text-slate-500 uppercase tracking-wider">
+            <span className="text-xs font-extrabold text-indigo-800 dark:text-indigo-300 uppercase tracking-wider">
               Total Requests
             </span>
-            <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-900 flex items-center justify-center shadow-2xs">
+            <div className="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-300 flex items-center justify-center shadow-2xs">
               <FileSpreadsheet className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-2xl sm:text-3xl font-black text-slate-900 mt-2 font-mono">{requests.length}</p>
-          <span className="text-[11px] text-slate-400 mt-1 block">In your weaving unit</span>
+          <p className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-2 font-mono">{requests.length}</p>
+          <span className="text-[11px] text-slate-400 dark:text-slate-500 mt-1 block">In your weaving unit</span>
         </Card>
 
-        <Card className="p-5 border-stone-200/85">
+        <Card className="p-5 border-amber-100/90 dark:border-amber-500/25 bg-gradient-to-br from-amber-50/40 via-white to-amber-50/20 dark:from-amber-950/40 dark:via-slate-900 dark:to-slate-900 shadow-craft-xs hover:shadow-craft dark:hover:border-amber-400/40 transition-all">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold text-amber-800 uppercase tracking-wider">
+            <span className="text-xs font-extrabold text-amber-800 dark:text-amber-300 uppercase tracking-wider">
               Action Required
             </span>
-            <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-900 flex items-center justify-center shadow-2xs">
+            <div className="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 flex items-center justify-center shadow-2xs">
               <Clock className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-2xl sm:text-3xl font-black text-amber-800 mt-2 font-mono">{pendingConfirmationCount}</p>
-          <span className="text-[11px] text-slate-400 mt-1 block">Quotes / Final approvals</span>
+          <p className="text-2xl sm:text-3xl font-black text-amber-900 dark:text-amber-200 mt-2 font-mono">{pendingConfirmationCount}</p>
+          <span className="text-[11px] text-slate-400 dark:text-slate-500 mt-1 block">Quotes / Final approvals</span>
         </Card>
 
-        <Card className="p-5 border-stone-200/85">
+        <Card className="p-5 border-sky-100/90 dark:border-sky-500/25 bg-gradient-to-br from-sky-50/40 via-white to-sky-50/20 dark:from-sky-950/40 dark:via-slate-900 dark:to-slate-900 shadow-craft-xs hover:shadow-craft dark:hover:border-sky-400/40 transition-all">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold text-blue-800 uppercase tracking-wider">
+            <span className="text-xs font-extrabold text-sky-800 dark:text-sky-300 uppercase tracking-wider">
               In Progress
             </span>
-            <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-900 flex items-center justify-center shadow-2xs">
+            <div className="w-8 h-8 rounded-xl bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-300 flex items-center justify-center shadow-2xs">
               <ShieldCheck className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-2xl sm:text-3xl font-black text-blue-900 mt-2 font-mono">{inProgressCount}</p>
-          <span className="text-[11px] text-slate-400 mt-1 block">Scheduled on looms</span>
+          <p className="text-2xl sm:text-3xl font-black text-sky-900 dark:text-sky-200 mt-2 font-mono">{inProgressCount}</p>
+          <span className="text-[11px] text-slate-400 dark:text-slate-500 mt-1 block">Scheduled on looms</span>
         </Card>
 
-        <Card className="p-5 border-stone-200/85">
+        <Card className="p-5 border-emerald-100/90 dark:border-emerald-500/25 bg-gradient-to-br from-emerald-50/40 via-white to-emerald-50/20 dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-900 shadow-craft-xs hover:shadow-craft dark:hover:border-emerald-400/40 transition-all">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold text-emerald-800 uppercase tracking-wider">
+            <span className="text-xs font-extrabold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider">
               Completed
             </span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-900 flex items-center justify-center shadow-2xs">
+            <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 flex items-center justify-center shadow-2xs">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-2xl sm:text-3xl font-black text-emerald-900 mt-2 font-mono">{completedCount}</p>
-          <span className="text-[11px] text-slate-400 mt-1 block">Verified & settled</span>
+          <p className="text-2xl sm:text-3xl font-black text-emerald-950 dark:text-emerald-200 mt-2 font-mono">{completedCount}</p>
+          <span className="text-[11px] text-slate-400 dark:text-slate-500 mt-1 block">Verified & settled</span>
         </Card>
       </div>
 

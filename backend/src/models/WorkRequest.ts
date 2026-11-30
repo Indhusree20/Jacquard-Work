@@ -18,6 +18,15 @@ export type WorkRequestStatus =
 export type PaymentStatus = 'PENDING' | 'UNPAID' | 'PAID' | 'PARTIALLY_PAID';
 export type PaymentMode = 'CASH' | 'ONLINE' | 'OTHER';
 
+export type PreferredMasterStatus = 'NONE' | 'PENDING' | 'ACCEPTED' | 'DECLINED' | 'RELEASED';
+
+export interface IAssignmentHistoryItem {
+  workerId?: Types.ObjectId;
+  action: 'PREFERRED_REQUEST' | 'BROADCAST' | 'DECLINED' | 'ACCEPTED' | 'RELEASED_TO_ALL';
+  timestamp: Date;
+  note?: string;
+}
+
 export interface IDesignFile {
   fileName: string;
   fileUrl: string;
@@ -99,6 +108,12 @@ export interface IWorkRequest extends Document {
   requestId: string;
   weaverId: Types.ObjectId;
   assignedWorkerId?: Types.ObjectId;
+  preferredWorkerId?: Types.ObjectId;
+  preferredStatus?: PreferredMasterStatus;
+  excludedWorkerIds?: Types.ObjectId[];
+  assignmentHistory?: IAssignmentHistoryItem[];
+  preferredDeclinedReason?: string;
+  preferredDeclinedAt?: Date;
   workTypeId?: Types.ObjectId;
   serviceId?: Types.ObjectId;
   selectedOptions?: Record<string, any>;
@@ -236,6 +251,27 @@ const WorkRequestSchema = new Schema<IWorkRequest>(
     requestId: { type: String, required: true, unique: true, uppercase: true, index: true },
     weaverId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     assignedWorkerId: { type: Schema.Types.ObjectId, ref: 'User', index: true },
+    preferredWorkerId: { type: Schema.Types.ObjectId, ref: 'User', index: true },
+    preferredStatus: {
+      type: String,
+      enum: ['NONE', 'PENDING', 'ACCEPTED', 'DECLINED', 'RELEASED'],
+      default: 'NONE',
+      index: true
+    },
+    excludedWorkerIds: [{ type: Schema.Types.ObjectId, ref: 'User' }],
+    assignmentHistory: [
+      {
+        workerId: { type: Schema.Types.ObjectId, ref: 'User' },
+        action: {
+          type: String,
+          enum: ['PREFERRED_REQUEST', 'BROADCAST', 'DECLINED', 'ACCEPTED', 'RELEASED_TO_ALL']
+        },
+        timestamp: { type: Date, default: Date.now },
+        note: { type: String }
+      }
+    ],
+    preferredDeclinedReason: { type: String },
+    preferredDeclinedAt: { type: Date },
     workTypeId: { type: Schema.Types.ObjectId, ref: 'WorkType' },
     serviceId: { type: Schema.Types.ObjectId, ref: 'Service', index: true },
     selectedOptions: { type: Schema.Types.Mixed, default: {} },

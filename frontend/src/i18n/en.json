@@ -56,7 +56,13 @@
     "noAccount": "Don't have an account?",
     "haveAccount": "Already registered?",
     "forgotPassword": "Forgot Password?",
-    "demoAccounts": "Quick Demo Logins:"
+    "demoAccounts": "Quick Demo Logins:",
+    "googleSignIn": "Continue with Google",
+    "googleSignUp": "Sign up with Google",
+    "orDivider": "OR",
+    "accountExistsLogin": "An account with this email address already exists. Please log in instead.",
+    "signInExisting": "Sign In to Existing Account",
+    "authenticatingGoogle": "Authenticating with Google..."
   },
   "common": {
     "status": "Status",
@@ -132,7 +138,7 @@
   },
   "admin": {
     "dashboardTitle": "Handloom Administration & Monitoring",
-    "dashboardSubtitle": "Platform analytics, district clusters, work types, and artisan management",
+    "dashboardSubtitle": "Platform analytics, district clusters, services, and artisan management",
     "totalWeavers": "Total Weavers",
     "totalWorkers": "Jacquard Masters",
     "activeJobs": "Active Loom Jobs",

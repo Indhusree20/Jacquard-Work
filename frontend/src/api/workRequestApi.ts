@@ -106,6 +106,29 @@ export const workRequestApi = {
       `/work-requests/${id}/user-confirm-final`
     );
     return res.data;
+  },
+
+  getEligibleMasters: async (params?: { district?: string; serviceId?: string }) => {
+    const res = await apiClient.get<{ success: boolean; data: { masters: any[] } }>(
+      '/work-requests/eligible-masters',
+      { params }
+    );
+    return res.data;
+  },
+
+  declineWorkRequest: async (id: string, reason?: string) => {
+    const res = await apiClient.post<{ success: boolean; message: string; data: { workRequest: IWorkRequest } }>(
+      `/work-requests/${id}/decline`,
+      { reason }
+    );
+    return res.data;
+  },
+
+  allowOtherMasters: async (id: string) => {
+    const res = await apiClient.post<{ success: boolean; message: string; data: { workRequest: IWorkRequest } }>(
+      `/work-requests/${id}/allow-other-masters`
+    );
+    return res.data;
   }
 };
 
