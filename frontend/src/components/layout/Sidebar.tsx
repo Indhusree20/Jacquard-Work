@@ -16,6 +16,7 @@ import {
   Layers,
   MapPin,
   BarChart3,
+  CreditCard,
   X,
   User
 } from 'lucide-react';
@@ -38,7 +39,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
       links: [
         { to: '/weaver/dashboard', label: t('nav.dashboard', 'Dashboard'), icon: LayoutDashboard },
         { to: '/weaver/requests/new', label: t('nav.newRequest', 'New Work Request'), icon: PlusCircle },
-        { to: '/weaver/requests', label: t('nav.myRequests', 'My Requests'), icon: FileSpreadsheet },
+        { to: '/weaver/requests', label: t('nav.myRequests', 'My Work Requests'), icon: FileSpreadsheet },
+        { to: '/weaver/payments', label: language === 'ta' ? 'கட்டணங்கள் & ரசீதுகள்' : 'Payments & Receipts', icon: CreditCard },
+        { to: '/weaver/requests/new#choose-master', label: t('nav.chooseMaster', 'Choose Preferred Master'), icon: Users },
         { to: '/weaver/profile', label: language === 'ta' ? 'சுயவிவரம்' : 'Profile & Workshop', icon: User }
       ]
     }
@@ -49,11 +52,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
       title: language === 'ta' ? 'ஆசாரி பணிகள்' : 'Master Operations',
       links: [
         { to: '/worker/dashboard', label: t('nav.dashboard', 'Dashboard'), icon: LayoutDashboard },
-        { to: '/worker/available', label: t('nav.availableRequests', 'Available Requests'), icon: PlusCircle },
+        { to: '/worker/available', label: t('nav.workRequests', 'Work Requests'), icon: PlusCircle },
+        { to: '/worker/schedule', label: t('nav.schedule', 'Schedule'), icon: Calendar },
+        { to: '/worker/performance', label: t('nav.performance', 'Performance'), icon: BarChart3 },
         { to: '/worker/jobs', label: t('nav.myJobs', 'My Jobs'), icon: Briefcase },
-        { to: '/worker/schedule', label: t('nav.schedule', 'Loom Schedule'), icon: Calendar },
         { to: '/worker/charges', label: t('nav.charges', 'Charges & Earnings'), icon: IndianRupee },
-        { to: '/worker/history', label: t('nav.history', 'Job History'), icon: History }
+        { to: '/worker/profile', label: t('nav.profile', 'Profile'), icon: User }
       ]
     }
   ];
@@ -112,39 +116,46 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
       )}
 
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-white dark:bg-slate-950/95 border-r border-stone-200/90 dark:border-slate-800/80 flex flex-col transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static lg:z-auto ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-white/95 dark:bg-[#141136]/95 backdrop-blur-md border-r border-royal-100/90 dark:border-royal-800/80 flex flex-col transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static lg:z-auto ${
           isOpen ? 'translate-x-0 shadow-craft-lg dark:shadow-2xl' : '-translate-x-full'
         }`}
       >
         {/* Sidebar Header (Mobile close) */}
-        <div className="flex items-center justify-between p-4 border-b border-stone-100 dark:border-slate-800 lg:hidden bg-stone-50/50 dark:bg-slate-900/50">
-          <span className="font-extrabold text-xs text-slate-800 dark:text-slate-100 uppercase tracking-wider">
+        <div className="flex items-center justify-between p-4 border-b border-royal-100 dark:border-royal-800 lg:hidden bg-royal-50/60 dark:bg-royal-950/60">
+          <span className="font-extrabold text-xs text-royal-900 dark:text-slate-100 uppercase tracking-wider">
             {language === 'ta' ? 'வழிசெலுத்தல் பட்டி' : 'Navigation Menu'}
           </span>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-stone-200/60 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-500 dark:text-slate-300 hover:bg-royal-100/70 dark:hover:bg-royal-800 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* User Role Card */}
-        <div className="p-4 bg-gradient-to-br from-stone-50 via-white to-amber-50/30 dark:from-slate-900/90 dark:via-slate-950 dark:to-indigo-950/30 border-b border-stone-200/70 dark:border-slate-800/80 relative overflow-hidden">
-          <ThariWatermark variant="craft-seal" position="top-right" size="sm" opacity={0.05} className="-mr-4 -mt-4" />
+        {/* User Role Card — Signature #262262 <-> #f16623 Showcase */}
+        <div className="p-4 bg-gradient-to-br from-royal-900 via-[#4e2d5a] to-sunset-500 text-white border-b border-royal-800/40 relative overflow-hidden">
+          <div className="flex items-center justify-between gap-2 relative z-10 mb-2">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-sunset-400 shadow-sm" />
+              <span className="w-2.5 h-2.5 rounded-full bg-white/80 shadow-sm" />
+              <span className="w-2.5 h-2.5 rounded-full bg-royal-900 border border-white/40 shadow-sm" />
+            </div>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-white/80">THARI</span>
+          </div>
           <div className="flex items-center gap-3 relative z-10">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-950 to-indigo-900 dark:from-indigo-600 dark:to-violet-700 text-amber-300 font-black flex items-center justify-center text-sm shadow-craft-xs shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-sm border border-white/25 text-white font-black flex items-center justify-center text-sm shadow-sm shrink-0">
               {user.name.charAt(0).toUpperCase()}
             </div>
             <div className="overflow-hidden">
-              <p className="text-xs font-black text-slate-900 dark:text-slate-100 truncate leading-snug">{user.name}</p>
-              <span className="inline-block text-[10px] font-extrabold text-indigo-900 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200/70 dark:border-indigo-800/50 px-2 py-0.5 rounded-full mt-0.5">
+              <p className="text-xs font-black text-white truncate leading-snug">{user.name}</p>
+              <span className="inline-block text-[10px] font-extrabold text-white bg-white/15 border border-white/25 px-2 py-0.5 rounded-full mt-0.5">
                 {t(`roles.${user.role}`, user.role)}
               </span>
             </div>
           </div>
           {user.businessName && (
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 truncate font-medium">🏛️ {user.businessName}</p>
+            <p className="text-[11px] text-white/85 mt-2 truncate font-medium relative z-10">🏛️ {user.businessName}</p>
           )}
         </div>
 
@@ -159,7 +170,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
             return (
               <div key={sIdx} className="space-y-1">
                 {section.title && (
-                  <h4 className="px-3 text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                  <h4 className="px-3 text-[10px] font-black uppercase tracking-wider text-royal-600/70 dark:text-royal-300/70">
                     {section.title}
                   </h4>
                 )}
@@ -172,10 +183,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
                       onClick={onClose}
                       end={link.to.endsWith('/dashboard')}
                       className={({ isActive }) =>
-                        `flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${
+                        `flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 ${
                           isActive
-                            ? 'bg-gradient-to-r from-indigo-700 to-indigo-900 dark:from-indigo-600 dark:to-violet-700 text-white shadow-craft-xs dark:shadow-indigo-500/25'
-                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-stone-100/80 dark:hover:bg-slate-900/80'
+                            ? 'bg-thari-gradient text-white shadow-thari-glow'
+                            : 'text-slate-700 dark:text-slate-300 hover:text-royal-900 dark:hover:text-white hover:bg-gradient-to-r hover:from-royal-50/90 hover:to-sunset-50/70 dark:hover:from-royal-900/70 dark:hover:to-sunset-950/30'
                         }`
                       }
                     >
@@ -190,15 +201,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
         </div>
 
         {/* Footer District Hub Status */}
-        <div className="p-3.5 border-t border-stone-200/80 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/60 relative overflow-hidden">
+        <div className="p-3.5 border-t border-royal-100/80 dark:border-royal-800/80 bg-royal-50/50 dark:bg-royal-950/60 relative overflow-hidden">
           <div className="flex items-center justify-between text-[11px]">
-            <div className="flex items-center gap-2 font-bold text-slate-700 dark:text-slate-300">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <div className="flex items-center gap-2 font-bold text-royal-900 dark:text-slate-200">
+              <span className="w-2.5 h-2.5 rounded-full bg-sunset-500 animate-pulse shadow-sm" />
               <span className="truncate">
                 {language === 'ta' ? 'தமிழ்நாடு தறி நெட்வொர்க்' : 'TN Loom Network'}
               </span>
             </div>
-            <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500 font-semibold">Active</span>
+            <span className="text-[10px] font-mono text-sunset-600 dark:text-sunset-400 font-bold">Active</span>
           </div>
         </div>
       </aside>

@@ -32,6 +32,17 @@ export interface ExpirationNoticeParams {
   finalAmount: number;
 }
 
+export interface PaymentReceiptEmailParams {
+  toEmail: string;
+  recipientName: string;
+  roleLabel: 'Weaver' | 'Master';
+  requestId: string;
+  receiptId: string;
+  amount: number;
+  gatewayPaymentId: string;
+  paidAt: Date;
+}
+
 export class EmailService {
   private static instance: EmailService;
 
@@ -109,6 +120,30 @@ Hello ${params.recipientName},
 User confirmation was not received before the required deadline for work request ${params.requestId} (Scheduled for ${params.scheduledDate}).
 
 The work request has been released for reassignment according to platform rules.
+    `.trim();
+
+    return this.sendMail(params.toEmail, subject, textContent);
+  }
+
+  public async sendPaymentReceiptNotification(params: PaymentReceiptEmailParams): Promise<boolean> {
+    const subject = `Thari Payment Confirmation — ${params.requestId} (Receipt ${params.receiptId})`;
+    const textContent = `
+Hello ${params.recipientName},
+
+${
+  params.roleLabel === 'Weaver'
+    ? `Payment successful. Your full UPI payment for Work Request ${params.requestId} has been verified and completed.`
+    : `Full UPI payment received for Work Request ${params.requestId}.`
+}
+
+Receipt ID: ${params.receiptId}
+Work Request ID: ${params.requestId}
+Amount Paid: ₹${params.amount.toLocaleString('en-IN')}
+Payment Method: UPI
+Gateway Transaction Reference: ${params.gatewayPaymentId}
+Payment Date: ${new Date(params.paidAt).toLocaleString('en-IN')}
+
+Thank you for using Thari Jacquard Work Management Platform.
     `.trim();
 
     return this.sendMail(params.toEmail, subject, textContent);

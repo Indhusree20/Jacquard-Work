@@ -22,6 +22,8 @@ import { RequestDetailsPage } from './pages/weaver/RequestDetailsPage';
 import { UserFinalConfirmationPage } from './pages/weaver/UserFinalConfirmationPage';
 import { WorkRequestSuccessPage } from './pages/weaver/WorkRequestSuccessPage';
 import { WeaverProfilePage } from './pages/weaver/WeaverProfilePage';
+import { WeaverPayPage } from './pages/weaver/WeaverPayPage';
+import { WeaverPaymentsPage } from './pages/weaver/WeaverPaymentsPage';
 
 // Worker Pages
 import { WorkerDashboard } from './pages/worker/WorkerDashboard';
@@ -32,6 +34,7 @@ import { WorkerJobDetailsPage } from './pages/worker/WorkerJobDetailsPage';
 import { WorkerSchedulePage } from './pages/worker/WorkerSchedulePage';
 import { WorkerChargesPage } from './pages/worker/WorkerChargesPage';
 import { WorkerProfilePage } from './pages/worker/WorkerProfilePage';
+import { MasterPerformancePage } from './pages/worker/MasterPerformancePage';
 
 // Admin Pages
 import { AdminDashboard } from './pages/admin/AdminDashboard';
@@ -59,6 +62,18 @@ export const App: React.FC = () => {
                   <Route path="/login" element={<LoginPage />} />
                   <Route path="/register" element={<RegisterPage />} />
 
+                  {/* Official QR Secure Payment Route (requires authenticated Weaver / Admin) */}
+                  <Route
+                    path="/pay/:token"
+                    element={
+                      <ProtectedRoute allowedRoles={['WEAVER', 'ADMIN', 'PRIMARY_ADMIN']}>
+                        <DashboardLayout />
+                      </ProtectedRoute>
+                    }
+                  >
+                    <Route index element={<WeaverPayPage />} />
+                  </Route>
+
                   {/* Weaver Portal */}
                   <Route
                     path="/weaver"
@@ -76,6 +91,7 @@ export const App: React.FC = () => {
                     <Route path="requests" element={<MyRequestsPage />} />
                     <Route path="requests/:id" element={<RequestDetailsPage />} />
                     <Route path="requests/:id/confirm-final" element={<UserFinalConfirmationPage />} />
+                    <Route path="payments" element={<WeaverPaymentsPage />} />
                     <Route path="profile" element={<WeaverProfilePage />} />
                     
                     {/* Safe redirects for deprecated My Job routes */}
@@ -100,6 +116,7 @@ export const App: React.FC = () => {
                     <Route path="jobs" element={<WorkerJobsPage />} />
                     <Route path="jobs/:id" element={<WorkerJobDetailsPage />} />
                     <Route path="schedule" element={<WorkerSchedulePage />} />
+                    <Route path="performance" element={<MasterPerformancePage />} />
                     <Route path="charges" element={<WorkerChargesPage />} />
                     <Route path="history" element={<WorkerJobsPage />} />
                     <Route path="profile" element={<WorkerProfilePage />} />

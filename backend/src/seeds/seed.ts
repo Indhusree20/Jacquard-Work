@@ -186,6 +186,7 @@ export const seedDatabase = async () => {
       preferredLanguage: 'ta',
       experienceYears: 24,
       specialization: ['Jacquard Box Setup', 'Card Punching', 'Harness Building'],
+      serviceCategories: ['BORDER', 'SELF', 'TURNING', 'STAND', 'BOX', 'EMBOSS'],
       isAvailable: true,
       location: {
         address: '15, Gugai Thari Street',
@@ -195,6 +196,52 @@ export const seedDatabase = async () => {
         state: 'Tamil Nadu',
         lat: 11.644,
         lng: 78.16
+      }
+    });
+
+    await User.create({
+      name: 'Suresh Master (சுரேஷ் ஆசாரி)',
+      email: 'suresh.master@gmail.com',
+      phone: '9887766554',
+      passwordHash: workerPassword,
+      role: 'JACQUARD_WORKER',
+      status: 'ACTIVE',
+      preferredLanguage: 'ta',
+      experienceYears: 18,
+      specialization: ['Border', 'Turning', 'Box Fitting'],
+      serviceCategories: ['BORDER', 'TURNING', 'BOX'],
+      isAvailable: true,
+      location: {
+        address: '45, Loom Street, Ammapet',
+        city: 'Salem',
+        district: 'Salem',
+        pincode: '636001',
+        state: 'Tamil Nadu',
+        lat: 11.66,
+        lng: 78.14
+      }
+    });
+
+    await User.create({
+      name: 'Murugan Master (முருகன் ஆசாரி)',
+      email: 'murugan.kanchi@gmail.com',
+      phone: '9443388776',
+      passwordHash: workerPassword,
+      role: 'JACQUARD_WORKER',
+      status: 'ACTIVE',
+      preferredLanguage: 'ta',
+      experienceYears: 15,
+      specialization: ['Border', 'Self', 'Stand Fitting'],
+      serviceCategories: ['BORDER', 'SELF', 'STAND'],
+      isAvailable: true,
+      location: {
+        address: '12, Weaver Street, Pillaiyarpalayam',
+        city: 'Kanchipuram',
+        district: 'Kanchipuram',
+        pincode: '631501',
+        state: 'Tamil Nadu',
+        lat: 12.8342,
+        lng: 79.7036
       }
     });
 

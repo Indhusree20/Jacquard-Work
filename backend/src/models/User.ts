@@ -32,6 +32,7 @@ export interface IUser extends Document {
   preferredLanguage: 'en' | 'ta';
   experienceYears?: number;
   specialization?: string[];
+  serviceCategories?: string[];
   loomCount?: number;
   businessName?: string;
   location?: IUserLocation;
@@ -86,6 +87,7 @@ const UserSchema = new Schema<IUser>(
     preferredLanguage: { type: String, enum: ['en', 'ta'], default: 'en' },
     experienceYears: { type: Number },
     specialization: [{ type: String }],
+    serviceCategories: [{ type: String, uppercase: true, trim: true }],
     loomCount: { type: Number },
     businessName: { type: String },
     location: { type: UserLocationSchema },
@@ -95,6 +97,8 @@ const UserSchema = new Schema<IUser>(
     timestamps: true
   }
 );
+
+UserSchema.index({ role: 1, status: 1, 'location.district': 1, isAvailable: 1 });
 
 UserSchema.methods.comparePassword = async function (candidatePassword: string): Promise<boolean> {
   if (!this.passwordHash) {

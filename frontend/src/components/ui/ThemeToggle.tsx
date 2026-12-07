@@ -27,15 +27,15 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({ className = '' }) => {
       }
       className={`relative inline-flex items-center justify-center p-2 rounded-xl transition-all duration-300 border cursor-pointer select-none active:scale-95 ${
         isDark
-          ? 'bg-slate-900/90 hover:bg-slate-800 text-amber-300 border-indigo-500/30 hover:border-indigo-400/60 shadow-lg shadow-indigo-950/50 hover:shadow-indigo-500/20'
-          : 'bg-white hover:bg-amber-50/80 text-amber-600 border-stone-200/90 hover:border-amber-300 shadow-2xs hover:shadow-xs'
+          ? 'bg-royal-900/90 hover:bg-royal-800 text-sunset-400 border-sunset-500/40 hover:border-sunset-400/70 shadow-lg shadow-royal-950/60'
+          : 'bg-white hover:bg-sunset-50 text-sunset-500 border-royal-200/80 hover:border-sunset-300 shadow-2xs hover:shadow-xs'
       } ${className}`}
     >
       <div className="relative w-5 h-5 flex items-center justify-center">
         {isDark ? (
-          <Moon className="w-4 h-4 text-amber-300 transition-transform duration-300 rotate-0 scale-100 filter drop-shadow-[0_0_6px_rgba(252,211,77,0.5)]" />
+          <Moon className="w-4 h-4 text-sunset-300 transition-transform duration-300 rotate-0 scale-100 filter drop-shadow-[0_0_6px_rgba(241,102,35,0.6)]" />
         ) : (
-          <Sun className="w-4 h-4 text-amber-600 transition-transform duration-300 rotate-0 scale-100 filter drop-shadow-[0_0_4px_rgba(245,158,11,0.4)]" />
+          <Sun className="w-4 h-4 text-sunset-500 transition-transform duration-300 rotate-0 scale-100 filter drop-shadow-[0_0_4px_rgba(241,102,35,0.45)]" />
         )}
       </div>
       <span className="sr-only">Toggle theme</span>

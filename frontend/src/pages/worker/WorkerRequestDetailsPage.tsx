@@ -11,6 +11,7 @@ import { Input } from '../../components/ui/Input';
 import { Modal } from '../../components/ui/Modal';
 import { LocationMapViewer } from '../../components/ui/LocationMapViewer';
 import { ThariWatermark } from '../../components/ui/ThariWatermark';
+import { PaymentQrCard } from '../../components/payment/PaymentQrCard';
 import {
   ArrowLeft,
   Layers,
@@ -28,7 +29,8 @@ import {
   Wrench,
   AlertCircle,
   Sparkles,
-  XCircle
+  XCircle,
+  PlayCircle
 } from 'lucide-react';
 
 export const WorkerRequestDetailsPage: React.FC = () => {
@@ -53,6 +55,12 @@ export const WorkerRequestDetailsPage: React.FC = () => {
   const [declineModalOpen, setDeclineModalOpen] = useState(false);
   const [declineReason, setDeclineReason] = useState('');
   const [isDeclining, setIsDeclining] = useState(false);
+
+  // Start / Complete Work Request State
+  const [isStartingWork, setIsStartingWork] = useState(false);
+  const [completeModalOpen, setCompleteModalOpen] = useState(false);
+  const [completionNotes, setCompletionNotes] = useState('');
+  const [isCompletingWork, setIsCompletingWork] = useState(false);
 
   const fetchRequestDetails = async () => {
     if (!id) return;
@@ -126,6 +134,42 @@ export const WorkerRequestDetailsPage: React.FC = () => {
       alert(err.response?.data?.message || 'Failed to decline request.');
     } finally {
       setIsDeclining(false);
+    }
+  };
+
+  const handleStartWork = async () => {
+    if (!id) return;
+    setIsStartingWork(true);
+    try {
+      const res = await workRequestApi.startWorkRequest(id);
+      if (res.success) {
+        fetchRequestDetails();
+      }
+    } catch (err: any) {
+      alert(err.response?.data?.message || 'Failed to start work.');
+    } finally {
+      setIsStartingWork(false);
+    }
+  };
+
+  const handleCompleteWork = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!id) return;
+    setIsCompletingWork(true);
+    try {
+      const res = await workRequestApi.completeWorkRequest(id, {
+        paymentStatus: 'UNPAID',
+        paidAmount: 0,
+        completionNotes: completionNotes || 'Work completed at loom site.'
+      });
+      if (res.success) {
+        setCompleteModalOpen(false);
+        fetchRequestDetails();
+      }
+    } catch (err: any) {
+      alert(err.response?.data?.message || 'Failed to complete work.');
+    } finally {
+      setIsCompletingWork(false);
     }
   };
 
@@ -358,8 +402,82 @@ export const WorkerRequestDetailsPage: React.FC = () => {
           )}
         </div>
 
-        {/* Right Col: Master Acceptance & Final Charges Form */}
+        {/* Right Col: Master Execution OR Acceptance & Final Charges Form */}
         <div className="lg:col-span-5 space-y-6">
+          {['SCHEDULED', 'CONFIRMED', 'USER_FINAL_CONFIRMED', 'IN_PROGRESS', 'COMPLETED'].includes(request.status) ? (
+            <Card className="border-stone-200/90 shadow-craft-xs">
+              <CardHeader
+                title={
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-700" />
+                    <span>{language === 'ta' ? 'பணி செயல்பாடு & நிறைவு' : 'Work Execution & Completion'}</span>
+                  </div>
+                }
+                subtitle={
+                  language === 'ta'
+                    ? 'தறி பணியை தொடங்கி, முடிந்தவுடன் கட்டண நிலையைப் பதிவு செய்யவும்'
+                    : 'Track on-site work start and submit verified completion & payment report'
+                }
+              />
+              <CardContent className="space-y-4">
+                <div className="p-4 bg-stone-50 rounded-xl border border-stone-200 space-y-2 text-xs">
+                  <div className="flex justify-between">
+                    <span className="text-slate-500 font-bold">{language === 'ta' ? 'உறுதி செய்த தேதி' : 'Scheduled Date'}</span>
+                    <span className="font-bold text-slate-900">
+                      {request.finalChargeSnapshot?.selectedDate || request.selectedWorkDate || new Date(request.requiredDate).toLocaleDateString()}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-500 font-bold">{language === 'ta' ? 'இறுதி தொகை' : 'Final Amount'}</span>
+                    <span className="font-mono font-black text-indigo-950">
+                      ₹{(request.finalAmount || request.estimatedAmount || 0).toLocaleString('en-IN')}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-500 font-bold">{language === 'ta' ? 'கட்டண நிலை' : 'Payment Status'}</span>
+                    <Badge status={request.paymentStatus} size="sm" />
+                  </div>
+                  {request.startedAt && (
+                    <div className="flex justify-between">
+                      <span className="text-slate-500 font-bold">{language === 'ta' ? 'தொடங்கிய நேரம்' : 'Started At'}</span>
+                      <span className="font-mono text-slate-800">{new Date(request.startedAt).toLocaleString()}</span>
+                    </div>
+                  )}
+                  {request.completedAt && (
+                    <div className="flex justify-between">
+                      <span className="text-slate-500 font-bold">{language === 'ta' ? 'முடிந்த நேரம்' : 'Completed At'}</span>
+                      <span className="font-mono text-emerald-800 font-bold">{new Date(request.completedAt).toLocaleString()}</span>
+                    </div>
+                  )}
+                </div>
+
+                {['SCHEDULED', 'CONFIRMED', 'USER_FINAL_CONFIRMED'].includes(request.status) && (
+                  <Button
+                    size="lg"
+                    variant="secondary"
+                    onClick={handleStartWork}
+                    isLoading={isStartingWork}
+                    className="w-full"
+                    icon={<PlayCircle className="w-4 h-4" />}
+                  >
+                    <span>{language === 'ta' ? 'தறியில் வேலையை தொடங்கு' : 'Start Work at Loom'}</span>
+                  </Button>
+                )}
+
+                {['SCHEDULED', 'IN_PROGRESS'].includes(request.status) && (
+                  <Button
+                    size="lg"
+                    variant="success"
+                    onClick={() => setCompleteModalOpen(true)}
+                    className="w-full"
+                    icon={<CheckCircle2 className="w-4 h-4" />}
+                  >
+                    <span>{language === 'ta' ? 'பணி நிறைவு & QR கட்டணம்' : 'Complete Work & Generate Payment QR'}</span>
+                  </Button>
+                )}
+              </CardContent>
+            </Card>
+          ) : (
           <Card className="border-stone-200/90 shadow-craft-xs">
             <CardHeader
               title={
@@ -554,8 +672,64 @@ export const WorkerRequestDetailsPage: React.FC = () => {
               </form>
             </CardContent>
           </Card>
+          )}
+
+          {request.status === 'COMPLETED' && (
+            <PaymentQrCard
+              workRequestId={request._id}
+              requestStatus={request.status}
+              paymentStatus={request.paymentStatus}
+              confirmedAmount={request.finalAmount || request.estimatedAmount || 0}
+              onStatusRefresh={fetchRequestDetails}
+            />
+          )}
         </div>
       </div>
+
+      {/* Complete Work Modal */}
+      <Modal
+        isOpen={completeModalOpen}
+        onClose={() => setCompleteModalOpen(false)}
+        title={language === 'ta' ? 'பணி நிறைவு & QR கட்டணம்' : 'Complete Work & Generate Payment QR'}
+      >
+        <form onSubmit={handleCompleteWork} className="space-y-4">
+          <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3.5 text-xs text-indigo-950 space-y-1.5">
+            <div className="flex items-center justify-between font-bold">
+              <span>{language === 'ta' ? 'உறுதி செய்யப்பட்ட இறுதித் தொகை' : 'Confirmed Final Amount (Locked)'}</span>
+              <span className="font-mono text-base font-black text-indigo-900">
+                ₹{(request.finalAmount || request.finalChargeSnapshot?.finalAmount || request.estimatedAmount || 0).toLocaleString('en-IN')}
+              </span>
+            </div>
+            <p className="text-[11px] text-indigo-800">
+              {language === 'ta'
+                ? 'பணியை முடித்ததாகக் குறிப்பிட்டதும், நெசவாளர் UPI மூலம் முழுத் தொகையையும் செலுத்த பிரத்யேக Thari Payment QR உருவாக்கப்படும்.'
+                : 'Marking work complete sets payment status to Pending (UNPAID) and generates a unique Thari Payment QR code for the Weaver to pay the full confirmed amount via UPI.'}
+            </p>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1">
+              {language === 'ta' ? 'நிறைவு குறிப்புகள்' : 'Completion Notes'}
+            </label>
+            <textarea
+              rows={2}
+              value={completionNotes}
+              onChange={(e) => setCompletionNotes(e.target.value)}
+              className="w-full rounded-xl border border-stone-300 p-2.5 text-xs"
+              placeholder={language === 'ta' ? 'பணி நிறைவு பற்றிய குறிப்பு...' : 'Work completed cleanly...'}
+            />
+          </div>
+
+          <div className="flex justify-end gap-2 pt-2 border-t border-stone-200">
+            <Button type="button" variant="outline" size="sm" onClick={() => setCompleteModalOpen(false)}>
+              {language === 'ta' ? 'ரத்து' : 'Cancel'}
+            </Button>
+            <Button type="submit" variant="success" size="sm" isLoading={isCompletingWork}>
+              {language === 'ta' ? 'பணியை முடித்து QR உருவாக்கு' : 'Confirm Completion & Unlock QR'}
+            </Button>
+          </div>
+        </form>
+      </Modal>
 
       {/* Master Decline Request Modal */}
       <Modal

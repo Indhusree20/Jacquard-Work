@@ -16,6 +16,11 @@ import { SocketService } from '../services/SocketService';
 import { StorageService } from '../services/StorageService';
 import { EmailService } from '../services/EmailService';
 import { ENV } from '../config/env';
+import {
+  resolveRequiredServiceCategories,
+  validatePreferredMasterEligibility
+} from '../services/masterAnalyticsService';
+import { getEligibleMastersDiscovery } from './masterAnalyticsController';
 
 const requestItemSchema = z.object({
   serviceId: z.string().min(1),
@@ -29,7 +34,10 @@ const createWorkRequestSchema = z.object({
   preferredMasterId: z.string().optional(),
   selectedOptions: z.record(z.any()).default({}),
   items: z.array(requestItemSchema).optional(),
-  quantity: z.preprocess((val) => Number(val), z.number().min(1).default(1)),
+  quantity: z.preprocess(
+    (val) => (val === undefined || val === null || val === '' ? 1 : Number(val)),
+    z.number().min(1).default(1)
+  ),
   description: z.preprocess((val) => (val === undefined || val === null ? '' : String(val)), z.string()).optional().default(''),
   additionalRequirements: z.string().optional(),
   requiredDate: z.string().optional(),
@@ -203,29 +211,26 @@ export const createWorkRequest = async (
 
     let preferredMasterDoc: any = null;
     if (validated.preferredMasterId) {
-      preferredMasterDoc = await User.findOne({
-        _id: validated.preferredMasterId,
-        role: 'JACQUARD_WORKER',
-        status: 'ACTIVE'
+      const requiredCategories = await resolveRequiredServiceCategories({
+        serviceId: validated.serviceId,
+        items: validated.items
       });
-      if (!preferredMasterDoc) {
+
+      const eligibility = await validatePreferredMasterEligibility({
+        masterId: validated.preferredMasterId,
+        district: validated.location?.district,
+        requiredCategories
+      });
+
+      if (!eligibility.eligible || !eligibility.master) {
         res.status(400).json({
           success: false,
-          message: 'The selected Preferred Master is inactive or does not exist.'
+          message: eligibility.reason || 'Selected Preferred Master is not eligible for this work request.'
         });
         return;
       }
-      if (
-        preferredMasterDoc.location?.district &&
-        validated.location?.district &&
-        preferredMasterDoc.location.district.trim().toLowerCase() !== validated.location.district.trim().toLowerCase()
-      ) {
-        res.status(400).json({
-          success: false,
-          message: `Selected Preferred Master serves ${preferredMasterDoc.location.district} and is not available in ${validated.location.district}.`
-        });
-        return;
-      }
+
+      preferredMasterDoc = eligibility.master;
     }
 
     const requestId = await generateRequestId();
@@ -466,8 +471,8 @@ export const getWorkRequests = async (
     const [requests, total] = await Promise.all([
       WorkRequest.find(query)
         .populate('weaverId', 'name email phone businessName location avatar')
-        .populate('assignedWorkerId', 'name email phone experienceYears avatar')
-        .populate('preferredWorkerId', 'name email phone experienceYears avatar specialization location')
+        .populate('assignedWorkerId', 'name experienceYears avatar specialization serviceCategories location.district location.city')
+        .populate('preferredWorkerId', 'name experienceYears avatar specialization serviceCategories location.district location.city isAvailable')
         .populate('serviceId')
         .populate('workTypeId')
         .sort({ createdAt: -1 })
@@ -500,9 +505,9 @@ export const getWorkRequestById = async (
 
     const workRequest = await WorkRequest.findById(id)
       .populate('weaverId', 'name email phone businessName location avatar')
-      .populate('assignedWorkerId', 'name email phone experienceYears avatar specialization')
-      .populate('preferredWorkerId', 'name email phone experienceYears avatar specialization location isAvailable')
-      .populate('assignmentHistory.workerId', 'name email phone avatar role')
+      .populate('assignedWorkerId', 'name email phone experienceYears avatar specialization serviceCategories location.district location.city')
+      .populate('preferredWorkerId', 'name experienceYears avatar specialization serviceCategories location.district location.city isAvailable')
+      .populate('assignmentHistory.workerId', 'name avatar role')
       .populate('serviceId')
       .populate('workTypeId');
 
@@ -1232,43 +1237,109 @@ export const checkAndExpirePendingConfirmations = async (
 };
 
 /**
- * Industry-grade: Get list of eligible Masters for a work request based on district & availability
+ * Start Work on a SCHEDULED / CONFIRMED Work Request and record startedAt timestamp
+ */
+export const startWorkRequest = async (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    if (!req.user) {
+      res.status(401).json({ success: false, message: 'Authentication required.' });
+      return;
+    }
+
+    const { id } = req.params;
+    const workRequest = await WorkRequest.findById(id)
+      .populate('weaverId', 'name email phone')
+      .populate('assignedWorkerId', 'name experienceYears avatar');
+
+    if (!workRequest) {
+      res.status(404).json({ success: false, message: 'Work request not found.' });
+      return;
+    }
+
+    const isWorker = req.user.role === 'JACQUARD_WORKER';
+    const isAdmin = req.user.role === 'ADMIN' || req.user.role === 'PRIMARY_ADMIN';
+
+    if (
+      isWorker &&
+      (!workRequest.assignedWorkerId ||
+        workRequest.assignedWorkerId._id.toString() !== req.user._id.toString())
+    ) {
+      res.status(403).json({ success: false, message: 'You are not assigned to this work request.' });
+      return;
+    }
+
+    if (!isWorker && !isAdmin) {
+      res.status(403).json({ success: false, message: 'Only the assigned Jacquard Master or Admin can start work.' });
+      return;
+    }
+
+    if (!['SCHEDULED', 'CONFIRMED', 'USER_FINAL_CONFIRMED'].includes(workRequest.status)) {
+      res.status(400).json({
+        success: false,
+        message: `Cannot start work for request in ${workRequest.status} status.`
+      });
+      return;
+    }
+
+    const previousStatus = workRequest.status;
+    workRequest.status = 'IN_PROGRESS';
+    if (!workRequest.startedAt) {
+      workRequest.startedAt = new Date();
+    }
+    await workRequest.save();
+
+    await JobStatusHistory.create({
+      requestId: workRequest._id,
+      previousStatus,
+      newStatus: 'IN_PROGRESS',
+      changedBy: req.user._id,
+      note: `Work started at loom site by ${req.user.name}.`
+    });
+
+    const job = await Job.findOne({ requestId: workRequest._id });
+    if (job) {
+      job.status = 'IN_PROGRESS';
+      if (!job.actualStartTime) {
+        job.actualStartTime = workRequest.startedAt;
+      }
+      await job.save();
+    }
+
+    await recordAuditLog(req, 'START_WORK_REQUEST', 'WorkRequest', id, {
+      requestId: workRequest.requestId,
+      startedAt: workRequest.startedAt
+    });
+
+    if (workRequest.weaverId) {
+      SocketService.emitToUser(workRequest.weaverId._id.toString(), 'WORK_REQUEST_STARTED', {
+        requestId: workRequest.requestId,
+        startedBy: req.user.name
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: 'Work started and marked as IN_PROGRESS.',
+      data: { workRequest }
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * Industry-grade: Get list of eligible Masters for a work request based on district, service & availability
  */
 export const getEligibleMasters = async (
   req: AuthRequest,
   res: Response,
   next: NextFunction
 ): Promise<void> => {
-  try {
-    const { district, serviceId } = req.query;
-
-    const query: any = {
-      role: 'JACQUARD_WORKER',
-      status: 'ACTIVE',
-      isAvailable: { $ne: false }
-    };
-
-    if (district && typeof district === 'string' && district.trim()) {
-      const cleanDistrict = district.trim();
-      query.$or = [
-        { 'location.district': { $regex: new RegExp(`^${cleanDistrict}$`, 'i') } },
-        { 'location.district': { $exists: false } },
-        { 'location.district': '' },
-        { 'location.district': null }
-      ];
-    }
-
-    const masters = await User.find(query)
-      .select('_id name phone experienceYears specialization avatar location isAvailable businessName')
-      .sort({ experienceYears: -1, name: 1 });
-
-    res.status(200).json({
-      success: true,
-      data: { masters }
-    });
-  } catch (error) {
-    next(error);
-  }
+  await getEligibleMastersDiscovery(req, res, next);
 };
 
 /**

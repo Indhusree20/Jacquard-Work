@@ -22,7 +22,7 @@ export const ThariBackground: React.FC<ThariBackgroundProps> = ({
   }[intensity];
 
   return (
-    <div className={`relative min-h-screen w-full bg-[#faf9f6] text-stone-900 dark:bg-[#070b14] dark:text-slate-100 transition-colors duration-300 ${className}`}>
+    <div className={`relative min-h-screen w-full bg-[#faf8fc] text-[#16133d] dark:bg-[#100e2b] dark:text-slate-100 transition-colors duration-300 ${className}`}>
       {/* Fixed Full-Page Thari Background Visual Layer */}
       <div
         className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden"
@@ -43,16 +43,28 @@ export const ThariBackground: React.FC<ThariBackgroundProps> = ({
         />
 
         {/* Soft Protective Overlay with balanced translucency */}
-        <div className="absolute inset-0 bg-[#faf9f6]/72 dark:bg-[#070b14]/88 backdrop-blur-[0.2px] transition-colors duration-300" />
+        <div className="absolute inset-0 bg-[#faf8fc]/78 dark:bg-[#100e2b]/84 backdrop-blur-[0.4px] transition-colors duration-300" />
 
-        {/* Vibrant Radial Gradient for Central Content Clarity & Ambience */}
-        <div className="absolute inset-0 bg-radial from-white/20 dark:from-indigo-600/10 via-transparent to-stone-100/30 dark:to-slate-950/70" />
-
-        {/* Ambient Vibrant Mesh in Dark Mode */}
-        <div className="absolute inset-0 hidden dark:block bg-gradient-to-tr from-indigo-950/35 via-transparent to-amber-950/20" />
+        {/* Dual-Corner #f16623 Sunset & #262262 Royal Indigo Atmospheric Glows */}
+        <div
+          className="absolute -top-32 -left-32 w-[36rem] h-[36rem] rounded-full opacity-25 dark:opacity-35 blur-3xl"
+          style={{ background: 'radial-gradient(circle, #f16623 0%, transparent 70%)' }}
+        />
+        <div
+          className="absolute -top-24 -right-24 w-[34rem] h-[34rem] rounded-full opacity-20 dark:opacity-55 blur-3xl"
+          style={{ background: 'radial-gradient(circle, #262262 0%, transparent 72%)' }}
+        />
+        <div
+          className="absolute -bottom-32 -right-24 w-[38rem] h-[38rem] rounded-full opacity-22 dark:opacity-35 blur-3xl"
+          style={{ background: 'radial-gradient(circle, #f16623 0%, transparent 70%)' }}
+        />
+        <div
+          className="absolute -bottom-28 -left-24 w-[34rem] h-[34rem] rounded-full opacity-18 dark:opacity-50 blur-3xl"
+          style={{ background: 'radial-gradient(circle, #262262 0%, transparent 72%)' }}
+        />
 
         {/* Micro Warp-Weft Texture Sheen */}
-        <div className="absolute inset-0 bg-loom-pattern opacity-35 dark:opacity-30 mix-blend-multiply dark:mix-blend-screen" />
+        <div className="absolute inset-0 bg-loom-pattern opacity-45 dark:opacity-40 mix-blend-multiply dark:mix-blend-screen" />
       </div>
 
       {/* Application Content Layer */}

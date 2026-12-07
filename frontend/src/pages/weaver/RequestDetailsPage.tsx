@@ -11,6 +11,7 @@ import { Modal } from '../../components/ui/Modal';
 import { StatusTimeline } from '../../components/ui/StatusTimeline';
 import { LocationMapViewer } from '../../components/ui/LocationMapViewer';
 import { ThariWatermark } from '../../components/ui/ThariWatermark';
+import { DigitalReceiptModal } from '../../components/payment/DigitalReceiptModal';
 import {
   ArrowLeft,
   Calendar,
@@ -26,7 +27,8 @@ import {
   Briefcase,
   AlertCircle,
   UserCheck,
-  Sparkles
+  Sparkles,
+  Receipt
 } from 'lucide-react';
 
 export const RequestDetailsPage: React.FC = () => {
@@ -50,6 +52,7 @@ export const RequestDetailsPage: React.FC = () => {
   // Cancel Request Modal
   const [cancelModalOpen, setCancelModalOpen] = useState(false);
   const [cancelReason, setCancelReason] = useState('');
+  const [receiptModalOpen, setReceiptModalOpen] = useState(false);
 
   const fetchDetails = async () => {
     if (!id) return;
@@ -528,6 +531,55 @@ export const RequestDetailsPage: React.FC = () => {
 
         {/* Right Column: Artisan Quotations */}
         <div className="lg:col-span-5 space-y-6">
+          {request.status === 'COMPLETED' && (
+            <Card className="border-stone-200/90 shadow-craft-xs">
+              <CardHeader
+                title={
+                  <div className="flex items-center justify-between gap-2">
+                    <span>{language === 'ta' ? 'கட்டணம் & டிஜிட்டல் ரசீது' : 'Payment & Verified Receipt'}</span>
+                    <Badge status={request.paymentStatus || 'UNPAID'} size="sm" />
+                  </div>
+                }
+                subtitle={
+                  request.paymentStatus === 'PAID'
+                    ? language === 'ta'
+                      ? 'முழு தொகையும் UPI மூலம் சரிபார்க்கப்பட்டது'
+                      : 'Full confirmed amount verified via Thari UPI'
+                    : language === 'ta'
+                      ? 'ஆசாரியின் QR குறியீட்டை ஸ்கேன் செய்து முழுத் தொகையைச் செலுத்தவும்'
+                      : 'Scan Master’s official Thari Payment QR to complete full UPI payment'
+                }
+              />
+              <CardContent className="space-y-3 text-xs sm:text-sm">
+                <div className="flex items-center justify-between rounded-xl bg-stone-50 p-3 border border-stone-200">
+                  <span className="text-slate-600 font-semibold">
+                    {language === 'ta' ? 'இறுதித் தொகை' : 'Confirmed Full Amount'}
+                  </span>
+                  <span className="font-mono font-black text-indigo-950 text-base">
+                    ₹{Number(request.finalAmount ?? request.estimatedAmount ?? 0).toLocaleString('en-IN')}
+                  </span>
+                </div>
+                {request.paymentStatus === 'PAID' ? (
+                  <Button
+                    variant="success"
+                    size="sm"
+                    onClick={() => setReceiptModalOpen(true)}
+                    className="w-full"
+                    icon={<Receipt className="w-4 h-4" />}
+                  >
+                    <span>{language === 'ta' ? 'டிஜிட்டல் ரசீதைப் பார்க்கவும்' : 'View Verified Digital Receipt'}</span>
+                  </Button>
+                ) : (
+                  <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3">
+                    {language === 'ta'
+                      ? 'இந்தப் பணிக்கு ஆசாரி வழங்கும் Thari QR குறியீட்டை ஸ்கேன் செய்து முழுத் தொகையையும் ஒரே UPI பரிவர்த்தனையில் செலுத்தவும்.'
+                      : 'Ask the Master to display their Thari Payment QR code. Scanning opens Thari Secure UPI Checkout locked to the exact confirmed amount.'}
+                  </p>
+                )}
+              </CardContent>
+            </Card>
+          )}
+
           <Card className="border-stone-200/90 shadow-craft-xs">
             <CardHeader
               title={
@@ -734,6 +786,12 @@ export const RequestDetailsPage: React.FC = () => {
           </div>
         </div>
       </Modal>
+
+      <DigitalReceiptModal
+        isOpen={receiptModalOpen}
+        onClose={() => setReceiptModalOpen(false)}
+        workRequestId={request._id}
+      />
     </div>
   );
 };

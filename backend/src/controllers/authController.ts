@@ -102,6 +102,7 @@ const registerSchema = z.object({
   district: z.string().optional(),
   experienceYears: z.number().optional(),
   specialization: z.array(z.string()).optional(),
+  serviceCategories: z.array(z.string()).optional(),
   loomCount: z.number().optional(),
   businessName: z.string().optional(),
   preferredLanguage: z.enum(['en', 'ta']).optional(),
@@ -217,6 +218,7 @@ export const register = async (req: Request, res: Response, next: NextFunction):
       authProvider: 'local',
       experienceYears: validatedData.experienceYears,
       specialization: validatedData.specialization,
+      serviceCategories: validatedData.serviceCategories,
       loomCount: validatedData.loomCount,
       businessName: validatedData.businessName,
       preferredLanguage: validatedData.preferredLanguage || 'en',
@@ -476,6 +478,7 @@ export const googleAuth = async (req: Request, res: Response, next: NextFunction
       loomCount: role === 'WEAVER' ? (Number(loomCount) || 4) : undefined,
       experienceYears: role === 'JACQUARD_WORKER' ? (Number(experienceYears) || 5) : undefined,
       specialization: role === 'JACQUARD_WORKER' ? (Array.isArray(specialization) ? specialization : (specialization ? specialization.split(',').map((s: string) => s.trim()) : ['Jacquard Box Setup'])) : undefined,
+      serviceCategories: role === 'JACQUARD_WORKER' && Array.isArray(req.body.serviceCategories) ? req.body.serviceCategories : undefined,
       location: resolvedLocation
     });
 
@@ -557,6 +560,7 @@ export const updateProfile = async (req: AuthRequest, res: Response, next: NextF
       loomCount,
       experienceYears,
       specialization,
+      serviceCategories,
       location,
       preferredLanguage,
       isAvailable
@@ -571,6 +575,7 @@ export const updateProfile = async (req: AuthRequest, res: Response, next: NextF
         ...(loomCount !== undefined && { loomCount }),
         ...(experienceYears !== undefined && { experienceYears }),
         ...(specialization && { specialization }),
+        ...(Array.isArray(serviceCategories) && { serviceCategories }),
         ...(location && { location }),
         ...(preferredLanguage && { preferredLanguage }),
         ...(isAvailable !== undefined && { isAvailable })

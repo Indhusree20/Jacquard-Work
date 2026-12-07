@@ -64,4 +64,6 @@ const JobSchema = new Schema<IJob>(
   }
 );
 
+JobSchema.index({ workerId: 1, status: 1 });
+
 export const Job = mongoose.model<IJob>('Job', JobSchema);

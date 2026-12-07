@@ -51,7 +51,7 @@ export const ThariLogo: React.FC<ThariLogoProps> = ({
       } ${className}`}
     >
       <div
-        className={`relative flex items-center justify-center shrink-0 rounded-2xl bg-gradient-to-br from-amber-50/80 via-white to-stone-100 p-1 border border-amber-200/80 shadow-craft-xs transition-transform duration-200 ${
+        className={`relative flex items-center justify-center shrink-0 rounded-2xl bg-gradient-to-br from-royal-900/10 via-white to-sunset-500/15 dark:from-royal-900 dark:via-[#262262] dark:to-sunset-600/40 p-1 border border-royal-200/80 dark:border-sunset-500/40 shadow-craft-xs transition-transform duration-200 ${
           sizeDimensions[size]
         } ${iconClassName}`}
       >
@@ -66,13 +66,13 @@ export const ThariLogo: React.FC<ThariLogoProps> = ({
       {withText && (
         <div className="leading-tight">
           <span
-            className={`tracking-tight text-slate-900 block ${titleSizes[size]}`}
+            className={`tracking-tight text-royal-950 dark:text-white block ${titleSizes[size]}`}
           >
             {language === 'ta' ? 'ஜாகார்ட் தளம்' : 'JacquardWork'}
           </span>
           {showSubtitle && (
             <span
-              className={`text-amber-800 font-extrabold tracking-wider uppercase block mt-0.5 ${subtitleSizes[size]}`}
+              className={`text-sunset-600 dark:text-sunset-400 font-extrabold tracking-wider uppercase block mt-0.5 ${subtitleSizes[size]}`}
             >
               {language === 'ta' ? 'பாரம்பரிய கைத்தறி இணைப்பு' : 'Handloom Ecosystem'}
             </span>

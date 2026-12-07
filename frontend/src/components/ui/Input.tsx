@@ -35,7 +35,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             } ${rightIcon ? 'pr-10' : 'pr-3.5'} ${
               error
                 ? 'border-red-400 dark:border-red-500 text-red-950 dark:text-red-200 focus:ring-2 focus:ring-red-500/20 focus:border-red-600 bg-red-50/20 dark:bg-red-950/20'
-                : 'border-stone-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 hover:border-stone-400 dark:hover:border-slate-600 focus:ring-2 focus:ring-indigo-600/20 dark:focus:ring-indigo-400/25 focus:border-indigo-700 dark:focus:border-indigo-500 placeholder:text-slate-400 dark:placeholder:text-slate-500'
+                : 'border-royal-200/80 dark:border-royal-700/70 text-royal-950 dark:text-slate-100 bg-white dark:bg-[#141136] hover:border-royal-300 dark:hover:border-sunset-500/60 focus:ring-2 focus:ring-sunset-500/25 focus:border-sunset-500 dark:focus:border-sunset-400 placeholder:text-slate-400 dark:placeholder:text-slate-400/70'
             } ${className}`}
             {...props}
           />

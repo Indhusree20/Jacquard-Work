@@ -44,6 +44,7 @@ export interface IUser {
   preferredLanguage?: 'en' | 'ta';
   experienceYears?: number;
   specialization?: string[];
+  serviceCategories?: string[];
   loomCount?: number;
   businessName?: string;
   location?: IUserLocation;
@@ -311,6 +312,7 @@ export interface IWorkRequest {
   paymentMode?: PaymentMode;
   paidAmount?: number;
   paidAt?: string;
+  startedAt?: string;
   completedAt?: string;
   completionNotes?: string;
   estimatedAmount?: number;
@@ -458,3 +460,232 @@ export interface IAdminUser {
   };
   createdAt: string;
 }
+
+export type AvailabilityBadgeStatus = 'AVAILABLE' | 'BUSY' | 'UNAVAILABLE';
+export type AnalyticsRangePreset = '7d' | '30d' | '3m' | '6m' | 'year' | 'custom' | 'all';
+
+export interface IMasterPublicMetrics {
+  completedWorks: number;
+  acceptedRequests: number;
+  eligibleRequests: number;
+  acceptanceRate: number | null;
+  acceptanceRateSufficient: boolean;
+  avgCompletionTimeHours: number | null;
+  timedCompletionCount: number;
+  completionTimeSufficient: boolean;
+  verifiedRatingAvg: number | null;
+  verifiedRatingCount: number;
+}
+
+export interface IMasterPublicProfile {
+  _id: string;
+  name: string;
+  avatar?: string;
+  district: string;
+  city?: string;
+  experienceYears?: number;
+  specialization: string[];
+  serviceCategories: string[];
+  isAvailable: boolean;
+  availabilityStatus: AvailabilityBadgeStatus;
+  activeWorkloadCount: number;
+  dateConflict: boolean;
+  selectable: boolean;
+  eligible?: boolean;
+  ineligibilityReason?: string | null;
+  metrics: IMasterPublicMetrics;
+}
+
+export interface IMasterKpis {
+  totalRequestsReceived: number;
+  completedWorks: number;
+  pendingWorks: number;
+  pendingReviewCount: number;
+  activeInPipelineCount: number;
+  acceptedRequests: number;
+  rejectedRequests: number;
+  monthlyEarnings: number;
+  totalEarningsInRange: number;
+  pendingUnpaidEarnings: number;
+  avgCompletionTimeHours: number | null;
+  timedCompletionCount: number;
+  acceptanceRate: number | null;
+  eligibleRequestsForAcceptance: number;
+  sufficientData: {
+    completionTime: boolean;
+    acceptanceRate: boolean;
+  };
+}
+
+export interface IMasterBriefRequest {
+  _id: string;
+  requestId: string;
+  status: WorkRequestStatus;
+  preferredStatus?: PreferredMasterStatus;
+  paymentStatus: PaymentStatus;
+  district?: string;
+  city?: string;
+  weaverName: string;
+  serviceName: { en: string; ta: string };
+  scheduledDate?: string;
+  finalAmount: number;
+  paidAmount: number;
+  startedAt?: string | null;
+  completedAt?: string | null;
+  createdAt: string;
+}
+
+export interface IMasterPerformanceData {
+  filter: {
+    range: AnalyticsRangePreset;
+    startDate: string | null;
+    endDate: string | null;
+  };
+  kpis: IMasterKpis;
+  charts: {
+    monthlyCompletion: Array<{ monthKey: string; label: string; completedCount: number }>;
+    monthlyEarnings: Array<{ monthKey: string; label: string; earnings: number; unpaidAmount: number }>;
+    serviceDistribution: Array<{
+      category: string;
+      name: { en: string; ta: string };
+      count: number;
+      completedCount: number;
+      earnings: number;
+    }>;
+    statusDistribution: Array<{ status: string; count: number }>;
+    monthlyAcceptanceRate: Array<{
+      monthKey: string;
+      label: string;
+      accepted: number;
+      eligible: number;
+      rate: number | null;
+    }>;
+  };
+  sections: {
+    recentRequests: {
+      items: IMasterBriefRequest[];
+      total: number;
+      page: number;
+      pages: number;
+    };
+    upcomingScheduled: IMasterBriefRequest[];
+    recentlyCompleted: IMasterBriefRequest[];
+    serviceWisePerformance: Array<{
+      category: string;
+      name: { en: string; ta: string };
+      totalRequests: number;
+      completedCount: number;
+      earnings: number;
+      timedCount: number;
+      avgCompletionTimeHours: number | null;
+    }>;
+    monthlySummary: Array<{
+      monthKey: string;
+      label: string;
+      requestsReceived: number;
+      accepted: number;
+      rejected: number;
+      completed: number;
+      acceptanceRate: number | null;
+      earnings: number;
+    }>;
+  };
+}
+
+export interface IDigitalReceipt {
+  receiptId: string;
+  paymentRef: string;
+  workRequestId: string;
+  requestId: string;
+  weaverName: string;
+  weaverEmail?: string;
+  masterName: string;
+  masterDistrict?: string;
+  serviceType: string;
+  serviceOption?: string;
+  quantity?: number | null;
+  unit?: string;
+  confirmedAmount: number;
+  amountPaid: number;
+  currency: string;
+  paymentMethod: 'UPI';
+  gateway: string;
+  gatewayOrderId?: string;
+  gatewayPaymentId?: string;
+  paidAt: string;
+  verifiedAt?: string;
+  status: 'SUCCESS';
+}
+
+export interface IPaymentQrData {
+  sessionId: string;
+  status: 'ACTIVE' | 'PROCESSING' | 'PAID' | 'EXPIRED' | 'SUPERSEDED';
+  paymentUrl: string;
+  qrDataUrl: string;
+  qrSvg?: string;
+  confirmedAmount: number;
+  currency: string;
+  expiresAt: string;
+  createdAt: string;
+  reused?: boolean;
+  workRequest: {
+    _id: string;
+    requestId: string;
+    weaverName: string;
+    masterName: string;
+    serviceType: string;
+    completedAt?: string;
+    paymentStatus: string;
+  };
+}
+
+export interface IQrSessionDetails {
+  alreadyPaid: boolean;
+  status: 'PAID' | 'PROCESSING' | 'UNPAID';
+  sessionId?: string;
+  expiresAt?: string;
+  gatewayMode?: 'razorpay' | 'sandbox';
+  workRequest: {
+    _id: string;
+    requestId: string;
+    weaverName: string;
+    masterName: string;
+    serviceType: string;
+    serviceOption?: string;
+    quantity?: number | null;
+    unit?: string;
+    completedAt?: string;
+    confirmedAmount: number;
+    amountPaid: number;
+    outstandingAmount: number;
+    paymentStatus: string;
+  };
+  activeTransaction?: {
+    paymentRef: string;
+    gatewayOrderId?: string;
+    status: string;
+    amount: number;
+  } | null;
+  lastFailureReason?: string | null;
+  receipt?: IDigitalReceipt;
+}
+
+export interface ICreateOrderResponse {
+  reusedOrder?: boolean;
+  data: {
+    paymentRef: string;
+    gateway: string;
+    gatewayMode: 'razorpay' | 'sandbox';
+    orderId: string;
+    amountPaise: number;
+    confirmedAmount: number;
+    currency: string;
+    keyId: string;
+    prefill: {
+      name?: string;
+      email?: string;
+      contact?: string;
+    };
+  };
+}
+

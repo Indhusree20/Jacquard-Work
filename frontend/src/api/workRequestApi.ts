@@ -68,6 +68,13 @@ export const workRequestApi = {
     return res.data;
   },
 
+  startWorkRequest: async (id: string) => {
+    const res = await apiClient.post<{ success: boolean; message: string; data: { workRequest: IWorkRequest } }>(
+      `/work-requests/${id}/start`
+    );
+    return res.data;
+  },
+
   updatePaymentStatus: async (
     id: string,
     payload: {
@@ -108,7 +115,18 @@ export const workRequestApi = {
     return res.data;
   },
 
-  getEligibleMasters: async (params?: { district?: string; serviceId?: string }) => {
+  getEligibleMasters: async (params?: {
+    district?: string;
+    serviceId?: string;
+    serviceIds?: string;
+    serviceCategories?: string;
+    preferredDate1?: string;
+    preferredDate2?: string;
+    includeUnavailable?: boolean;
+    availability?: string;
+    search?: string;
+    sortBy?: string;
+  }) => {
     const res = await apiClient.get<{ success: boolean; data: { masters: any[] } }>(
       '/work-requests/eligible-masters',
       { params }

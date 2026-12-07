@@ -27,7 +27,8 @@ export const LoginPage: React.FC = () => {
 
   const handleAuthSuccess = (token: string, user: any) => {
     login(token, user);
-    const from = (location.state as any)?.from?.pathname;
+    const fromObj = (location.state as any)?.from;
+    const from = fromObj ? `${fromObj.pathname || ''}${fromObj.search || ''}` : null;
     if (from) {
       navigate(from, { replace: true });
     } else {
@@ -72,19 +73,20 @@ export const LoginPage: React.FC = () => {
             <div className="flex justify-center">
               <ThariLogo size="xl" textPosition="bottom" />
             </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/70 dark:bg-amber-950/60 border border-amber-300/60 dark:border-amber-700/60 text-amber-900 dark:text-amber-200 text-xs font-bold shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-royal-900/10 to-sunset-500/15 dark:from-royal-900/80 dark:to-sunset-950/60 border border-sunset-400/40 text-royal-900 dark:text-sunset-300 text-xs font-bold shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 text-sunset-500" />
               <span>{language === 'ta' ? 'பாரம்பரிய கைத்தறி போர்டல்' : 'Traditional Handloom Portal'}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black text-royal-950 dark:text-white tracking-tight">
               {t('auth.loginTitle', 'Sign In to Jacquard Platform')}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-sm mx-auto">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300/85 max-w-sm mx-auto">
               {t('auth.loginSubtitle', 'Sign in to access your handloom coordination dashboard')}
             </p>
           </div>
 
-          <Card className="shadow-craft dark:shadow-2xl dark:shadow-slate-950/80 border-stone-200/90 dark:border-slate-800/90 relative overflow-hidden bg-white/98 dark:bg-slate-900/95 backdrop-blur-md">
+          <Card className="shadow-craft-lg dark:shadow-pill-elevated border-royal-100 dark:border-royal-700/70 relative overflow-hidden bg-white/95 dark:bg-[#191642]/92 backdrop-blur-xl">
+            <div className="h-[3px] w-full bg-thari-gradient" />
             <CardContent className="p-6 sm:p-8 space-y-5">
               {successMessage && (
                 <div className="p-3.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-xl text-xs font-medium text-emerald-800 dark:text-emerald-300 flex items-start gap-2.5 animate-fade-in">

@@ -7,6 +7,7 @@ import {
   masterDeclineWorkRequest,
   allowOtherMasters,
   cancelWorkRequest,
+  startWorkRequest,
   completeWorkRequest,
   updatePaymentStatus,
   masterAcceptAndSetFinalCharges,
@@ -14,6 +15,7 @@ import {
   checkAndExpirePendingConfirmations
 } from '../controllers/workRequestController';
 import { authenticate } from '../middlewares/auth';
+import { requireRole } from '../middlewares/role';
 import { uploadDesignFiles } from '../middlewares/upload';
 
 const router = Router();
@@ -26,8 +28,9 @@ router.get('/eligible-masters', getEligibleMasters);
 router.post('/check-expirations', checkAndExpirePendingConfirmations);
 router.get('/:id', getWorkRequestById);
 router.patch('/:id/cancel', cancelWorkRequest);
+router.post('/:id/start', startWorkRequest);
 router.post('/:id/complete', completeWorkRequest);
-router.patch('/:id/payment-status', updatePaymentStatus);
+router.patch('/:id/payment-status', requireRole('ADMIN', 'PRIMARY_ADMIN'), updatePaymentStatus);
 router.post('/:id/master-charges', masterAcceptAndSetFinalCharges);
 router.post('/:id/decline', masterDeclineWorkRequest);
 router.post('/:id/allow-other-masters', allowOtherMasters);

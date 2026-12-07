@@ -13,11 +13,25 @@ export const WorkerProfilePage: React.FC = () => {
   const { user, updateUserData } = useAuth();
   const { language } = useLanguage();
 
+  const SERVICE_OPTIONS = [
+    { key: 'BORDER', en: 'Border', ta: 'பார்டர்' },
+    { key: 'SELF', en: 'Self', ta: 'செல்ப்' },
+    { key: 'TURNING', en: 'Turning', ta: 'டர்னிங்' },
+    { key: 'STAND', en: 'Stand Fitting', ta: 'ஸ்டாண்ட்' },
+    { key: 'BOX', en: 'Box Fitting', ta: 'பாக்ஸ்' },
+    { key: 'EMBOSS', en: 'MBO Service', ta: 'MBO' }
+  ];
+
   const [name, setName] = useState(user?.name || '');
   const [phone, setPhone] = useState(user?.phone || '');
   const [experienceYears, setExperienceYears] = useState(user?.experienceYears || 15);
   const [specialization, setSpecialization] = useState(
     user?.specialization?.join(', ') || 'Jacquard Box Setup, Card Punching'
+  );
+  const [serviceCategories, setServiceCategories] = useState<string[]>(
+    user?.serviceCategories && user.serviceCategories.length > 0
+      ? user.serviceCategories
+      : ['BORDER', 'BOX']
   );
   const [address, setAddress] = useState(user?.location?.address || '');
   const [city, setCity] = useState(user?.location?.city || 'Salem');
@@ -36,7 +50,8 @@ export const WorkerProfilePage: React.FC = () => {
         name,
         phone,
         experienceYears: Number(experienceYears),
-        specialization: specialization.split(',').map((s) => s.trim()),
+        specialization: specialization.split(',').map((s) => s.trim()).filter(Boolean),
+        serviceCategories,
         location: {
           address,
           city,
@@ -100,6 +115,35 @@ export const WorkerProfilePage: React.FC = () => {
                 value={specialization}
                 onChange={(e) => setSpecialization(e.target.value)}
               />
+            </div>
+
+            <div className="space-y-2">
+              <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider">
+                {language === 'ta' ? 'ஆதரிக்கப்படும் ஜாக்கார்ட் சேவைகள்' : 'Supported Jacquard Services'}
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {SERVICE_OPTIONS.map((opt) => {
+                  const active = serviceCategories.includes(opt.key);
+                  return (
+                    <button
+                      key={opt.key}
+                      type="button"
+                      onClick={() =>
+                        setServiceCategories((prev) =>
+                          prev.includes(opt.key) ? prev.filter((c) => c !== opt.key) : [...prev, opt.key]
+                        )
+                      }
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-madder-800 text-white border-madder-800'
+                          : 'bg-stone-50 text-slate-700 border-stone-200 hover:bg-stone-100'
+                      }`}
+                    >
+                      {language === 'ta' ? opt.ta : opt.en}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="space-y-3 pt-2 border-t border-stone-100">

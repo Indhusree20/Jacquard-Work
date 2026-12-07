@@ -55,7 +55,8 @@ export const WeaverDashboard: React.FC = () => {
   return (
     <div className="space-y-6 relative pb-12">
       {/* Thari Watermark in Dashboard Header */}
-      <div className="relative bg-gradient-to-r from-stone-50 via-white to-amber-50/40 dark:from-slate-900/90 dark:via-slate-950 dark:to-indigo-950/40 rounded-2xl p-6 sm:p-8 border border-stone-200/90 dark:border-slate-800/90 shadow-craft-xs dark:shadow-2xl overflow-hidden transition-colors duration-300">
+      <div className="relative bg-gradient-to-br from-white via-royal-50/40 to-sunset-50/50 dark:from-[#191642]/95 dark:via-[#262262]/90 dark:to-[#3b2042]/90 rounded-2xl p-6 sm:p-8 border border-royal-100/90 dark:border-royal-700/70 shadow-craft dark:shadow-pill-elevated overflow-hidden transition-colors duration-300">
+        <div className="absolute top-0 inset-x-0 h-[3px] bg-thari-gradient" />
         <ThariWatermark
           variant="loom-watermark"
           position="top-right"
@@ -65,12 +66,16 @@ export const WeaverDashboard: React.FC = () => {
         />
 
         <div className="relative z-10 max-w-2xl space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-950 dark:text-indigo-200 text-xs font-black shadow-2xs">
-            <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-royal-900/10 to-sunset-500/15 dark:from-royal-800/80 dark:to-sunset-950/60 border border-sunset-400/40 text-royal-950 dark:text-sunset-300 text-xs font-black shadow-2xs">
+            <Sparkles className="w-3.5 h-3.5 text-sunset-500" />
             <span>{t('weaver.dashboardTitle', 'Weaver Control Center')}</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">
-            {language === 'ta' ? `வணக்கம், ${user?.name}` : `Welcome, ${user?.name}`}
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-royal-950 dark:text-white">
+            {language === 'ta' ? (
+              <>வணக்கம், <span className="text-gradient-thari">{user?.name}</span></>
+            ) : (
+              <>Welcome, <span className="text-gradient-thari">{user?.name}</span></>
+            )}
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             {t(

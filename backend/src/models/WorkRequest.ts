@@ -134,8 +134,12 @@ export interface IWorkRequest extends Document {
   status: WorkRequestStatus;
   paymentStatus: PaymentStatus;
   paymentMode?: PaymentMode;
+  paymentMethod?: 'UPI' | 'CASH' | 'ONLINE' | 'OTHER';
+  paymentTransactionId?: Types.ObjectId;
+  receiptId?: string;
   paidAmount?: number;
   paidAt?: Date;
+  startedAt?: Date;
   completedAt?: Date;
   completionNotes?: string;
   estimatedAmount?: number;
@@ -323,8 +327,15 @@ const WorkRequestSchema = new Schema<IWorkRequest>(
       type: String,
       enum: ['CASH', 'ONLINE', 'OTHER']
     },
+    paymentMethod: {
+      type: String,
+      enum: ['UPI', 'CASH', 'ONLINE', 'OTHER']
+    },
+    paymentTransactionId: { type: Schema.Types.ObjectId, ref: 'PaymentTransaction' },
+    receiptId: { type: String },
     paidAmount: { type: Number, default: 0 },
     paidAt: { type: Date },
+    startedAt: { type: Date },
     completedAt: { type: Date },
     completionNotes: { type: String },
     estimatedAmount: { type: Number },
@@ -337,5 +348,10 @@ const WorkRequestSchema = new Schema<IWorkRequest>(
     timestamps: true
   }
 );
+
+WorkRequestSchema.index({ assignedWorkerId: 1, status: 1, completedAt: -1 });
+WorkRequestSchema.index({ preferredWorkerId: 1, preferredStatus: 1, createdAt: -1 });
+WorkRequestSchema.index({ excludedWorkerIds: 1 });
+WorkRequestSchema.index({ 'location.district': 1, status: 1 });
 
 export const WorkRequest = mongoose.model<IWorkRequest>('WorkRequest', WorkRequestSchema);

@@ -8,10 +8,13 @@
     "home": "முகப்பு",
     "dashboard": "டாஷ்போர்டு",
     "newRequest": "புதிய வேலை கோரிக்கை",
-    "myRequests": "என் கோரிக்கைகள்",
+    "myRequests": "என் வேலை கோரிக்கைகள்",
+    "chooseMaster": "விருப்ப ஆசாரி தேர்வு",
     "availableRequests": "கிடைக்கும் வேலைகள்",
+    "workRequests": "பணி கோரிக்கைகள்",
     "myJobs": "என் பணிகள்",
     "schedule": "பணி அட்டவணை",
+    "performance": "செயல்திறன்",
     "charges": "கட்டணம் & வருவாய்",
     "history": "முந்தைய பணிகள்",
     "services": "ஜாக்கார்ட் சேவைகள்",
@@ -94,6 +97,10 @@
     "REQUESTED": "கோரப்பட்டது",
     "UNDER_REVIEW": "பரிசீலனையில்",
     "QUOTED": "விலை பெறப்பட்டது",
+    "MASTER_ACCEPTED": "ஆசாரி ஏற்றுக்கொண்டார்",
+    "FINAL_CHARGES_PENDING_USER": "நெசவாளர் ஒப்புதலுக்கு நிலுவையில்",
+    "USER_FINAL_CONFIRMED": "இறுதி கட்டணம் உறுதியானது",
+    "USER_CONFIRMATION_EXPIRED": "ஒப்புதல் காலாவதியானது",
     "CONFIRMED": "வேலை உறுதியானது",
     "SCHEDULED": "திட்டமிடப்பட்டது",
     "IN_PROGRESS": "வேலை நடக்கிறது",
@@ -204,6 +211,56 @@
     "goToDashboard": "டாஷ்போர்டுக்கு செல்க",
     "viewRequest": "கோரிக்கை விவரங்களை காண்க",
     "createAnother": "மற்றொரு கோரிக்கை உருவாக்குக"
+  },
+  "performance": {
+    "badge": "ஆசாரி செயல்திறன்",
+    "title": "ஆசாரி செயல்திறன் & பகுப்பாய்வு",
+    "insufficientData": "போதுமான தரவு இல்லை"
+  },
+  "masterDiscovery": {
+    "title": "விருப்ப ஆசாரியைத் தேர்வு செய்யவும்",
+    "chooseBtn": "இந்த ஆசாரியைத் தேர்ந்தெடு",
+    "compareBtn": "ஆசாரிகளை ஒப்பிடு",
+    "available": "கிடைக்கிறார்",
+    "busy": "பணியில்",
+    "unavailable": "தற்போது கிடைக்கவில்லை"
+  },
+  "voice": {
+    "badge": "தறி குரல் உதவியாளர்",
+    "startSpeaking": "பேசத் தொடங்குங்கள்",
+    "listening": "கேட்டுக்கொண்டிருக்கிறது",
+    "processing": "உங்கள் கோரிக்கை செயலாக்கப்படுகிறது",
+    "reviewDetails": "விவரங்களைச் சரிபார்க்கவும்",
+    "confirmRequest": "கோரிக்கையை உறுதிப்படுத்தவும்",
+    "tryAgain": "மீண்டும் முயற்சிக்கவும்"
+  },
+  "qrPayment": {
+    "cardTitle": "அதிகாரப்பூர்வ தறி கட்டண QR",
+    "fullAmountDue": "உறுதி செய்யப்பட்ட முழு கட்டணத் தொகை",
+    "lockedNotice": "தொகை தரவுத்தளத்தில் பூட்டப்பட்டுள்ளது. பகுதி கட்டணம் அல்லது கைமுறை மாற்றம் அனுமதிக்கப்படாது.",
+    "downloadQr": "QR பதிவிறக்கு",
+    "printQr": "QR அச்சிடு",
+    "copyLink": "இணைப்பை நகலெடு",
+    "regenerateQr": "புதிய QR உருவாக்கு",
+    "paidInFull": "முழுத் தொகையும் தறி UPI மூலம் சரிபார்க்கப்பட்டது",
+    "viewReceipt": "டிஜிட்டல் ரசீதைப் பார்",
+    "securePageTitle": "தறி – பாதுகாப்பான கட்டணம்",
+    "alreadyCompleted": "கட்டணம் ஏற்கனவே முடிந்தது",
+    "outstandingFullAmount": "செலுத்த வேண்டிய முழுத் தொகை (முழுக் கட்டணம் மட்டும்)"
+  },
+  "receipt": {
+    "title": "தறி – கட்டண ரசீது",
+    "confirmedAmountPaid": "செலுத்திய முழுத் தொகை",
+    "receiptId": "ரசீது எண்",
+    "requestId": "கோரிக்கை எண்",
+    "weaverName": "நெசவாளர் பெயர்",
+    "masterName": "ஆசாரி பெயர்",
+    "serviceDetails": "சேவை விவரங்கள்",
+    "paymentMethod": "கட்டண முறை",
+    "gatewayRef": "பரிவர்த்தனை எண்",
+    "paidTimestamp": "செலுத்திய நேரம்",
+    "print": "ரசீதை அச்சிடு",
+    "download": "ரசீதை பதிவிறக்கு"
   }
 }
 

@@ -15,6 +15,18 @@ export const ENV = {
   EMAIL_PROVIDER: process.env.EMAIL_PROVIDER || 'console',
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID || '',
   GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET || '',
-  GOOGLE_CALLBACK_URL: process.env.GOOGLE_CALLBACK_URL || 'http://localhost:3000/login'
+  GOOGLE_CALLBACK_URL: process.env.GOOGLE_CALLBACK_URL || 'http://localhost:3000/login',
+  GEMINI_API_KEY: process.env.GEMINI_API_KEY || '',
+  OPENAI_API_KEY: process.env.OPENAI_API_KEY || '',
+  VOICE_PROVIDER_TIMEOUT_MS: process.env.VOICE_PROVIDER_TIMEOUT_MS
+    ? parseInt(process.env.VOICE_PROVIDER_TIMEOUT_MS, 10)
+    : 15000,
+  RAZORPAY_KEY_ID: process.env.RAZORPAY_KEY_ID || '',
+  RAZORPAY_KEY_SECRET: process.env.RAZORPAY_KEY_SECRET || '',
+  RAZORPAY_WEBHOOK_SECRET: process.env.RAZORPAY_WEBHOOK_SECRET || '',
+  PAYMENT_GATEWAY_MODE: (process.env.PAYMENT_GATEWAY_MODE ||
+    (process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET ? 'razorpay' : 'sandbox')) as
+    | 'razorpay'
+    | 'sandbox'
 };
 

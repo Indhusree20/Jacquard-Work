@@ -20,8 +20,7 @@ import {
   ArrowRight,
   IndianRupee,
   Sparkles,
-  ToggleLeft,
-  ToggleRight
+  BarChart3
 } from 'lucide-react';
 
 export const WorkerDashboard: React.FC = () => {
@@ -71,7 +70,8 @@ export const WorkerDashboard: React.FC = () => {
   return (
     <div className="space-y-6 relative pb-12">
       {/* Master Welcome Header */}
-      <div className="relative bg-gradient-to-r from-stone-50 via-amber-50/20 to-indigo-50/30 dark:from-slate-900/90 dark:via-indigo-950/40 dark:to-slate-900/90 rounded-2xl p-6 sm:p-8 border border-stone-200/90 dark:border-indigo-500/20 shadow-craft-xs dark:shadow-indigo-950/30 overflow-hidden">
+      <div className="relative bg-gradient-to-br from-white via-royal-50/40 to-sunset-50/50 dark:from-[#191642]/95 dark:via-[#262262]/90 dark:to-[#3b2042]/90 rounded-2xl p-6 sm:p-8 border border-royal-100/90 dark:border-royal-700/70 shadow-craft dark:shadow-pill-elevated overflow-hidden">
+        <div className="absolute top-0 inset-x-0 h-[3px] bg-thari-gradient" />
         <ThariWatermark
           variant="jacquard-harness"
           position="top-right"
@@ -82,15 +82,15 @@ export const WorkerDashboard: React.FC = () => {
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 relative z-10">
           <div className="space-y-2 max-w-xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500/15 to-amber-600/10 dark:from-amber-500/20 dark:to-amber-600/20 border border-amber-300/60 dark:border-amber-400/30 text-amber-900 dark:text-amber-300 text-xs font-black shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 animate-pulse" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-royal-900/10 to-sunset-500/15 dark:from-royal-800/80 dark:to-sunset-950/60 border border-sunset-400/40 text-royal-900 dark:text-sunset-300 text-xs font-black shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 text-sunset-500 animate-pulse" />
               <span>{t('worker.dashboardTitle', 'Jacquard Master Artisan Portal')}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-slate-100">
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-royal-950 dark:text-white">
               {language === 'ta' ? (
-                <>வணக்கம், <span className="text-gradient-vibrant">{user?.name}</span></>
+                <>வணக்கம், <span className="text-gradient-thari">{user?.name}</span></>
               ) : (
-                <>Welcome, <span className="text-gradient-vibrant">{user?.name}</span></>
+                <>Welcome, <span className="text-gradient-thari">{user?.name}</span></>
               )}
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -120,6 +120,11 @@ export const WorkerDashboard: React.FC = () => {
             >
               {isAvailable ? 'Set as Busy' : 'Set as Available'}
             </Button>
+            <Link to="/worker/performance" className="w-full">
+              <Button size="xs" variant="secondary" className="w-full text-xs font-bold" icon={<BarChart3 className="w-3.5 h-3.5" />}>
+                {language === 'ta' ? 'செயல்திறன் அறிக்கை' : 'Performance Analytics'}
+              </Button>
+            </Link>
           </div>
         </div>
       </div>

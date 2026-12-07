@@ -34,21 +34,21 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       'group relative inline-flex items-center justify-center font-bold tracking-tight rounded-xl transition-all duration-200 select-none focus:outline-hidden focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none active:scale-[0.985] cursor-pointer';
 
     const variants = {
-      // Primary: Vibrant Royal Indigo to Violet with glow & elevation
+      // Primary: Signature #262262 -> #f16623 Gradient with Ambient Glow
       primary:
-        'bg-gradient-to-r from-indigo-700 via-indigo-800 to-indigo-950 dark:from-indigo-600 dark:via-indigo-700 dark:to-violet-800 text-white shadow-craft-sm hover:shadow-craft dark:shadow-indigo-500/25 hover:dark:shadow-indigo-500/40 border border-indigo-700/80 dark:border-indigo-500/50 hover:-translate-y-0.5 active:translate-y-0 focus:ring-indigo-600/40',
+        'bg-gradient-to-r from-[#262262] via-[#6e384e] to-[#f16623] text-white shadow-thari-glow hover:brightness-110 border border-white/15 hover:-translate-y-0.5 active:translate-y-0 focus:ring-[#f16623]/40',
       
-      // Secondary: Warm Vibrant Amber Gold
+      // Secondary: Vibrant Sunset Tangerine (#f16623)
       secondary:
-        'bg-gradient-to-r from-amber-500 to-amber-600 dark:from-amber-400 dark:to-amber-500 text-slate-950 shadow-craft-sm hover:shadow-craft dark:shadow-amber-500/25 hover:dark:shadow-amber-500/40 border border-amber-600/40 dark:border-amber-400/50 hover:-translate-y-0.5 active:translate-y-0 focus:ring-amber-500/40 font-extrabold',
+        'bg-gradient-to-r from-[#f16623] to-[#e04f13] text-white shadow-craft-sm hover:shadow-thari-glow border border-[#f16623]/60 hover:-translate-y-0.5 active:translate-y-0 focus:ring-[#f16623]/40 font-extrabold',
       
-      // Outline: Clean White / Dark Slate with Natural Textile Stone Border
+      // Outline: Clean White / Deep Royal with Subtle Border & Tangerine Hover
       outline:
-        'bg-white dark:bg-slate-900 hover:bg-stone-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-stone-200 dark:border-slate-700 shadow-craft-xs hover:shadow-craft-sm hover:border-stone-300 dark:hover:border-slate-600 focus:ring-indigo-500/20 hover:-translate-y-0.5 active:translate-y-0',
+        'bg-white dark:bg-[#191642] hover:bg-royal-50/70 dark:hover:bg-royal-800/80 text-royal-900 dark:text-slate-100 border border-royal-200/80 dark:border-royal-700/80 shadow-craft-xs hover:shadow-craft-sm hover:border-sunset-400/70 dark:hover:border-sunset-400/60 focus:ring-sunset-500/25 hover:-translate-y-0.5 active:translate-y-0',
       
       // Ghost: Interactive transparent
       ghost:
-        'text-slate-700 dark:text-slate-200 hover:bg-stone-100/80 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white focus:ring-stone-400/30 border border-transparent',
+        'text-royal-800 dark:text-slate-200 hover:bg-royal-50/90 dark:hover:bg-royal-900/70 hover:text-royal-950 dark:hover:text-white focus:ring-royal-400/30 border border-transparent',
       
       // Success: Vibrant Leaf Emerald
       success:
@@ -58,13 +58,13 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       danger:
         'bg-gradient-to-r from-red-600 to-rose-700 dark:from-red-500 dark:to-rose-600 text-white shadow-craft-sm hover:shadow-craft dark:shadow-red-500/25 border border-red-600/60 dark:border-red-500/50 hover:-translate-y-0.5 active:translate-y-0 focus:ring-red-600/40',
       
-      // Warning: Soft Alert Ochre
+      // Warning: Deep Royal Indigo Highlight
       warning:
-        'bg-gradient-to-r from-amber-600 to-amber-700 dark:from-amber-500 dark:to-amber-600 text-white shadow-craft-sm hover:shadow-craft dark:shadow-amber-500/25 border border-amber-600/60 dark:border-amber-500/50 hover:-translate-y-0.5 active:translate-y-0 focus:ring-amber-600/40',
+        'bg-gradient-to-r from-[#262262] to-[#3f3596] text-white shadow-craft-sm hover:shadow-craft border border-royal-600/60 hover:-translate-y-0.5 active:translate-y-0 focus:ring-royal-600/40',
       
-      // Accent: Warm Golden Sand / Dark Amber Pill
+      // Accent: Soft Sunset Tangerine / Royal Pill
       accent:
-        'bg-amber-100 dark:bg-amber-950/60 hover:bg-amber-200/80 dark:hover:bg-amber-900/60 text-amber-950 dark:text-amber-200 border border-amber-300/80 dark:border-amber-700/60 shadow-craft-xs hover:shadow-craft-sm focus:ring-amber-500/30 hover:-translate-y-0.5 active:translate-y-0'
+        'bg-sunset-100 dark:bg-sunset-950/60 hover:bg-sunset-200/80 dark:hover:bg-sunset-900/70 text-sunset-900 dark:text-sunset-200 border border-sunset-300/80 dark:border-sunset-600/50 shadow-craft-xs hover:shadow-craft-sm focus:ring-sunset-500/30 hover:-translate-y-0.5 active:translate-y-0'
     };
 
     const sizes = {

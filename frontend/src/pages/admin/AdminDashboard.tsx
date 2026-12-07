@@ -58,8 +58,9 @@ export const AdminDashboard: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12 relative">
-      {/* Light Clean / Dark Sleek Admin Command Center Header */}
-      <div className="relative bg-white dark:bg-slate-900/90 rounded-2xl p-6 sm:p-8 border border-stone-200/90 dark:border-slate-800/90 shadow-craft-xs dark:shadow-2xl overflow-hidden transition-colors duration-300">
+      {/* Admin Command Center Header */}
+      <div className="relative bg-gradient-to-br from-white via-royal-50/40 to-sunset-50/50 dark:from-[#191642]/95 dark:via-[#262262]/90 dark:to-[#3b2042]/90 rounded-2xl p-6 sm:p-8 border border-royal-100/90 dark:border-royal-700/70 shadow-craft dark:shadow-pill-elevated overflow-hidden transition-colors duration-300">
+        <div className="absolute top-0 inset-x-0 h-[3px] bg-thari-gradient" />
         <ThariWatermark
           variant="jacquard-harness"
           position="top-right"
@@ -70,11 +71,11 @@ export const AdminDashboard: React.FC = () => {
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-950 dark:text-indigo-200 text-xs font-black shadow-2xs">
-              <ShieldCheck className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-royal-900/10 to-sunset-500/15 dark:from-royal-800/80 dark:to-sunset-950/60 border border-sunset-400/40 text-royal-950 dark:text-sunset-300 text-xs font-black shadow-2xs">
+              <ShieldCheck className="w-3.5 h-3.5 text-sunset-500" />
               <span>{t('admin.dashboardTitle', 'Handloom Administration & Monitoring')}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-royal-950 dark:text-white">
               {language === 'ta' ? 'நிர்வாக கட்டுப்பாட்டு மையம்' : 'Platform Administration Command Center'}
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed">

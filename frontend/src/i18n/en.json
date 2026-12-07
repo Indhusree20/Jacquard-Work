@@ -8,10 +8,13 @@
     "home": "Home",
     "dashboard": "Dashboard",
     "newRequest": "New Work Request",
-    "myRequests": "My Requests",
+    "myRequests": "My Work Requests",
+    "chooseMaster": "Choose Preferred Master",
     "availableRequests": "Available Requests",
+    "workRequests": "Work Requests",
     "myJobs": "My Jobs",
     "schedule": "Schedule",
+    "performance": "Performance",
     "charges": "Charges & Earnings",
     "history": "Job History",
     "services": "Jacquard Services",
@@ -94,6 +97,10 @@
     "REQUESTED": "Requested",
     "UNDER_REVIEW": "Under Review",
     "QUOTED": "Quotation Received",
+    "MASTER_ACCEPTED": "Master Accepted",
+    "FINAL_CHARGES_PENDING_USER": "Awaiting Weaver Approval",
+    "USER_FINAL_CONFIRMED": "Final Charges Confirmed",
+    "USER_CONFIRMATION_EXPIRED": "Confirmation Expired",
     "CONFIRMED": "Work Confirmed",
     "SCHEDULED": "Scheduled",
     "IN_PROGRESS": "Work in Progress",
@@ -204,6 +211,56 @@
     "goToDashboard": "Go to Dashboard",
     "viewRequest": "View Request Details",
     "createAnother": "Create Another Request"
+  },
+  "performance": {
+    "badge": "MASTER PERFORMANCE",
+    "title": "Master Performance Dashboard",
+    "insufficientData": "Insufficient Data"
+  },
+  "masterDiscovery": {
+    "title": "Choose Your Preferred Master",
+    "chooseBtn": "Choose This Master",
+    "compareBtn": "Compare Masters",
+    "available": "Available",
+    "busy": "Busy",
+    "unavailable": "Currently Unavailable"
+  },
+  "voice": {
+    "badge": "Thari Voice Assistant",
+    "startSpeaking": "Start Speaking",
+    "listening": "Listening",
+    "processing": "Processing Your Request",
+    "reviewDetails": "Review Details",
+    "confirmRequest": "Confirm & Continue",
+    "tryAgain": "Try Again"
+  },
+  "qrPayment": {
+    "cardTitle": "Official Thari Payment QR",
+    "fullAmountDue": "Confirmed Full Amount Due",
+    "lockedNotice": "Amount is locked to the backend-confirmed total. Partial payments or manual status edits are disabled.",
+    "downloadQr": "Download QR",
+    "printQr": "Print QR",
+    "copyLink": "Copy Payment Link",
+    "regenerateQr": "Regenerate QR",
+    "paidInFull": "Full Amount Paid & Verified via Thari UPI",
+    "viewReceipt": "View Digital Receipt",
+    "securePageTitle": "THARI – SECURE PAYMENT",
+    "alreadyCompleted": "PAYMENT ALREADY COMPLETED",
+    "outstandingFullAmount": "Outstanding Amount Due (Full Payment Only)"
+  },
+  "receipt": {
+    "title": "THARI – PAYMENT RECEIPT",
+    "confirmedAmountPaid": "Confirmed Amount Paid",
+    "receiptId": "Receipt ID",
+    "requestId": "Request ID",
+    "weaverName": "Weaver Name",
+    "masterName": "Master Name",
+    "serviceDetails": "Service Details",
+    "paymentMethod": "Payment Method",
+    "gatewayRef": "Gateway Transaction Ref",
+    "paidTimestamp": "Paid Timestamp",
+    "print": "Print Receipt",
+    "download": "Download Receipt"
   }
 }
 
