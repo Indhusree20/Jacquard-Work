@@ -73,20 +73,35 @@ export const LoginPage: React.FC = () => {
             <div className="flex justify-center">
               <ThariLogo size="xl" textPosition="bottom" />
             </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-royal-900/10 to-sunset-500/15 dark:from-royal-900/80 dark:to-sunset-950/60 border border-sunset-400/40 text-royal-900 dark:text-sunset-300 text-xs font-bold shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-sunset-500" />
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#C7B7A3] border border-[#561C24]/30 text-black text-xs font-extrabold shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#561C24]" />
               <span>{language === 'ta' ? 'பாரம்பரிய கைத்தறி போர்டல்' : 'Traditional Handloom Portal'}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-royal-950 dark:text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black text-black dark:text-[#E8D8C4] tracking-tight">
               {t('auth.loginTitle', 'Sign In to Jacquard Platform')}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300/85 max-w-sm mx-auto">
+            <p className="text-xs sm:text-sm text-black/80 dark:text-[#C7B7A3] max-w-sm mx-auto font-medium">
               {t('auth.loginSubtitle', 'Sign in to access your handloom coordination dashboard')}
             </p>
           </div>
 
-          <Card className="shadow-craft-lg dark:shadow-pill-elevated border-royal-100 dark:border-royal-700/70 relative overflow-hidden bg-white/95 dark:bg-[#191642]/92 backdrop-blur-xl">
+          <Card className="shadow-craft-lg dark:shadow-pill-elevated border-[#C7B7A3] dark:border-[#6D2932] relative overflow-hidden bg-[#f3eadf] dark:bg-[#41151b]">
             <div className="h-[3px] w-full bg-thari-gradient" />
+            {/* Login / Register Mode Switch */}
+            <div className="grid grid-cols-2 gap-2 p-3 bg-[#E8D8C4] dark:bg-[#2e0d12] border-b border-[#C7B7A3] dark:border-[#6D2932]">
+              <Link
+                to="/login"
+                className="py-2 rounded-xl text-center text-xs font-extrabold bg-[#561C24] text-[#E8D8C4] shadow-2xs"
+              >
+                {t('nav.login', 'Sign In')}
+              </Link>
+              <Link
+                to="/register"
+                className="py-2 rounded-xl text-center text-xs font-extrabold bg-[#f3eadf] dark:bg-[#41151b] text-black dark:text-[#E8D8C4] border border-[#C7B7A3] dark:border-[#6D2932] hover:bg-[#C7B7A3]/50 dark:hover:bg-[#561C24] transition-colors"
+              >
+                {t('nav.register', 'Register')}
+              </Link>
+            </div>
             <CardContent className="p-6 sm:p-8 space-y-5">
               {successMessage && (
                 <div className="p-3.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-xl text-xs font-medium text-emerald-800 dark:text-emerald-300 flex items-start gap-2.5 animate-fade-in">
@@ -111,8 +126,8 @@ export const LoginPage: React.FC = () => {
               />
 
               <div className="relative flex items-center justify-center">
-                <div className="border-t border-stone-200 dark:border-slate-700 w-full" />
-                <span className="bg-white dark:bg-slate-900 px-3 text-[11px] font-bold text-stone-400 dark:text-slate-500 uppercase tracking-widest absolute transition-colors">
+                <div className="border-t border-[#C7B7A3] dark:border-[#6D2932] w-full" />
+                <span className="bg-[#f3eadf] dark:bg-[#41151b] px-3 text-[11px] font-bold text-[#561C24]/70 dark:text-[#C7B7A3] uppercase tracking-widest absolute transition-colors">
                   {t('auth.orDivider', 'OR')}
                 </span>
               </div>
@@ -151,9 +166,9 @@ export const LoginPage: React.FC = () => {
               </form>
 
               {/* Demo Accounts Quick Login */}
-              <div className="pt-4 border-t border-stone-100 dark:border-slate-800">
-                <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-stone-700 dark:text-slate-300 uppercase tracking-wider mb-2.5">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+              <div className="pt-4 border-t border-[#C7B7A3]/70 dark:border-[#6D2932]">
+                <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-black dark:text-[#E8D8C4] uppercase tracking-wider mb-2.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[#6D2932] dark:text-[#C7B7A3]" />
                   <span>{t('auth.demoAccounts', 'Quick Demo Accounts:')}</span>
                 </div>
 
@@ -161,46 +176,46 @@ export const LoginPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleQuickLogin('muthuswamy.weaver@gmail.com', 'Weaver@123')}
-                    className="p-2.5 rounded-xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-800/60 hover:border-indigo-600 dark:hover:border-indigo-500 hover:bg-indigo-50/50 dark:hover:bg-slate-800 text-left transition-all group cursor-pointer shadow-2xs hover:-translate-y-0.5"
+                    className="p-2.5 rounded-xl border border-[#C7B7A3] dark:border-[#6D2932] bg-[#E8D8C4] dark:bg-[#3a1218] hover:bg-[#C7B7A3]/60 dark:hover:bg-[#561C24] active:bg-[#C7B7A3] text-left transition-colors cursor-pointer shadow-2xs"
                   >
-                    <div className="flex items-center gap-1.5 font-bold text-stone-800 dark:text-slate-200 group-hover:text-indigo-900 dark:group-hover:text-indigo-300">
-                      <Building2 className="w-3.5 h-3.5 text-indigo-700 dark:text-indigo-400" />
+                    <div className="flex items-center gap-1.5 font-bold text-black dark:text-[#E8D8C4]">
+                      <Building2 className="w-3.5 h-3.5 text-[#561C24] dark:text-[#C7B7A3]" />
                       <span>Weaver</span>
                     </div>
-                    <span className="text-[10px] text-stone-500 dark:text-slate-400 block truncate mt-0.5">Muthuswamy (Salem)</span>
+                    <span className="text-[10px] text-black/75 dark:text-[#C7B7A3] block truncate mt-0.5">Muthuswamy (Salem)</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => handleQuickLogin('kandasamy.jacquard@gmail.com', 'Worker@123')}
-                    className="p-2.5 rounded-xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-800/60 hover:border-amber-600 dark:hover:border-amber-500 hover:bg-amber-50/50 dark:hover:bg-slate-800 text-left transition-all group cursor-pointer shadow-2xs hover:-translate-y-0.5"
+                    className="p-2.5 rounded-xl border border-[#C7B7A3] dark:border-[#6D2932] bg-[#E8D8C4] dark:bg-[#3a1218] hover:bg-[#C7B7A3]/60 dark:hover:bg-[#561C24] active:bg-[#C7B7A3] text-left transition-colors cursor-pointer shadow-2xs"
                   >
-                    <div className="flex items-center gap-1.5 font-bold text-stone-800 dark:text-slate-200 group-hover:text-amber-900 dark:group-hover:text-amber-300">
-                      <Wrench className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
+                    <div className="flex items-center gap-1.5 font-bold text-black dark:text-[#E8D8C4]">
+                      <Wrench className="w-3.5 h-3.5 text-[#6D2932] dark:text-[#C7B7A3]" />
                       <span>Master</span>
                     </div>
-                    <span className="text-[10px] text-stone-500 dark:text-slate-400 block truncate mt-0.5">Kandasamy (Salem)</span>
+                    <span className="text-[10px] text-black/75 dark:text-[#C7B7A3] block truncate mt-0.5">Kandasamy (Salem)</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => handleQuickLogin('admin@jacquardwork.in', 'Admin@123456')}
-                    className="p-2.5 rounded-xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-800/60 hover:border-emerald-600 dark:hover:border-emerald-500 hover:bg-emerald-50/50 dark:hover:bg-slate-800 text-left transition-all group cursor-pointer shadow-2xs hover:-translate-y-0.5"
+                    className="p-2.5 rounded-xl border border-[#C7B7A3] dark:border-[#6D2932] bg-[#E8D8C4] dark:bg-[#3a1218] hover:bg-[#C7B7A3]/60 dark:hover:bg-[#561C24] active:bg-[#C7B7A3] text-left transition-colors cursor-pointer shadow-2xs"
                   >
-                    <div className="flex items-center gap-1.5 font-bold text-stone-800 dark:text-slate-200 group-hover:text-emerald-900 dark:group-hover:text-emerald-300">
-                      <UserCheck className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+                    <div className="flex items-center gap-1.5 font-bold text-black dark:text-[#E8D8C4]">
+                      <UserCheck className="w-3.5 h-3.5 text-[#561C24] dark:text-[#C7B7A3]" />
                       <span>Admin</span>
                     </div>
-                    <span className="text-[10px] text-stone-500 dark:text-slate-400 block truncate mt-0.5">Primary Admin</span>
+                    <span className="text-[10px] text-black/75 dark:text-[#C7B7A3] block truncate mt-0.5">Primary Admin</span>
                   </button>
                 </div>
               </div>
             </CardContent>
           </Card>
 
-          <p className="text-center text-xs text-slate-600 dark:text-slate-400">
+          <p className="text-center text-xs text-black dark:text-[#E8D8C4] font-medium">
             {t('auth.noAccount', "Don't have an account?")}{' '}
-            <Link to="/register" className="font-extrabold text-indigo-700 dark:text-indigo-400 hover:text-amber-700 dark:hover:text-amber-300 underline transition-colors">
+            <Link to="/register" className="font-extrabold text-[#561C24] dark:text-[#C7B7A3] hover:text-[#6D2932] underline transition-colors">
               {t('auth.registerBtn', 'Create Account')} →
             </Link>
           </p>

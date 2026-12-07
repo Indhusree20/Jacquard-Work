@@ -29,42 +29,42 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
-    // Base styles with smooth 150-250ms transitions, font weight, micro-elevation
+    // Base styles with smooth transitions, NO white flash / ring-offset on touch or click
     const baseStyles =
-      'group relative inline-flex items-center justify-center font-bold tracking-tight rounded-xl transition-all duration-200 select-none focus:outline-hidden focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none active:scale-[0.985] cursor-pointer';
+      'group relative inline-flex items-center justify-center font-bold tracking-tight rounded-xl transition-all duration-200 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D2932]/40 disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none active:scale-[0.985] cursor-pointer';
 
     const variants = {
-      // Primary: Signature #262262 -> #f16623 Gradient with Ambient Glow
+      // Primary: Deep Burgundy #561C24 -> Merlot #6D2932 with Cream Ink (stays dark burgundy when touched!)
       primary:
-        'bg-gradient-to-r from-[#262262] via-[#6e384e] to-[#f16623] text-white shadow-thari-glow hover:brightness-110 border border-white/15 hover:-translate-y-0.5 active:translate-y-0 focus:ring-[#f16623]/40',
+        'bg-[#561C24] hover:bg-[#6D2932] active:bg-[#49161e] text-[#E8D8C4] shadow-thari-glow border border-[#6D2932]/60 hover:-translate-y-0.5 active:translate-y-0',
       
-      // Secondary: Vibrant Sunset Tangerine (#f16623)
+      // Secondary: Rich Velvet Merlot #6D2932 -> #561C24
       secondary:
-        'bg-gradient-to-r from-[#f16623] to-[#e04f13] text-white shadow-craft-sm hover:shadow-thari-glow border border-[#f16623]/60 hover:-translate-y-0.5 active:translate-y-0 focus:ring-[#f16623]/40 font-extrabold',
+        'bg-[#6D2932] hover:bg-[#561C24] active:bg-[#49161e] text-[#E8D8C4] shadow-craft-sm border border-[#561C24]/50 hover:-translate-y-0.5 active:translate-y-0 font-extrabold',
       
-      // Outline: Clean White / Deep Royal with Subtle Border & Tangerine Hover
+      // Outline: Warm Oat Cream #E8D8C4 / Dark Card #41151b with #C7B7A3 Border (never turns white on hover/touch!)
       outline:
-        'bg-white dark:bg-[#191642] hover:bg-royal-50/70 dark:hover:bg-royal-800/80 text-royal-900 dark:text-slate-100 border border-royal-200/80 dark:border-royal-700/80 shadow-craft-xs hover:shadow-craft-sm hover:border-sunset-400/70 dark:hover:border-sunset-400/60 focus:ring-sunset-500/25 hover:-translate-y-0.5 active:translate-y-0',
+        'bg-[#E8D8C4] dark:bg-[#41151b] hover:bg-[#dfd0ba] dark:hover:bg-[#561C24] active:bg-[#C7B7A3] dark:active:bg-[#6D2932] text-[#561C24] dark:text-[#E8D8C4] border border-[#C7B7A3] dark:border-[#6D2932] shadow-craft-xs hover:-translate-y-0.5 active:translate-y-0',
       
-      // Ghost: Interactive transparent
+      // Ghost: Preserves surface color with subtle Sand tint (never turns white!)
       ghost:
-        'text-royal-800 dark:text-slate-200 hover:bg-royal-50/90 dark:hover:bg-royal-900/70 hover:text-royal-950 dark:hover:text-white focus:ring-royal-400/30 border border-transparent',
+        'bg-transparent hover:bg-[#C7B7A3]/45 dark:hover:bg-[#561C24]/70 active:bg-[#C7B7A3]/65 dark:active:bg-[#6D2932] text-[#561C24] dark:text-[#E8D8C4] border border-transparent',
       
-      // Success: Vibrant Leaf Emerald
+      // Success: Deep Forest / Emerald
       success:
-        'bg-gradient-to-r from-emerald-600 to-teal-700 dark:from-emerald-500 dark:to-teal-600 text-white shadow-craft-sm hover:shadow-craft dark:shadow-emerald-500/25 border border-emerald-600/60 dark:border-emerald-500/50 hover:-translate-y-0.5 active:translate-y-0 focus:ring-emerald-600/40',
+        'bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-[#E8D8C4] shadow-craft-sm border border-emerald-800/60 hover:-translate-y-0.5 active:translate-y-0',
       
-      // Danger: Vibrant Madder Red
+      // Danger: Deep Crimson Burgundy
       danger:
-        'bg-gradient-to-r from-red-600 to-rose-700 dark:from-red-500 dark:to-rose-600 text-white shadow-craft-sm hover:shadow-craft dark:shadow-red-500/25 border border-red-600/60 dark:border-red-500/50 hover:-translate-y-0.5 active:translate-y-0 focus:ring-red-600/40',
+        'bg-red-700 hover:bg-red-800 active:bg-red-900 text-[#E8D8C4] shadow-craft-sm border border-red-800/60 hover:-translate-y-0.5 active:translate-y-0',
       
-      // Warning: Deep Royal Indigo Highlight
+      // Warning: Warm Sand Pill
       warning:
-        'bg-gradient-to-r from-[#262262] to-[#3f3596] text-white shadow-craft-sm hover:shadow-craft border border-royal-600/60 hover:-translate-y-0.5 active:translate-y-0 focus:ring-royal-600/40',
+        'bg-[#C7B7A3] hover:bg-[#b8a58e] active:bg-[#a8947c] text-[#561C24] shadow-craft-sm border border-[#561C24]/25 hover:-translate-y-0.5 active:translate-y-0',
       
-      // Accent: Soft Sunset Tangerine / Royal Pill
+      // Accent: Soft Warm Oat / Sand Pill
       accent:
-        'bg-sunset-100 dark:bg-sunset-950/60 hover:bg-sunset-200/80 dark:hover:bg-sunset-900/70 text-sunset-900 dark:text-sunset-200 border border-sunset-300/80 dark:border-sunset-600/50 shadow-craft-xs hover:shadow-craft-sm focus:ring-sunset-500/30 hover:-translate-y-0.5 active:translate-y-0'
+        'bg-[#C7B7A3]/65 dark:bg-[#561C24] hover:bg-[#C7B7A3]/90 dark:hover:bg-[#6D2932] active:bg-[#C7B7A3] text-[#561C24] dark:text-[#E8D8C4] border border-[#6D2932]/30 shadow-craft-xs hover:-translate-y-0.5 active:translate-y-0'
     };
 
     const sizes = {

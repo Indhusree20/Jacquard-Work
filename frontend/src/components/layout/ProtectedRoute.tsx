@@ -19,10 +19,10 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#faf9f6]">
+      <div className="min-h-screen flex items-center justify-center bg-[#E8D8C4]">
         <div className="text-center space-y-3">
-          <div className="w-10 h-10 border-4 border-indigo-900 border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-xs font-semibold text-slate-600">Loading Jacquard Portal...</p>
+          <div className="w-10 h-10 border-4 border-[#561C24] border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-xs font-semibold text-black">Loading Jacquard Portal...</p>
         </div>
       </div>
     );

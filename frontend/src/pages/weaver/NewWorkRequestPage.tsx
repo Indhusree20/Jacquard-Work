@@ -624,10 +624,10 @@ export const NewWorkRequestPage: React.FC = () => {
                             key={opt.optionKey}
                             type="button"
                             onClick={() => handleOptionChange(opt.optionKey)}
-                            className={`p-3 rounded-xl text-left border transition-all flex items-center justify-between cursor-pointer ${
+                            className={`p-3 rounded-xl text-left border transition-colors flex items-center justify-between cursor-pointer ${
                               isSelected
-                                ? 'border-indigo-900 bg-white ring-2 ring-indigo-900/10 shadow-craft-xs'
-                                : 'border-stone-200 bg-white/80 hover:bg-white'
+                                ? 'border-[#561C24] bg-[#E8D8C4] dark:bg-[#561C24] dark:border-[#E8D8C4] ring-2 ring-[#561C24]/15 shadow-craft-xs'
+                                : 'border-[#C7B7A3] dark:border-[#6D2932] bg-[#f7efe4] dark:bg-[#3a1218] hover:bg-[#E8D8C4]/80 dark:hover:bg-[#4b171f]'
                             }`}
                           >
                             <div>

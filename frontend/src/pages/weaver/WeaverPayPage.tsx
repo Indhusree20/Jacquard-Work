@@ -380,8 +380,8 @@ export const WeaverPayPage: React.FC = () => {
         </div>
       )}
 
-      <div className="overflow-hidden rounded-2xl border border-royal-100 bg-white/95 shadow-craft-lg dark:border-royal-700/70 dark:bg-[#191642]/95">
-        <div className="border-b border-royal-800/30 bg-thari-gradient px-6 py-5 text-white">
+      <div className="overflow-hidden rounded-2xl border border-[#C7B7A3] bg-[#f3eadf] shadow-craft-lg dark:border-[#6D2932] dark:bg-[#41151b]">
+        <div className="border-b border-[#6D2932]/40 bg-gradient-to-r from-[#561C24] to-[#6D2932] px-6 py-5 text-[#E8D8C4]">
           <div className="flex items-center justify-between gap-4">
             <div>
               <h1 className="text-lg font-extrabold tracking-wide">
@@ -501,22 +501,22 @@ export const WeaverPayPage: React.FC = () => {
             </div>
           </dl>
 
-          <div className="rounded-2xl border border-sunset-300/60 bg-gradient-to-br from-royal-50/80 via-white to-sunset-50/70 p-5 dark:border-sunset-500/40 dark:from-royal-900/70 dark:to-sunset-950/35">
+          <div className="rounded-2xl border border-[#C7B7A3] bg-[#E8D8C4]/85 p-5 dark:border-[#6D2932] dark:bg-[#561C24]/70">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-royal-800 dark:text-sunset-300">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#6D2932] dark:text-[#C7B7A3]">
                   {t('qrPayment.outstandingFullAmount', 'Outstanding Amount Due (Full Payment Only)')}
                 </div>
-                <div className="mt-1 text-3xl font-black text-royal-950 dark:text-white">
+                <div className="mt-1 text-3xl font-black text-[#561C24] dark:text-[#E8D8C4]">
                   ₹{Number(isPaid ? 0 : wr.outstandingAmount).toLocaleString('en-IN')}
                 </div>
               </div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-thari-gradient text-white shadow-craft-sm">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#561C24] text-[#E8D8C4] shadow-craft-sm">
                 <Smartphone className="h-6 w-6" />
               </div>
             </div>
 
-            <p className="mt-3 text-xs text-slate-600 dark:text-slate-300/85">
+            <p className="mt-3 text-xs text-[#561C24]/80 dark:text-[#E8D8C4]/85">
               {`Full amount ₹${Number(wr.confirmedAmount).toLocaleString('en-IN')} is retrieved directly from Thari database records. Partial payments, installments, or manual amount edits are not permitted.`}
             </p>
 
@@ -525,7 +525,7 @@ export const WeaverPayPage: React.FC = () => {
                 type="button"
                 disabled={isInitiating || isVerifying}
                 onClick={handlePayFullAmount}
-                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-thari-gradient px-5 py-3.5 text-sm font-bold text-white shadow-thari-glow transition hover:brightness-110 disabled:opacity-60 cursor-pointer"
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#561C24] hover:bg-[#6D2932] active:bg-[#49161e] px-5 py-3.5 text-sm font-bold text-[#E8D8C4] shadow-thari-glow transition disabled:opacity-60 cursor-pointer"
               >
                 {isInitiating || isVerifying ? (
                   <>

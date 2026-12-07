@@ -70,7 +70,7 @@ export const WorkerDashboard: React.FC = () => {
   return (
     <div className="space-y-6 relative pb-12">
       {/* Master Welcome Header */}
-      <div className="relative bg-gradient-to-br from-white via-royal-50/40 to-sunset-50/50 dark:from-[#191642]/95 dark:via-[#262262]/90 dark:to-[#3b2042]/90 rounded-2xl p-6 sm:p-8 border border-royal-100/90 dark:border-royal-700/70 shadow-craft dark:shadow-pill-elevated overflow-hidden">
+      <div className="relative bg-gradient-to-br from-[#f3eadf] via-[#E8D8C4] to-[#C7B7A3]/60 dark:from-[#41151b] dark:via-[#561C24] dark:to-[#6D2932]/85 rounded-2xl p-6 sm:p-8 border border-[#C7B7A3] dark:border-[#6D2932] shadow-craft dark:shadow-pill-elevated overflow-hidden">
         <div className="absolute top-0 inset-x-0 h-[3px] bg-thari-gradient" />
         <ThariWatermark
           variant="jacquard-harness"
@@ -82,11 +82,11 @@ export const WorkerDashboard: React.FC = () => {
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 relative z-10">
           <div className="space-y-2 max-w-xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-royal-900/10 to-sunset-500/15 dark:from-royal-800/80 dark:to-sunset-950/60 border border-sunset-400/40 text-royal-900 dark:text-sunset-300 text-xs font-black shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-sunset-500 animate-pulse" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8D8C4] dark:bg-[#561C24] border border-[#C7B7A3] dark:border-[#6D2932] text-[#561C24] dark:text-[#E8D8C4] text-xs font-black shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#6D2932] dark:text-[#C7B7A3] animate-pulse" />
               <span>{t('worker.dashboardTitle', 'Jacquard Master Artisan Portal')}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-royal-950 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#561C24] dark:text-[#E8D8C4]">
               {language === 'ta' ? (
                 <>வணக்கம், <span className="text-gradient-thari">{user?.name}</span></>
               ) : (

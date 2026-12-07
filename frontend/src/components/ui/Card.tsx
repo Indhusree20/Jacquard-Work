@@ -14,8 +14,8 @@ export const Card: React.FC<CardProps> = ({
 }) => {
   return (
     <div
-      className={`bg-white/95 dark:bg-[#191642]/92 backdrop-blur-sm rounded-2xl border border-royal-100/90 dark:border-royal-700/65 shadow-craft-xs dark:shadow-royal-950/60 overflow-hidden transition-all duration-200 ${
-        hoverEffect ? 'hover:shadow-craft-hover hover:border-sunset-300/80 dark:hover:border-sunset-500/50 hover:-translate-y-0.5' : ''
+      className={`bg-[#f3eadf]/96 dark:bg-[#41151b]/95 backdrop-blur-sm rounded-2xl border border-[#C7B7A3] dark:border-[#6D2932]/85 shadow-craft-xs overflow-hidden transition-all duration-200 ${
+        hoverEffect ? 'hover:shadow-craft-hover hover:border-[#6D2932] dark:hover:border-[#C7B7A3]/60 hover:-translate-y-0.5' : ''
       } ${className}`}
       {...props}
     >
@@ -30,10 +30,10 @@ export const CardHeader: React.FC<{
   action?: React.ReactNode;
   className?: string;
 }> = ({ title, subtitle, action, className = '' }) => (
-  <div className={`p-5 sm:p-6 border-b border-royal-100/80 dark:border-royal-700/60 flex items-start justify-between gap-4 bg-gradient-to-r from-royal-50/40 via-white to-sunset-50/30 dark:from-royal-900/50 dark:via-[#191642] dark:to-sunset-950/20 ${className}`}>
+  <div className={`p-5 sm:p-6 border-b border-[#C7B7A3]/70 dark:border-[#6D2932] flex items-start justify-between gap-4 bg-[#E8D8C4]/70 dark:bg-[#561C24]/70 ${className}`}>
     <div>
-      <h3 className="text-base sm:text-lg font-black text-royal-950 dark:text-white tracking-tight leading-snug">{title}</h3>
-      {subtitle && <p className="text-xs text-slate-500 dark:text-slate-300/80 mt-1 leading-relaxed">{subtitle}</p>}
+      <h3 className="text-base sm:text-lg font-black text-[#561C24] dark:text-[#E8D8C4] tracking-tight leading-snug">{title}</h3>
+      {subtitle && <p className="text-xs text-[#561C24]/70 dark:text-[#C7B7A3] mt-1 leading-relaxed">{subtitle}</p>}
     </div>
     {action && <div className="shrink-0">{action}</div>}
   </div>
@@ -43,14 +43,14 @@ export const CardContent: React.FC<{
   children: React.ReactNode;
   className?: string;
 }> = ({ children, className = '' }) => (
-  <div className={`p-5 sm:p-6 text-slate-800 dark:text-slate-200 ${className}`}>{children}</div>
+  <div className={`p-5 sm:p-6 text-[#561C24] dark:text-[#E8D8C4] ${className}`}>{children}</div>
 );
 
 export const CardFooter: React.FC<{
   children: React.ReactNode;
   className?: string;
 }> = ({ children, className = '' }) => (
-  <div className={`px-5 py-4 sm:px-6 bg-royal-50/40 dark:bg-royal-950/50 border-t border-royal-100/80 dark:border-royal-800/80 flex items-center justify-between gap-4 text-slate-700 dark:text-slate-300 ${className}`}>
+  <div className={`px-5 py-4 sm:px-6 bg-[#E8D8C4]/65 dark:bg-[#2e0d12]/70 border-t border-[#C7B7A3]/70 dark:border-[#6D2932] flex items-center justify-between gap-4 text-[#561C24]/85 dark:text-[#E8D8C4]/85 ${className}`}>
     {children}
   </div>
 );

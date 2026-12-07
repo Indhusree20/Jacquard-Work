@@ -203,8 +203,8 @@ export const VoiceAssistantPanel: React.FC<VoiceAssistantPanelProps> = ({
                 onClick={() => setLanguageChoice(opt.key)}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
                   languageChoice === opt.key
-                    ? 'bg-madder-800 text-white shadow-2xs'
-                    : 'text-loom-800 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700'
+                    ? 'bg-[#561C24] text-[#E8D8C4] shadow-2xs'
+                    : 'text-[#561C24] dark:text-[#E8D8C4] hover:bg-[#E8D8C4]/80 dark:hover:bg-[#561C24]'
                 }`}
               >
                 {language === 'ta' ? opt.ta : opt.en}

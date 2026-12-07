@@ -231,7 +231,7 @@ export const AdminAdminsPage: React.FC = () => {
               {ALL_PERMISSIONS.map((perm) => (
                 <label
                   key={perm.id}
-                  className="flex items-center gap-2 p-1.5 rounded hover:bg-white cursor-pointer text-xs"
+                  className="flex items-center gap-2 p-1.5 rounded hover:bg-[#E8D8C4] dark:hover:bg-[#561C24] cursor-pointer text-xs"
                 >
                   <input
                     type="checkbox"

@@ -24,7 +24,7 @@ export const Navbar: React.FC<{ onMobileMenuToggle?: () => void }> = ({ onMobile
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/90 dark:bg-[#151238]/90 backdrop-blur-xl border-b border-royal-100/90 dark:border-royal-800/80 shadow-craft-xs dark:shadow-royal-950/60 transition-colors duration-200">
+    <header className="sticky top-0 z-40 bg-[#E8D8C4]/95 dark:bg-[#3a1218]/95 backdrop-blur-xl border-b border-[#C7B7A3] dark:border-[#6D2932]/70 shadow-craft-xs transition-colors duration-200">
       <div className="h-[3px] w-full bg-thari-gradient" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
@@ -39,7 +39,7 @@ export const Navbar: React.FC<{ onMobileMenuToggle?: () => void }> = ({ onMobile
                 <Menu className="w-5 h-5" />
               </button>
             )}
-            <Link to={isAuthenticated ? getDashboardPath() : '/'} className="group hover:opacity-95 transition-opacity">
+            <Link to={isAuthenticated ? getDashboardPath() : '/login'} className="group hover:opacity-95 transition-opacity">
               <ThariLogo size="md" />
             </Link>
           </div>
@@ -60,28 +60,28 @@ export const Navbar: React.FC<{ onMobileMenuToggle?: () => void }> = ({ onMobile
                 <div className="relative">
                   <button
                     onClick={() => setProfileOpen(!profileOpen)}
-                    className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-royal-50/80 dark:hover:bg-royal-900/60 transition-colors border border-transparent hover:border-royal-200 dark:hover:border-royal-700 cursor-pointer"
+                    className="flex items-center gap-2 p-1.5 rounded-xl bg-[#f3eadf]/80 dark:bg-[#4b171f]/80 hover:bg-[#C7B7A3]/45 dark:hover:bg-[#561C24] active:bg-[#C7B7A3]/60 dark:active:bg-[#6D2932] transition-colors border border-[#C7B7A3]/60 dark:border-[#6D2932]/60 cursor-pointer"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-thari-gradient text-white font-black flex items-center justify-center text-xs shadow-craft-sm">
+                    <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#561C24] to-[#6D2932] text-[#E8D8C4] font-black flex items-center justify-center text-xs shadow-craft-sm">
                       {user.name.charAt(0).toUpperCase()}
                     </div>
                     <div className="hidden sm:block text-left">
-                      <p className="text-xs font-black text-royal-950 dark:text-slate-100 leading-tight truncate max-w-[120px]">
+                      <p className="text-xs font-black text-[#561C24] dark:text-[#E8D8C4] leading-tight truncate max-w-[120px]">
                         {user.name}
                       </p>
-                      <p className="text-[10px] font-bold text-sunset-500 dark:text-sunset-400 capitalize">
+                      <p className="text-[10px] font-bold text-[#6D2932] dark:text-[#C7B7A3] capitalize">
                         {user.role === 'JACQUARD_WORKER' ? 'Jacquard Master' : user.role.toLowerCase()}
                       </p>
                     </div>
-                    <ChevronDown className="w-3.5 h-3.5 text-slate-400 dark:text-slate-400 hidden sm:block" />
+                    <ChevronDown className="w-3.5 h-3.5 text-[#561C24]/70 dark:text-[#C7B7A3] hidden sm:block" />
                   </button>
 
                   {profileOpen && (
                     <div
-                      className="absolute right-0 mt-2 w-56 rounded-2xl bg-white dark:bg-[#191642] shadow-craft-lg dark:shadow-2xl dark:shadow-royal-950/80 border border-royal-100 dark:border-royal-700/80 py-1.5 z-50 animate-fade-in overflow-hidden"
+                      className="absolute right-0 mt-2 w-56 rounded-2xl bg-[#f3eadf] dark:bg-[#41151b] shadow-craft-lg border border-[#C7B7A3] dark:border-[#6D2932] py-1.5 z-50 animate-fade-in overflow-hidden"
                       onClick={() => setProfileOpen(false)}
                     >
-                      <div className="px-4 py-2.5 border-b border-royal-100/80 dark:border-royal-800 bg-gradient-to-r from-royal-50/70 to-sunset-50/50 dark:from-royal-900/60 dark:to-sunset-950/30">
+                      <div className="px-4 py-2.5 border-b border-[#C7B7A3]/60 dark:border-[#6D2932] bg-[#E8D8C4]/70 dark:bg-[#561C24]/60">
                         <p className="text-xs font-bold text-slate-900 dark:text-slate-100">{user.name}</p>
                         <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{user.email}</p>
                       </div>

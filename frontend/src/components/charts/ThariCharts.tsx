@@ -28,7 +28,7 @@ interface MonthlyBarChartProps {
 
 export const MonthlyBarChart: React.FC<MonthlyBarChartProps> = ({
   data,
-  barColor = '#262262',
+  barColor = '#561C24',
   formatValue = (v) => String(v),
   emptyMessage
 }) => {
@@ -65,7 +65,7 @@ export const MonthlyBarChart: React.FC<MonthlyBarChartProps> = ({
               <div
                 style={{
                   height: `${heightPct}%`,
-                  background: `linear-gradient(180deg, #f16623 0%, ${barColor} 100%)`
+                  background: `linear-gradient(180deg, #6D2932 0%, ${barColor} 100%)`
                 }}
                 className="w-full max-w-[38px] rounded-t-lg transition-all duration-300 opacity-90 group-hover:opacity-100 shadow-xs"
               />
@@ -101,7 +101,7 @@ interface MonthlyRateLineChartProps {
 
 export const MonthlyRateLineChart: React.FC<MonthlyRateLineChartProps> = ({
   data,
-  strokeColor = '#f16623',
+  strokeColor = '#6D2932',
   emptyMessage
 }) => {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);

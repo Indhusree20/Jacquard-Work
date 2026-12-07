@@ -266,20 +266,35 @@ export const RegisterPage: React.FC = () => {
             <div className="flex justify-center">
               <ThariLogo size="xl" textPosition="bottom" />
             </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-royal-900/10 to-sunset-500/15 dark:from-royal-900/80 dark:to-sunset-950/60 border border-sunset-400/40 text-royal-950 dark:text-sunset-300 text-xs font-bold shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-sunset-500" />
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#C7B7A3] border border-[#561C24]/30 text-black text-xs font-extrabold shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#561C24]" />
               <span>{language === 'ta' ? 'புதிய பதிவு' : 'New Artisan & Weaver Network'}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-royal-950 dark:text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black text-black dark:text-[#E8D8C4] tracking-tight">
               {t('auth.registerTitle', 'Create Artisan / Weaver Account')}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300/85 max-w-md mx-auto">
+            <p className="text-xs sm:text-sm text-black/80 dark:text-[#C7B7A3] max-w-md mx-auto font-medium">
               {t('auth.registerSubtitle', 'Join Tamil Nadu’s dedicated Jacquard work network')}
             </p>
           </div>
 
-          <Card className="!overflow-visible shadow-craft-lg dark:shadow-pill-elevated border-royal-100 dark:border-royal-700/70 relative bg-white/95 dark:bg-[#191642]/94 backdrop-blur-xl">
+          <Card className="!overflow-visible shadow-craft-lg dark:shadow-pill-elevated border-[#C7B7A3] dark:border-[#6D2932] relative bg-[#f3eadf] dark:bg-[#41151b]">
             <div className="h-[3px] w-full bg-thari-gradient rounded-t-2xl" />
+            {/* Login / Register Mode Switch */}
+            <div className="grid grid-cols-2 gap-2 p-3 bg-[#E8D8C4] dark:bg-[#2e0d12] border-b border-[#C7B7A3] dark:border-[#6D2932]">
+              <Link
+                to="/login"
+                className="py-2 rounded-xl text-center text-xs font-extrabold bg-[#f3eadf] dark:bg-[#41151b] text-black dark:text-[#E8D8C4] border border-[#C7B7A3] dark:border-[#6D2932] hover:bg-[#C7B7A3]/50 dark:hover:bg-[#561C24] transition-colors"
+              >
+                {t('nav.login', 'Sign In')}
+              </Link>
+              <Link
+                to="/register"
+                className="py-2 rounded-xl text-center text-xs font-extrabold bg-[#561C24] text-[#E8D8C4] shadow-2xs"
+              >
+                {t('nav.register', 'Register')}
+              </Link>
+            </div>
             <CardContent className="p-6 sm:p-8 space-y-6">
               {errorMessage && (
                 <div className="p-4 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 rounded-2xl text-xs font-medium text-red-700 dark:text-red-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-fade-in">
@@ -311,8 +326,8 @@ export const RegisterPage: React.FC = () => {
                 />
 
                 <div className="relative flex items-center justify-center">
-                  <div className="border-t border-stone-200 dark:border-slate-700 w-full" />
-                  <span className="bg-white dark:bg-slate-900 px-3 text-[11px] font-bold text-stone-400 dark:text-slate-500 uppercase tracking-widest absolute transition-colors">
+                  <div className="border-t border-[#C7B7A3] dark:border-[#6D2932] w-full" />
+                  <span className="bg-[#f3eadf] dark:bg-[#41151b] px-3 text-[11px] font-bold text-[#561C24]/70 dark:text-[#C7B7A3] uppercase tracking-widest absolute transition-colors">
                     {t('auth.orDivider', 'OR')}
                   </span>
                 </div>
@@ -327,26 +342,26 @@ export const RegisterPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setRole('WEAVER')}
-                    className={`p-4 rounded-2xl border-2 text-left transition-all flex items-start gap-3 cursor-pointer ${
+                    className={`p-4 rounded-2xl border-2 text-left transition-colors flex items-start gap-3 cursor-pointer ${
                       role === 'WEAVER'
-                        ? 'border-royal-700 dark:border-royal-400 bg-royal-50/70 dark:bg-royal-900/60 shadow-craft-xs ring-2 ring-royal-600/15'
-                        : 'border-royal-100 dark:border-royal-800 bg-white dark:bg-[#141136] hover:border-royal-300 dark:hover:border-royal-600'
+                        ? 'border-[#561C24] dark:border-[#E8D8C4] bg-[#E8D8C4] dark:bg-[#561C24] shadow-craft-xs'
+                        : 'border-[#C7B7A3] dark:border-[#6D2932] bg-[#f7efe4] dark:bg-[#3a1218] hover:bg-[#E8D8C4]/80 dark:hover:bg-[#4b171f]'
                     }`}
                   >
                     <div
                       className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-craft-xs ${
                         role === 'WEAVER'
-                          ? 'bg-gradient-to-br from-[#262262] to-[#4b3ca7] text-white'
-                          : 'bg-royal-50 dark:bg-royal-900 text-royal-800 dark:text-slate-300'
+                          ? 'bg-[#561C24] dark:bg-[#E8D8C4] text-[#E8D8C4] dark:text-[#561C24]'
+                          : 'bg-[#E8D8C4] dark:bg-[#561C24] text-[#561C24] dark:text-[#E8D8C4]'
                       }`}
                     >
                       <Building2 className="w-5 h-5" />
                     </div>
                     <div>
-                      <p className="font-extrabold text-sm text-royal-950 dark:text-white">
+                      <p className="font-extrabold text-sm text-[#561C24] dark:text-[#E8D8C4]">
                         {t('auth.weaverRole', 'Weaver / Loom Owner')}
                       </p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-300/80 mt-0.5">
+                      <p className="text-[11px] text-[#561C24]/70 dark:text-[#C7B7A3] mt-0.5">
                         {language === 'ta' ? 'நெசவாளர் / தறி உரிமையாளர்' : 'Post work requests & manage looms'}
                       </p>
                     </div>
@@ -355,26 +370,26 @@ export const RegisterPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setRole('JACQUARD_WORKER')}
-                    className={`p-4 rounded-2xl border-2 text-left transition-all flex items-start gap-3 cursor-pointer ${
+                    className={`p-4 rounded-2xl border-2 text-left transition-colors flex items-start gap-3 cursor-pointer ${
                       role === 'JACQUARD_WORKER'
-                        ? 'border-sunset-500 bg-sunset-50/70 dark:bg-sunset-950/40 shadow-craft-xs ring-2 ring-sunset-500/20'
-                        : 'border-royal-100 dark:border-royal-800 bg-white dark:bg-[#141136] hover:border-sunset-300 dark:hover:border-sunset-600'
+                        ? 'border-[#6D2932] dark:border-[#C7B7A3] bg-[#E8D8C4] dark:bg-[#6D2932] shadow-craft-xs'
+                        : 'border-[#C7B7A3] dark:border-[#6D2932] bg-[#f7efe4] dark:bg-[#3a1218] hover:bg-[#E8D8C4]/80 dark:hover:bg-[#4b171f]'
                     }`}
                   >
                     <div
                       className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-craft-xs ${
                         role === 'JACQUARD_WORKER'
-                          ? 'bg-gradient-to-br from-[#f16623] to-[#d95314] text-white'
-                          : 'bg-sunset-50 dark:bg-royal-900 text-sunset-600 dark:text-slate-300'
+                          ? 'bg-[#6D2932] dark:bg-[#E8D8C4] text-[#E8D8C4] dark:text-[#561C24]'
+                          : 'bg-[#C7B7A3]/60 dark:bg-[#561C24] text-[#561C24] dark:text-[#E8D8C4]'
                       }`}
                     >
                       <Wrench className="w-5 h-5" />
                     </div>
                     <div>
-                      <p className="font-extrabold text-sm text-royal-950 dark:text-white">
+                      <p className="font-extrabold text-sm text-[#561C24] dark:text-[#E8D8C4]">
                         {t('auth.workerRole', 'Jacquard Master / Artisan')}
                       </p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-300/80 mt-0.5">
+                      <p className="text-[11px] text-[#561C24]/70 dark:text-[#C7B7A3] mt-0.5">
                         {language === 'ta' ? 'ஜாகார்ட் மாஸ்டர் ஆசாரி' : 'Accept jobs, manage schedule & charges'}
                       </p>
                     </div>
@@ -487,18 +502,18 @@ export const RegisterPage: React.FC = () => {
                 <div className="space-y-3">
                   {/* Searchable District Dropdown */}
                   <div className="relative" ref={dropdownRef}>
-                    <label className="text-xs font-extrabold text-royal-900 dark:text-slate-200 uppercase tracking-wider mb-1.5 flex items-center justify-between">
+                    <label className="text-xs font-extrabold text-[#561C24] dark:text-[#E8D8C4] uppercase tracking-wider mb-1.5 flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
-                        <MapPin className="w-3.5 h-3.5 text-sunset-500" />
+                        <MapPin className="w-3.5 h-3.5 text-[#6D2932] dark:text-[#C7B7A3]" />
                         <span>{t('common.district', 'District')} *</span>
                         {activeDistricts.length > 0 && (
-                          <span className="text-[10px] font-semibold normal-case text-slate-500 dark:text-slate-400">
+                          <span className="text-[10px] font-semibold normal-case text-[#561C24]/70 dark:text-[#C7B7A3]">
                             ({activeDistricts.length} {language === 'ta' ? 'செயலில்' : 'active'})
                           </span>
                         )}
                       </span>
                       {selectedDistrict && (
-                        <span className="text-[10px] text-white font-bold bg-thari-gradient px-2 py-0.5 rounded-full shadow-2xs">
+                        <span className="text-[10px] text-[#E8D8C4] font-bold bg-[#561C24] dark:bg-[#6D2932] px-2.5 py-0.5 rounded-full shadow-2xs">
                           {selectedDistrict.code}
                         </span>
                       )}
@@ -543,10 +558,10 @@ export const RegisterPage: React.FC = () => {
                           aria-haspopup="listbox"
                           aria-expanded={isDropdownOpen}
                           onClick={() => setIsDropdownOpen((prev) => !prev)}
-                          className={`w-full rounded-xl border py-2.5 px-3.5 text-sm text-left flex items-center justify-between transition-all bg-white dark:bg-[#141136] focus:outline-hidden focus:ring-2 focus:ring-sunset-500/25 cursor-pointer ${
+                          className={`w-full rounded-xl border py-2.5 px-3.5 text-sm text-left flex items-center justify-between transition-colors bg-[#f7efe4] dark:bg-[#3a1218] hover:bg-[#E8D8C4] dark:hover:bg-[#4b171f] active:bg-[#dfd0ba] dark:active:bg-[#561C24] focus:outline-none cursor-pointer ${
                             selectedDistrict
-                              ? 'border-royal-500 dark:border-sunset-400/70 text-royal-950 dark:text-white font-bold shadow-2xs'
-                              : 'border-royal-200 dark:border-royal-700 text-slate-500 dark:text-slate-400'
+                              ? 'border-[#561C24] dark:border-[#C7B7A3] text-[#561C24] dark:text-[#E8D8C4] font-bold shadow-2xs'
+                              : 'border-[#C7B7A3] dark:border-[#6D2932] text-[#561C24]/70 dark:text-[#C7B7A3]'
                           }`}
                         >
                           <span className="truncate">
@@ -554,7 +569,7 @@ export const RegisterPage: React.FC = () => {
                               <span>
                                 {selectedDistrict.name.en}{' '}
                                 {selectedDistrict.name.ta && (
-                                  <span className="text-slate-500 dark:text-slate-300/80 font-normal">
+                                  <span className="text-[#561C24]/70 dark:text-[#C7B7A3] font-normal">
                                     ({selectedDistrict.name.ta})
                                   </span>
                                 )}
@@ -564,8 +579,8 @@ export const RegisterPage: React.FC = () => {
                             )}
                           </span>
                           <ChevronDown
-                            className={`w-4 h-4 text-slate-400 dark:text-slate-400 shrink-0 ml-2 transition-transform duration-200 ${
-                              isDropdownOpen ? 'transform rotate-180 text-sunset-500' : ''
+                            className={`w-4 h-4 text-[#561C24]/70 dark:text-[#C7B7A3] shrink-0 ml-2 transition-transform duration-200 ${
+                              isDropdownOpen ? 'transform rotate-180 text-[#6D2932] dark:text-[#E8D8C4]' : ''
                             }`}
                           />
                         </button>
@@ -574,11 +589,11 @@ export const RegisterPage: React.FC = () => {
                         {isDropdownOpen && (
                           <div
                             role="listbox"
-                            className="absolute left-0 right-0 z-[60] mt-1.5 bg-white dark:bg-[#191642] rounded-2xl shadow-craft-lg dark:shadow-pill-elevated border border-royal-200 dark:border-royal-600/80 py-1.5 text-sm overflow-hidden animate-fade-in"
+                            className="absolute left-0 right-0 z-[60] mt-1.5 bg-[#f3eadf] dark:bg-[#41151b] rounded-2xl shadow-craft-lg dark:shadow-pill-elevated border border-[#C7B7A3] dark:border-[#6D2932] py-1.5 text-sm overflow-hidden animate-fade-in"
                           >
-                            <div className="p-2 border-b border-royal-100 dark:border-royal-800">
+                            <div className="p-2 border-b border-[#C7B7A3]/60 dark:border-[#6D2932]">
                               <div className="relative">
-                                <Search className="w-3.5 h-3.5 text-slate-400 dark:text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                                <Search className="w-3.5 h-3.5 text-[#561C24]/60 dark:text-[#C7B7A3] absolute left-2.5 top-1/2 -translate-y-1/2" />
                                 <input
                                   ref={searchInputRef}
                                   type="text"
@@ -593,13 +608,13 @@ export const RegisterPage: React.FC = () => {
                                     }
                                   }}
                                   placeholder={language === 'ta' ? 'மாவட்டம் தேடுக (எ.கா. Salem / சேலம்)...' : 'Search active district (e.g. Salem, Erode, Madurai)...'}
-                                  className="w-full bg-royal-50/60 dark:bg-[#141136] border border-royal-200 dark:border-royal-700 rounded-xl pl-8 pr-7 py-1.5 text-xs text-royal-950 dark:text-white placeholder-slate-400 focus:outline-hidden focus:border-sunset-500"
+                                  className="w-full bg-[#E8D8C4] dark:bg-[#3a1218] border border-[#C7B7A3] dark:border-[#6D2932] rounded-xl pl-8 pr-7 py-1.5 text-xs text-[#561C24] dark:text-[#E8D8C4] placeholder-[#561C24]/50 dark:placeholder-[#C7B7A3]/70 focus:outline-none focus:border-[#561C24] dark:focus:border-[#C7B7A3]"
                                 />
                                 {districtSearchQuery && (
                                   <button
                                     type="button"
                                     onClick={() => setDistrictSearchQuery('')}
-                                    className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-sunset-500 cursor-pointer"
+                                    className="absolute right-2 top-1/2 -translate-y-1/2 text-[#561C24]/60 hover:text-[#561C24] dark:text-[#C7B7A3] cursor-pointer"
                                   >
                                     <X className="w-3.5 h-3.5" />
                                   </button>
@@ -607,9 +622,9 @@ export const RegisterPage: React.FC = () => {
                               </div>
                             </div>
 
-                            <div className="max-h-60 overflow-y-auto divide-y divide-royal-50 dark:divide-royal-800/60">
+                            <div className="max-h-60 overflow-y-auto divide-y divide-[#C7B7A3]/40 dark:divide-[#6D2932]/50">
                               {filteredDistricts.length === 0 ? (
-                                <div className="p-4 text-center text-xs text-slate-500 dark:text-slate-400">
+                                <div className="p-4 text-center text-xs text-[#561C24]/70 dark:text-[#C7B7A3]">
                                   {language === 'ta' ? 'பொருந்தும் மாவட்டங்கள் இல்லை' : 'No matching active districts'}
                                 </div>
                               ) : (
@@ -624,16 +639,16 @@ export const RegisterPage: React.FC = () => {
                                       onClick={() => handleSelectDistrict(d)}
                                       className={`w-full text-left px-3.5 py-2.5 text-xs flex items-center justify-between transition-colors cursor-pointer ${
                                         isSelected
-                                          ? 'bg-thari-gradient text-white font-bold'
-                                          : 'hover:bg-gradient-to-r hover:from-royal-50 hover:to-sunset-50 dark:hover:from-royal-800/60 dark:hover:to-sunset-950/30 text-royal-900 dark:text-slate-200'
+                                          ? 'bg-[#561C24] text-[#E8D8C4] font-bold'
+                                          : 'hover:bg-[#E8D8C4] dark:hover:bg-[#561C24] active:bg-[#C7B7A3]/60 dark:active:bg-[#6D2932] text-[#561C24] dark:text-[#E8D8C4]'
                                       }`}
                                     >
                                       <div>
-                                        <span className={isSelected ? 'text-white font-bold' : 'text-royal-950 dark:text-white font-semibold'}>
+                                        <span className={isSelected ? 'text-[#E8D8C4] font-bold' : 'text-[#561C24] dark:text-[#E8D8C4] font-semibold'}>
                                           {d.name.en}
                                         </span>
                                         {d.name.ta && (
-                                          <span className={`ml-1.5 ${isSelected ? 'text-white/85' : 'text-slate-500 dark:text-slate-400'}`}>
+                                          <span className={`ml-1.5 ${isSelected ? 'text-[#E8D8C4]/85' : 'text-[#561C24]/70 dark:text-[#C7B7A3]'}`}>
                                             ({d.name.ta})
                                           </span>
                                         )}
@@ -641,12 +656,12 @@ export const RegisterPage: React.FC = () => {
                                       <div className="flex items-center gap-1.5">
                                         <span
                                           className={`text-[10px] font-mono font-bold ${
-                                            isSelected ? 'text-white/90' : 'text-slate-400 dark:text-slate-400'
+                                            isSelected ? 'text-[#C7B7A3]' : 'text-[#561C24]/60 dark:text-[#C7B7A3]'
                                           }`}
                                         >
                                           {d.code}
                                         </span>
-                                        {isSelected && <Check className="w-3.5 h-3.5 text-white shrink-0 ml-1" />}
+                                        {isSelected && <Check className="w-3.5 h-3.5 text-[#E8D8C4] shrink-0 ml-1" />}
                                       </div>
                                     </button>
                                   );
@@ -718,9 +733,9 @@ export const RegisterPage: React.FC = () => {
             </CardContent>
           </Card>
 
-          <p className="text-center text-xs text-slate-600 dark:text-slate-400">
+          <p className="text-center text-xs text-black dark:text-[#E8D8C4] font-medium">
             {t('auth.haveAccount', 'Already registered?')}{' '}
-            <Link to="/login" className="font-extrabold text-indigo-700 dark:text-indigo-400 hover:text-amber-700 dark:hover:text-amber-300 underline transition-colors">
+            <Link to="/login" className="font-extrabold text-[#561C24] dark:text-[#C7B7A3] hover:text-[#6D2932] underline transition-colors">
               {t('auth.signInBtn', 'Sign In')} →
             </Link>
           </p>

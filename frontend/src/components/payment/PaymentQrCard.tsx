@@ -132,18 +132,18 @@ export const PaymentQrCard: React.FC<PaymentQrCardProps> = ({
   };
 
   return (
-    <div className="rounded-2xl border border-royal-100/90 bg-white/95 p-5 shadow-craft-xs dark:border-royal-700/70 dark:bg-[#191642]/92 relative overflow-hidden">
+    <div className="rounded-2xl border border-[#C7B7A3] bg-[#f3eadf] p-5 shadow-craft-xs dark:border-[#6D2932] dark:bg-[#41151b] relative overflow-hidden">
       <div className="absolute top-0 inset-x-0 h-[3px] bg-thari-gradient" />
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-royal-100/80 pb-3 dark:border-royal-800">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#C7B7A3]/70 pb-3 dark:border-[#6D2932]">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-thari-gradient text-white shadow-craft-sm">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#561C24] text-[#E8D8C4] shadow-craft-sm">
             <QrCode className="h-5 w-5" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-royal-950 dark:text-white">
+            <h3 className="text-base font-bold text-[#561C24] dark:text-[#E8D8C4]">
               {t('qrPayment.cardTitle', 'Official Thari Payment QR')}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-300/80">
+            <p className="text-xs text-[#561C24]/70 dark:text-[#C7B7A3]">
               {isTa
                 ? 'முழு கட்டணத் தொகையை UPI மூலம் பெற இந்த QR குறியீட்டை பகிரவும்'
                 : 'Weaver scans this QR to pay the full confirmed amount via UPI inside Thari'}
@@ -226,11 +226,11 @@ export const PaymentQrCard: React.FC<PaymentQrCardProps> = ({
 
           <div className="flex flex-col justify-between space-y-4">
             <div className="space-y-2.5 text-sm">
-              <div className="flex items-center justify-between rounded-xl bg-gradient-to-r from-royal-50/80 to-sunset-50/70 px-3.5 py-2.5 dark:from-royal-900/60 dark:to-sunset-950/35 border border-royal-100 dark:border-royal-800">
-                <span className="text-slate-700 dark:text-slate-300 font-medium">
+              <div className="flex items-center justify-between rounded-xl bg-[#E8D8C4]/85 px-3.5 py-2.5 dark:bg-[#561C24] border border-[#C7B7A3] dark:border-[#6D2932]">
+                <span className="text-[#561C24] dark:text-[#E8D8C4] font-medium">
                   {t('qrPayment.fullAmountDue', 'Confirmed Full Amount Due')}
                 </span>
-                <span className="text-lg font-extrabold text-sunset-600 dark:text-sunset-400">
+                <span className="text-lg font-extrabold text-[#561C24] dark:text-[#E8D8C4]">
                   ₹{Number(qrData.confirmedAmount).toLocaleString('en-IN')}
                 </span>
               </div>

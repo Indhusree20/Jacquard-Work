@@ -9,8 +9,7 @@ import { ProtectedRoute } from './components/layout/ProtectedRoute';
 import { DashboardLayout } from './components/layout/DashboardLayout';
 import { ThariBackground } from './components/layout/ThariBackground';
 
-// Public Pages
-import { LandingPage } from './pages/public/LandingPage';
+// Public Pages (Entry strictly locked to Login or Register)
 import { LoginPage } from './pages/public/LoginPage';
 import { RegisterPage } from './pages/public/RegisterPage';
 
@@ -57,8 +56,8 @@ export const App: React.FC = () => {
             <NotificationProvider>
               <ThariBackground intensity="default">
                 <Routes>
-                  {/* Public Routes */}
-                  <Route path="/" element={<LandingPage />} />
+                  {/* Entry Gate: Always show Login / Register first when entering "/" */}
+                  <Route path="/" element={<Navigate to="/login" replace />} />
                   <Route path="/login" element={<LoginPage />} />
                   <Route path="/register" element={<RegisterPage />} />
 

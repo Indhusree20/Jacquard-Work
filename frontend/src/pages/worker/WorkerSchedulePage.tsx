@@ -199,7 +199,7 @@ export const WorkerSchedulePage: React.FC = () => {
             placeholder={
               language === 'ta' ? 'கோரிக்கை எண் / நெசவாளர் / ஊர் தேடுக...' : 'Search ID, Weaver, District...'
             }
-            className="w-full bg-stone-50 border border-stone-200 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-indigo-700 focus:bg-white"
+            className="w-full bg-[#f7efe4] dark:bg-[#3a1218] border border-[#C7B7A3] dark:border-[#6D2932] rounded-xl pl-8 pr-3 py-1.5 text-xs text-[#561C24] dark:text-[#E8D8C4] placeholder-[#561C24]/50 focus:outline-none focus:border-[#561C24]"
           />
         </div>
       </div>

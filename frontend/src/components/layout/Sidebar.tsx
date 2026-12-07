@@ -116,46 +116,47 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
       )}
 
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-white/95 dark:bg-[#141136]/95 backdrop-blur-md border-r border-royal-100/90 dark:border-royal-800/80 flex flex-col transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static lg:z-auto ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-[#f3eadf]/95 dark:bg-[#3a1218]/95 backdrop-blur-md border-r border-[#C7B7A3] dark:border-[#6D2932]/80 flex flex-col transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static lg:z-auto ${
           isOpen ? 'translate-x-0 shadow-craft-lg dark:shadow-2xl' : '-translate-x-full'
         }`}
       >
         {/* Sidebar Header (Mobile close) */}
-        <div className="flex items-center justify-between p-4 border-b border-royal-100 dark:border-royal-800 lg:hidden bg-royal-50/60 dark:bg-royal-950/60">
-          <span className="font-extrabold text-xs text-royal-900 dark:text-slate-100 uppercase tracking-wider">
+        <div className="flex items-center justify-between p-4 border-b border-[#C7B7A3] dark:border-[#6D2932] lg:hidden bg-[#E8D8C4] dark:bg-[#561C24]">
+          <span className="font-extrabold text-xs text-[#561C24] dark:text-[#E8D8C4] uppercase tracking-wider">
             {language === 'ta' ? 'வழிசெலுத்தல் பட்டி' : 'Navigation Menu'}
           </span>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-500 dark:text-slate-300 hover:bg-royal-100/70 dark:hover:bg-royal-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-[#561C24] dark:text-[#E8D8C4] hover:bg-[#C7B7A3]/45 dark:hover:bg-[#6D2932] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* User Role Card — Signature #262262 <-> #f16623 Showcase */}
-        <div className="p-4 bg-gradient-to-br from-royal-900 via-[#4e2d5a] to-sunset-500 text-white border-b border-royal-800/40 relative overflow-hidden">
-          <div className="flex items-center justify-between gap-2 relative z-10 mb-2">
+        {/* User Role Card — Coffee Burgundy Layered Card (#561C24, #6D2932, #C7B7A3, #E8D8C4) */}
+        <div className="p-4 bg-gradient-to-br from-[#561C24] to-[#6D2932] text-[#E8D8C4] border-b border-[#6D2932] relative overflow-hidden">
+          <div className="flex items-center justify-between gap-2 relative z-10 mb-2.5">
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-sunset-400 shadow-sm" />
-              <span className="w-2.5 h-2.5 rounded-full bg-white/80 shadow-sm" />
-              <span className="w-2.5 h-2.5 rounded-full bg-royal-900 border border-white/40 shadow-sm" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#561C24] border border-[#E8D8C4]/40 shadow-sm" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#6D2932] border border-[#E8D8C4]/40 shadow-sm" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#C7B7A3] shadow-sm" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#E8D8C4] shadow-sm" />
             </div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-white/80">THARI</span>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-[#E8D8C4]/85">THARI</span>
           </div>
           <div className="flex items-center gap-3 relative z-10">
-            <div className="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-sm border border-white/25 text-white font-black flex items-center justify-center text-sm shadow-sm shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#E8D8C4] text-[#561C24] font-black flex items-center justify-center text-sm shadow-sm shrink-0">
               {user.name.charAt(0).toUpperCase()}
             </div>
             <div className="overflow-hidden">
-              <p className="text-xs font-black text-white truncate leading-snug">{user.name}</p>
-              <span className="inline-block text-[10px] font-extrabold text-white bg-white/15 border border-white/25 px-2 py-0.5 rounded-full mt-0.5">
+              <p className="text-xs font-black text-[#E8D8C4] truncate leading-snug">{user.name}</p>
+              <span className="inline-block text-[10px] font-extrabold text-[#561C24] bg-[#C7B7A3] px-2 py-0.5 rounded-full mt-0.5">
                 {t(`roles.${user.role}`, user.role)}
               </span>
             </div>
           </div>
           {user.businessName && (
-            <p className="text-[11px] text-white/85 mt-2 truncate font-medium relative z-10">🏛️ {user.businessName}</p>
+            <p className="text-[11px] text-[#E8D8C4]/85 mt-2 truncate font-medium relative z-10">🏛️ {user.businessName}</p>
           )}
         </div>
 
@@ -170,7 +171,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
             return (
               <div key={sIdx} className="space-y-1">
                 {section.title && (
-                  <h4 className="px-3 text-[10px] font-black uppercase tracking-wider text-royal-600/70 dark:text-royal-300/70">
+                  <h4 className="px-3 text-[10px] font-black uppercase tracking-wider text-[#561C24]/65 dark:text-[#C7B7A3]">
                     {section.title}
                   </h4>
                 )}
@@ -183,10 +184,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
                       onClick={onClose}
                       end={link.to.endsWith('/dashboard')}
                       className={({ isActive }) =>
-                        `flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 ${
+                        `flex items-center gap-2.5 px-3 py-2.5 rounded-full text-xs font-bold transition-colors duration-150 ${
                           isActive
-                            ? 'bg-thari-gradient text-white shadow-thari-glow'
-                            : 'text-slate-700 dark:text-slate-300 hover:text-royal-900 dark:hover:text-white hover:bg-gradient-to-r hover:from-royal-50/90 hover:to-sunset-50/70 dark:hover:from-royal-900/70 dark:hover:to-sunset-950/30'
+                            ? 'bg-gradient-to-r from-[#561C24] to-[#6D2932] text-[#E8D8C4] shadow-thari-glow'
+                            : 'text-[#561C24] dark:text-[#E8D8C4] hover:bg-[#C7B7A3]/40 dark:hover:bg-[#561C24] active:bg-[#C7B7A3]/65 dark:active:bg-[#6D2932]'
                         }`
                       }
                     >
@@ -201,15 +202,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
         </div>
 
         {/* Footer District Hub Status */}
-        <div className="p-3.5 border-t border-royal-100/80 dark:border-royal-800/80 bg-royal-50/50 dark:bg-royal-950/60 relative overflow-hidden">
+        <div className="p-3.5 border-t border-[#C7B7A3] dark:border-[#6D2932] bg-[#E8D8C4]/80 dark:bg-[#2e0d12] relative overflow-hidden">
           <div className="flex items-center justify-between text-[11px]">
-            <div className="flex items-center gap-2 font-bold text-royal-900 dark:text-slate-200">
-              <span className="w-2.5 h-2.5 rounded-full bg-sunset-500 animate-pulse shadow-sm" />
+            <div className="flex items-center gap-2 font-bold text-[#561C24] dark:text-[#E8D8C4]">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#6D2932] dark:bg-[#C7B7A3] animate-pulse shadow-sm" />
               <span className="truncate">
                 {language === 'ta' ? 'தமிழ்நாடு தறி நெட்வொர்க்' : 'TN Loom Network'}
               </span>
             </div>
-            <span className="text-[10px] font-mono text-sunset-600 dark:text-sunset-400 font-bold">Active</span>
+            <span className="text-[10px] font-mono text-[#6D2932] dark:text-[#C7B7A3] font-bold">Active</span>
           </div>
         </div>
       </aside>

@@ -171,7 +171,7 @@ export const GoogleAuthButton: React.FC<GoogleAuthButtonProps> = ({
         id="google-auth-button"
         onClick={handleButtonClick}
         disabled={disabled || isLoading}
-        className="w-full relative flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl border border-stone-300/90 bg-white text-stone-700 font-semibold text-sm hover:bg-stone-50/90 hover:border-stone-400 hover:text-stone-900 shadow-2xs hover:shadow-xs transition-all duration-200 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-indigo-600/20"
+        className="w-full relative flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl border border-[#C7B7A3] dark:border-[#6D2932] bg-[#E8D8C4] dark:bg-[#41151b] text-[#561C24] dark:text-[#E8D8C4] font-semibold text-sm hover:bg-[#dfd0ba] dark:hover:bg-[#561C24] active:bg-[#C7B7A3] dark:active:bg-[#6D2932] shadow-2xs transition-all duration-200 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus:outline-none"
       >
         {isLoading ? (
           <Loader2 className="w-4 h-4 text-indigo-800 animate-spin shrink-0" />

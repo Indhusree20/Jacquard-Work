@@ -15,7 +15,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full space-y-1.5">
         {label && (
-          <label htmlFor={inputId} className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+          <label htmlFor={inputId} className="block text-xs font-bold text-black dark:text-[#E8D8C4] uppercase tracking-wider">
             <span>{label}</span>
             {required && <span className="text-red-500 dark:text-red-400 ml-1 font-bold">*</span>}
           </label>
@@ -34,8 +34,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               leftIcon ? 'pl-10' : 'pl-3.5'
             } ${rightIcon ? 'pr-10' : 'pr-3.5'} ${
               error
-                ? 'border-red-400 dark:border-red-500 text-red-950 dark:text-red-200 focus:ring-2 focus:ring-red-500/20 focus:border-red-600 bg-red-50/20 dark:bg-red-950/20'
-                : 'border-royal-200/80 dark:border-royal-700/70 text-royal-950 dark:text-slate-100 bg-white dark:bg-[#141136] hover:border-royal-300 dark:hover:border-sunset-500/60 focus:ring-2 focus:ring-sunset-500/25 focus:border-sunset-500 dark:focus:border-sunset-400 placeholder:text-slate-400 dark:placeholder:text-slate-400/70'
+                ? 'border-red-500 text-red-950 dark:text-red-200 focus:ring-2 focus:ring-red-500/20 focus:border-red-600 bg-red-50/30 dark:bg-red-950/30'
+                : 'border-[#C7B7A3] dark:border-[#6D2932] text-[#561C24] dark:text-[#E8D8C4] bg-[#f7efe4] dark:bg-[#3a1218] hover:border-[#6D2932] dark:hover:border-[#C7B7A3]/60 focus:outline-none focus:ring-2 focus:ring-[#6D2932]/25 focus:border-[#561C24] dark:focus:border-[#C7B7A3] focus:bg-[#f7efe4] dark:focus:bg-[#3a1218] placeholder:text-[#561C24]/45 dark:placeholder:text-[#C7B7A3]/70'
             } ${className}`}
             {...props}
           />

@@ -53,26 +53,26 @@ export const Modal: React.FC<ModalProps> = ({
         />
 
         <div
-          className={`relative transform overflow-hidden rounded-2xl bg-white dark:bg-[#191642] text-left shadow-2xl transition-all my-8 w-full ${maxWidthClasses[maxWidth]} border border-royal-100 dark:border-royal-700/80 animate-in fade-in zoom-in-95 duration-150`}
+          className={`relative transform overflow-hidden rounded-2xl bg-[#f3eadf] dark:bg-[#41151b] text-left shadow-2xl transition-all my-8 w-full ${maxWidthClasses[maxWidth]} border border-[#C7B7A3] dark:border-[#6D2932] animate-in fade-in zoom-in-95 duration-150`}
         >
           <div className="h-[3px] w-full bg-thari-gradient" />
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-royal-100 dark:border-royal-800 px-6 py-4.5 bg-gradient-to-r from-royal-50/60 to-sunset-50/40 dark:from-royal-900/60 dark:to-sunset-950/30">
-            <h3 className="text-lg font-bold text-royal-950 dark:text-white">{title}</h3>
+          <div className="flex items-center justify-between border-b border-[#C7B7A3]/70 dark:border-[#6D2932] px-6 py-4.5 bg-[#E8D8C4] dark:bg-[#561C24]">
+            <h3 className="text-lg font-bold text-[#561C24] dark:text-[#E8D8C4]">{title}</h3>
             <button
               onClick={onClose}
-              className="rounded-lg p-1 text-slate-400 hover:bg-royal-100/70 dark:hover:bg-royal-800 hover:text-royal-900 dark:hover:text-white transition-colors"
+              className="rounded-lg p-1 text-[#561C24]/70 dark:text-[#E8D8C4]/80 hover:bg-[#C7B7A3]/45 dark:hover:bg-[#6D2932] transition-colors cursor-pointer"
             >
               <span className="text-xl leading-none">✕</span>
             </button>
           </div>
 
           {/* Content */}
-          <div className="p-6 max-h-[75vh] overflow-y-auto text-slate-800 dark:text-slate-200">{children}</div>
+          <div className="p-6 max-h-[75vh] overflow-y-auto text-[#561C24] dark:text-[#E8D8C4]">{children}</div>
 
           {/* Footer */}
           {footer && (
-            <div className="flex items-center justify-end gap-3 border-t border-royal-100 dark:border-royal-800 bg-royal-50/40 dark:bg-royal-950/40 px-6 py-4">
+            <div className="flex items-center justify-end gap-3 border-t border-[#C7B7A3]/70 dark:border-[#6D2932] bg-[#E8D8C4]/75 dark:bg-[#2e0d12] px-6 py-4">
               {footer}
             </div>
           )}

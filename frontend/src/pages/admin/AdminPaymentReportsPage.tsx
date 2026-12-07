@@ -286,7 +286,7 @@ export const AdminPaymentReportsPage: React.FC = () => {
                   }
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm bg-stone-50/50 focus:bg-white focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-700"
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-[#C7B7A3] dark:border-[#6D2932] text-xs sm:text-sm bg-[#f7efe4] dark:bg-[#3a1218] text-[#561C24] dark:text-[#E8D8C4] focus:outline-none focus:ring-2 focus:ring-[#6D2932]/25 focus:border-[#561C24]"
                 />
               </div>
               <Button type="submit" size="sm" variant="primary">

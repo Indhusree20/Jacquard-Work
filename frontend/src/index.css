@@ -4,32 +4,61 @@
 
 @layer base {
   :root {
-    --primary: 38 34 98;
-    --primary-hex: #262262;
-    --primary-foreground: 255 255 255;
-    --accent: 241 102 35;
-    --accent-hex: #f16623;
-    --background: 250 248 252;
-    --card: 255 255 255;
-    --card-foreground: 22 19 61;
-    --border: 226 222 238;
+    --primary: 86 28 36;
+    --primary-hex: #561C24;
+    --primary-foreground: 232 216 196;
+    --accent: 109 41 50;
+    --accent-hex: #6D2932;
+    --background: 232 216 196;
+    --card: 242 231 217;
+    --card-foreground: 86 28 36;
+    --border: 199 183 163;
   }
 
   .dark {
-    --primary: 124 115 230;
-    --primary-hex: #262262;
-    --primary-foreground: 255 255 255;
-    --accent: 241 102 35;
-    --accent-hex: #f16623;
-    --background: 16 14 43;
-    --card: 25 22 66;
-    --card-foreground: 244 243 255;
-    --border: 52 47 118;
+    --primary: 109 41 50;
+    --primary-hex: #6D2932;
+    --primary-foreground: 232 216 196;
+    --accent: 199 183 163;
+    --accent-hex: #C7B7A3;
+    --background: 46 13 18;
+    --card: 65 21 27;
+    --card-foreground: 232 216 196;
+    --border: 109 41 50;
+  }
+
+  /* Prevent mobile/desktop white tap highlights or sudden white background flashes when touched */
+  *, *::before, *::after {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button, a, [role="button"], input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #f3eadf inset !important;
+    -webkit-text-fill-color: #561C24 !important;
+    caret-color: #561C24;
+  }
+
+  .dark input:-webkit-autofill,
+  .dark input:-webkit-autofill:hover,
+  .dark input:-webkit-autofill:focus,
+  .dark textarea:-webkit-autofill,
+  .dark select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #3a1218 inset !important;
+    -webkit-text-fill-color: #E8D8C4 !important;
+    caret-color: #E8D8C4;
   }
 
   body {
-    background-color: #faf8fc;
-    color: #16133d;
+    background-color: #E8D8C4;
+    color: #561C24;
     font-family: 'Inter', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -37,8 +66,8 @@
   }
 
   .dark body {
-    background-color: #100e2b;
-    color: #f4f3ff;
+    background-color: #2e0d12;
+    color: #E8D8C4;
   }
 
   /* Smooth scroll */
@@ -47,126 +76,130 @@
   }
 }
 
-/* Subtle handloom warp-weft grid pattern harmonized with #262262 & #f16623 */
+/* Coffee Palette Loom Texture: #561C24, #6D2932, #C7B7A3, #E8D8C4 */
 .bg-loom-pattern {
-  background-color: #faf8fc;
+  background-color: #E8D8C4;
   background-image:
-    radial-gradient(circle at 12% 14%, rgba(241, 102, 35, 0.12) 0%, transparent 42%),
-    radial-gradient(circle at 88% 85%, rgba(38, 34, 98, 0.10) 0%, transparent 44%),
-    radial-gradient(rgba(38, 34, 98, 0.08) 0.75px, transparent 0.75px);
+    radial-gradient(circle at 12% 10%, rgba(199, 183, 163, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 88% 88%, rgba(109, 41, 50, 0.14) 0%, transparent 48%),
+    radial-gradient(rgba(86, 28, 36, 0.08) 0.75px, transparent 0.75px);
   background-size: 100% 100%, 100% 100%, 28px 28px;
 }
 
 .dark .bg-loom-pattern {
-  background-color: #100e2b;
+  background-color: #2e0d12;
   background-image:
-    radial-gradient(circle at 14% 12%, rgba(241, 102, 35, 0.22) 0%, transparent 46%),
-    radial-gradient(circle at 86% 88%, rgba(38, 34, 98, 0.55) 0%, transparent 50%),
-    radial-gradient(rgba(241, 102, 35, 0.10) 0.75px, transparent 0.75px);
+    radial-gradient(circle at 12% 10%, rgba(109, 41, 50, 0.45) 0%, transparent 48%),
+    radial-gradient(circle at 88% 88%, rgba(86, 28, 36, 0.55) 0%, transparent 52%),
+    radial-gradient(rgba(232, 216, 196, 0.08) 0.75px, transparent 0.75px);
   background-size: 100% 100%, 100% 100%, 28px 28px;
 }
 
 /* Fine micro thread weave */
 .bg-thread-subtle {
-  background-color: #fcfbfe;
-  background-image: linear-gradient(0deg, rgba(38, 34, 98, 0.04) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(241, 102, 35, 0.04) 1px, transparent 1px);
+  background-color: #efe2d1;
+  background-image: linear-gradient(0deg, rgba(86, 28, 36, 0.04) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(109, 41, 50, 0.04) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
 .dark .bg-thread-subtle {
-  background-color: #131135;
-  background-image: linear-gradient(0deg, rgba(124, 115, 230, 0.08) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(241, 102, 35, 0.07) 1px, transparent 1px);
+  background-color: #3a1218;
+  background-image: linear-gradient(0deg, rgba(232, 216, 196, 0.06) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(199, 183, 163, 0.06) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
-/* Signature #262262 <-> #f16623 Gradient Surfaces */
+/* Signature Coffee Burgundy Gradients (#561C24 <-> #6D2932) */
 .bg-craft-gradient,
 .bg-thari-gradient {
-  background: linear-gradient(135deg, #262262 0%, #7d3e49 52%, #f16623 100%);
+  background: linear-gradient(135deg, #561C24 0%, #6D2932 60%, #7d333d 100%);
 }
 
 .dark .bg-craft-gradient,
 .dark .bg-thari-gradient {
-  background: linear-gradient(135deg, #1d1952 0%, #6f394e 52%, #f16623 100%);
+  background: linear-gradient(135deg, #6D2932 0%, #561C24 70%, #3d1218 100%);
+}
+
+.bg-thari-horizon {
+  background: linear-gradient(180deg, #E8D8C4 0%, #C7B7A3 35%, #6D2932 72%, #561C24 100%);
 }
 
 .bg-thari-gradient-v {
-  background: linear-gradient(180deg, #262262 0%, #7d3e49 52%, #f16623 100%);
+  background: linear-gradient(180deg, #561C24 0%, #6D2932 45%, #C7B7A3 80%, #E8D8C4 100%);
 }
 
 .bg-thari-gradient-rev {
-  background: linear-gradient(180deg, #f16623 0%, #7d3e49 48%, #262262 100%);
+  background: linear-gradient(180deg, #E8D8C4 0%, #C7B7A3 35%, #6D2932 72%, #561C24 100%);
 }
 
 .bg-silk-sheen {
-  background: linear-gradient(135deg, rgba(255,255,255,0.94) 0%, rgba(248,246,253,0.98) 100%);
+  background: linear-gradient(135deg, rgba(243, 234, 223, 0.96) 0%, rgba(232, 216, 196, 0.92) 100%);
   backdrop-filter: blur(10px);
 }
 
 .dark .bg-silk-sheen {
-  background: linear-gradient(135deg, rgba(25, 22, 66, 0.92) 0%, rgba(16, 14, 43, 0.96) 100%);
+  background: linear-gradient(135deg, rgba(65, 21, 27, 0.95) 0%, rgba(46, 13, 18, 0.98) 100%);
   backdrop-filter: blur(10px);
 }
 
 .bg-warm-surface {
-  background-color: #ffffff;
-  border-color: #e4dff0;
+  background-color: #f3eadf;
+  border-color: #C7B7A3;
 }
 
 .dark .bg-warm-surface {
-  background-color: #191642;
-  border-color: #342f76;
+  background-color: #41151b;
+  border-color: #6D2932;
 }
 
 /* Handloom separator */
 .loom-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(241, 102, 35, 0.45) 30%, rgba(38, 34, 98, 0.45) 70%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(109, 41, 50, 0.45) 30%, rgba(86, 28, 36, 0.45) 70%, transparent);
 }
 
 .dark .loom-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(241, 102, 35, 0.55) 30%, rgba(124, 115, 230, 0.55) 70%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(199, 183, 163, 0.45) 30%, rgba(232, 216, 196, 0.45) 70%, transparent);
 }
 
 /* Vibrant Glow & Gradient Utilities */
 .glow-indigo {
-  box-shadow: 0 0 28px -4px rgba(38, 34, 98, 0.42);
+  box-shadow: 0 0 28px -4px rgba(86, 28, 36, 0.42);
 }
 
 .glow-amber,
 .glow-sunset {
-  box-shadow: 0 0 28px -4px rgba(241, 102, 35, 0.45);
+  box-shadow: 0 0 28px -4px rgba(109, 41, 50, 0.42);
 }
 
 .glow-emerald {
-  box-shadow: 0 0 25px -4px rgba(16, 185, 129, 0.35);
+  box-shadow: 0 0 25px -4px rgba(86, 28, 36, 0.35);
 }
 
 .text-gradient-vibrant,
 .text-gradient-thari {
-  background: linear-gradient(135deg, #262262 0%, #8f3f48 48%, #f16623 100%);
+  background: linear-gradient(135deg, #561C24 0%, #6D2932 55%, #8a3a45 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .dark .text-gradient-vibrant,
 .dark .text-gradient-thari {
-  background: linear-gradient(135deg, #b8b2ff 0%, #f58c6c 52%, #f16623 100%);
+  background: linear-gradient(135deg, #E8D8C4 0%, #C7B7A3 60%, #e0b3a0 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gradient-gold {
-  background: linear-gradient(135deg, #f16623 0%, #ba3a11 100%);
+  background: linear-gradient(135deg, #6D2932 0%, #561C24 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .dark .text-gradient-gold {
-  background: linear-gradient(135deg, #fda074 0%, #f16623 55%, #e04f13 100%);
+  background: linear-gradient(135deg, #E8D8C4 0%, #C7B7A3 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

@@ -20,12 +20,12 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
 }) => {
   return (
     <div
-      className={`relative bg-white/95 dark:bg-[#191642]/92 backdrop-blur-sm rounded-2xl p-6 sm:p-7 border border-royal-100/90 dark:border-royal-700/65 shadow-craft overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${className}`}
+      className={`relative bg-[#f3eadf]/96 dark:bg-[#41151b]/95 backdrop-blur-sm rounded-2xl p-6 sm:p-7 border border-[#C7B7A3] dark:border-[#6D2932] shadow-craft overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${className}`}
     >
       <div className="absolute top-0 inset-x-0 h-[3px] bg-thari-gradient" />
       <div
-        className="absolute -right-14 -top-14 w-44 h-44 rounded-full opacity-15 dark:opacity-25 blur-2xl pointer-events-none"
-        style={{ background: 'radial-gradient(circle, #f16623 0%, transparent 70%)' }}
+        className="absolute -right-14 -top-14 w-44 h-44 rounded-full opacity-18 dark:opacity-25 blur-2xl pointer-events-none"
+        style={{ background: 'radial-gradient(circle, #6D2932 0%, transparent 70%)' }}
       />
       {withLoomWatermark && (
         <ThariWatermark
@@ -39,15 +39,15 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
 
       <div className="relative z-10 space-y-1.5 max-w-2xl">
         {badge && (
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-royal-50 to-sunset-50 dark:from-royal-900/70 dark:to-sunset-950/40 border border-royal-200/70 dark:border-royal-700/70 text-[11px] font-extrabold text-royal-900 dark:text-sunset-300">
+          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#E8D8C4] dark:bg-[#561C24] border border-[#C7B7A3] dark:border-[#6D2932] text-[11px] font-extrabold text-[#561C24] dark:text-[#E8D8C4]">
             {badge}
           </div>
         )}
-        <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-royal-950 dark:text-white tracking-tight leading-tight">
+        <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#561C24] dark:text-[#E8D8C4] tracking-tight leading-tight">
           {title}
         </h1>
         {subtitle && (
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300/85 leading-relaxed">{subtitle}</p>
+          <p className="text-xs sm:text-sm text-[#561C24]/75 dark:text-[#C7B7A3] leading-relaxed">{subtitle}</p>
         )}
       </div>
 

@@ -51,7 +51,7 @@ export const ThariLogo: React.FC<ThariLogoProps> = ({
       } ${className}`}
     >
       <div
-        className={`relative flex items-center justify-center shrink-0 rounded-2xl bg-gradient-to-br from-royal-900/10 via-white to-sunset-500/15 dark:from-royal-900 dark:via-[#262262] dark:to-sunset-600/40 p-1 border border-royal-200/80 dark:border-sunset-500/40 shadow-craft-xs transition-transform duration-200 ${
+        className={`relative flex items-center justify-center shrink-0 rounded-2xl bg-[#E8D8C4] dark:bg-[#561C24] p-1 border border-[#C7B7A3] dark:border-[#6D2932] shadow-craft-xs transition-transform duration-200 ${
           sizeDimensions[size]
         } ${iconClassName}`}
       >
@@ -66,13 +66,13 @@ export const ThariLogo: React.FC<ThariLogoProps> = ({
       {withText && (
         <div className="leading-tight">
           <span
-            className={`tracking-tight text-royal-950 dark:text-white block ${titleSizes[size]}`}
+            className={`tracking-tight text-black dark:text-[#E8D8C4] block ${titleSizes[size]}`}
           >
             {language === 'ta' ? 'ஜாகார்ட் தளம்' : 'JacquardWork'}
           </span>
           {showSubtitle && (
             <span
-              className={`text-sunset-600 dark:text-sunset-400 font-extrabold tracking-wider uppercase block mt-0.5 ${subtitleSizes[size]}`}
+              className={`text-black/80 dark:text-[#C7B7A3] font-extrabold tracking-wider uppercase block mt-0.5 ${subtitleSizes[size]}`}
             >
               {language === 'ta' ? 'பாரம்பரிய கைத்தறி இணைப்பு' : 'Handloom Ecosystem'}
             </span>

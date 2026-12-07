@@ -13,27 +13,36 @@ export const ThariBackground: React.FC<ThariBackgroundProps> = ({
   intensity = 'default',
   className = ''
 }) => {
-  // Intensity presets for different page types
+  // Clear watermark visibility presets (scaled so the loom workshop image stands out cleanly)
   const opacityConfig = {
-    subtle: 'opacity-[0.08] sm:opacity-[0.10] lg:opacity-[0.12] dark:opacity-[0.06]',
-    default: 'opacity-[0.10] sm:opacity-[0.12] lg:opacity-[0.15] dark:opacity-[0.08]',
-    login: 'opacity-[0.11] sm:opacity-[0.14] lg:opacity-[0.16] dark:opacity-[0.09]',
-    dense: 'opacity-[0.07] sm:opacity-[0.09] lg:opacity-[0.11] dark:opacity-[0.05]'
+    subtle: 'opacity-[0.18] sm:opacity-[0.20] lg:opacity-[0.22] dark:opacity-[0.16]',
+    default: 'opacity-[0.22] sm:opacity-[0.25] lg:opacity-[0.28] dark:opacity-[0.20]',
+    login: 'opacity-[0.24] sm:opacity-[0.28] lg:opacity-[0.30] dark:opacity-[0.22]',
+    dense: 'opacity-[0.16] sm:opacity-[0.18] lg:opacity-[0.20] dark:opacity-[0.14]'
   }[intensity];
 
   return (
-    <div className={`relative min-h-screen w-full bg-[#faf8fc] text-[#16133d] dark:bg-[#100e2b] dark:text-slate-100 transition-colors duration-300 ${className}`}>
-      {/* Fixed Full-Page Thari Background Visual Layer */}
+    <div className={`relative min-h-screen w-full bg-[#E8D8C4] text-black dark:bg-[#2e0d12] dark:text-[#E8D8C4] transition-colors duration-300 ${className}`}>
+      {/* Fixed Full-Page Thari Background Watermark Layer */}
       <div
         className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden"
         aria-hidden="true"
       >
-        {/* Real High-Resolution Handloom Workshop Image */}
+        {/* Coffee Palette Base Gradient */}
+        <div
+          className="absolute inset-0 bg-[#E8D8C4] dark:bg-[#2e0d12]"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 12% 10%, rgba(199, 183, 163, 0.45) 0%, transparent 45%), radial-gradient(circle at 88% 88%, rgba(109, 41, 50, 0.16) 0%, transparent 48%)'
+          }}
+        />
+
+        {/* Real High-Resolution Handloom Watermark Background Image (visible ABOVE base gradient, never covered by solid overlays) */}
         <img
           src={src}
           alt=""
           loading="eager"
-          className={`w-full h-full object-cover object-center ${opacityConfig} transition-opacity duration-700 filter saturate-[0.90] contrast-[1.02] dark:invert-0 dark:brightness-90`}
+          className={`relative w-full h-full object-cover object-center ${opacityConfig} transition-opacity duration-700 filter sepia-[0.25] contrast-[1.06] mix-blend-multiply dark:mix-blend-soft-light dark:brightness-95`}
           onError={(e) => {
             const target = e.currentTarget;
             if (target.src !== `${window.location.origin}/thari-background.webp`) {
@@ -42,29 +51,8 @@ export const ThariBackground: React.FC<ThariBackgroundProps> = ({
           }}
         />
 
-        {/* Soft Protective Overlay with balanced translucency */}
-        <div className="absolute inset-0 bg-[#faf8fc]/78 dark:bg-[#100e2b]/84 backdrop-blur-[0.4px] transition-colors duration-300" />
-
-        {/* Dual-Corner #f16623 Sunset & #262262 Royal Indigo Atmospheric Glows */}
-        <div
-          className="absolute -top-32 -left-32 w-[36rem] h-[36rem] rounded-full opacity-25 dark:opacity-35 blur-3xl"
-          style={{ background: 'radial-gradient(circle, #f16623 0%, transparent 70%)' }}
-        />
-        <div
-          className="absolute -top-24 -right-24 w-[34rem] h-[34rem] rounded-full opacity-20 dark:opacity-55 blur-3xl"
-          style={{ background: 'radial-gradient(circle, #262262 0%, transparent 72%)' }}
-        />
-        <div
-          className="absolute -bottom-32 -right-24 w-[38rem] h-[38rem] rounded-full opacity-22 dark:opacity-35 blur-3xl"
-          style={{ background: 'radial-gradient(circle, #f16623 0%, transparent 70%)' }}
-        />
-        <div
-          className="absolute -bottom-28 -left-24 w-[34rem] h-[34rem] rounded-full opacity-18 dark:opacity-50 blur-3xl"
-          style={{ background: 'radial-gradient(circle, #262262 0%, transparent 72%)' }}
-        />
-
-        {/* Micro Warp-Weft Texture Sheen */}
-        <div className="absolute inset-0 bg-loom-pattern opacity-45 dark:opacity-40 mix-blend-multiply dark:mix-blend-screen" />
+        {/* Subtle Edge Vignette Only (keeps center watermark clear and text readable) */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#E8D8C4]/35 via-transparent to-[#C7B7A3]/35 dark:from-[#2e0d12]/45 dark:via-transparent dark:to-[#561C24]/45" />
       </div>
 
       {/* Application Content Layer */}

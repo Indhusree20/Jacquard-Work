@@ -150,9 +150,9 @@ export const DigitalReceiptModal: React.FC<DigitalReceiptModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-      <div className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-royal-200 bg-white shadow-2xl dark:border-royal-700 dark:bg-[#191642]">
+      <div className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-[#C7B7A3] bg-[#f3eadf] shadow-2xl dark:border-[#6D2932] dark:bg-[#41151b]">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-royal-800/20 bg-thari-gradient px-6 py-4 text-white">
+        <div className="flex items-center justify-between border-b border-[#6D2932]/40 bg-gradient-to-r from-[#561C24] to-[#6D2932] px-6 py-4 text-[#E8D8C4]">
           <div className="flex items-center gap-2.5">
             <Receipt className="h-5 w-5" />
             <div>
