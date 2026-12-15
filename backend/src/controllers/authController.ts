@@ -108,6 +108,7 @@ const registerSchema = z.object({
   preferredLanguage: z.enum(['en', 'ta']).optional(),
   location: z
     .object({
+      buildingNumber: z.string().trim().optional(),
       address: z.string().optional(),
       landmark: z.string().optional(),
       city: z.string().optional(),
@@ -187,14 +188,20 @@ export const register = async (req: Request, res: Response, next: NextFunction):
     const defaultDistrictName = districtDoc.name.en;
     const defaultDistrictId = districtDoc._id;
 
+    const resolvedBuildingNumber = validatedData.location?.buildingNumber?.trim() || undefined;
     const resolvedCity = validatedData.location?.city || defaultDistrictName;
-    const resolvedAddress = validatedData.location?.address || `${resolvedCity} Handloom Cluster`;
+    const resolvedAddress =
+      validatedData.location?.address ||
+      (resolvedBuildingNumber
+        ? `${resolvedBuildingNumber}, ${resolvedCity} Handloom Cluster`
+        : `${resolvedCity} Handloom Cluster`);
     const resolvedPincode = validatedData.location?.pincode || '636001';
     const resolvedState = validatedData.location?.state || districtDoc.state || 'Tamil Nadu';
     const resolvedLat = validatedData.location?.lat ?? 11.6643;
     const resolvedLng = validatedData.location?.lng ?? 78.146;
 
     const resolvedLocation = {
+      ...(resolvedBuildingNumber ? { buildingNumber: resolvedBuildingNumber } : {}),
       address: resolvedAddress,
       landmark: validatedData.location?.landmark,
       city: resolvedCity,
@@ -451,8 +458,14 @@ export const googleAuth = async (req: Request, res: Response, next: NextFunction
     const defaultDistrictName = districtDoc ? districtDoc.name.en : 'Salem';
     const defaultDistrictId = districtDoc ? districtDoc._id : undefined;
 
+    const resolvedBuildingNumber = req.body.location?.buildingNumber?.trim() || undefined;
     const resolvedLocation = {
-      address: req.body.location?.address || `${defaultDistrictName} Handloom Cluster`,
+      ...(resolvedBuildingNumber ? { buildingNumber: resolvedBuildingNumber } : {}),
+      address:
+        req.body.location?.address ||
+        (resolvedBuildingNumber
+          ? `${resolvedBuildingNumber}, ${defaultDistrictName} Handloom Cluster`
+          : `${defaultDistrictName} Handloom Cluster`),
       landmark: req.body.location?.landmark,
       city: req.body.location?.city || defaultDistrictName,
       district: defaultDistrictName,

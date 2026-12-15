@@ -5,6 +5,7 @@ export type UserRole = 'WEAVER' | 'JACQUARD_WORKER' | 'ADMIN' | 'PRIMARY_ADMIN';
 export type UserStatus = 'ACTIVE' | 'INACTIVE' | 'PENDING_VERIFICATION' | 'SUSPENDED';
 
 export interface IUserLocation {
+  buildingNumber?: string;
   address: string;
   landmark?: string;
   city: string;
@@ -44,6 +45,7 @@ export interface IUser extends Document {
 
 const UserLocationSchema = new Schema<IUserLocation>(
   {
+    buildingNumber: { type: String, trim: true },
     address: { type: String, required: true },
     landmark: { type: String },
     city: { type: String, required: true },

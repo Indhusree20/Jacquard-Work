@@ -2,6 +2,7 @@ export type UserRole = 'WEAVER' | 'JACQUARD_WORKER' | 'ADMIN' | 'PRIMARY_ADMIN';
 export type UserStatus = 'ACTIVE' | 'INACTIVE' | 'PENDING_VERIFICATION' | 'SUSPENDED';
 
 export interface IUserLocation {
+  buildingNumber?: string;
   address: string;
   landmark?: string;
   city: string;

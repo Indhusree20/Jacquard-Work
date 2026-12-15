@@ -67,9 +67,9 @@ export const RegisterPage: React.FC = () => {
   const [isDistrictsLoading, setIsDistrictsLoading] = useState(true);
   const [districtsError, setDistrictsError] = useState<string | null>(null);
 
+  const [buildingNumber, setBuildingNumber] = useState('');
   const [city, setCity] = useState('');
   const [cityEdited, setCityEdited] = useState(false);
-  const [address, setAddress] = useState('');
   const [pincode, setPincode] = useState('636001');
   const [pincodeEdited, setPincodeEdited] = useState(false);
 
@@ -186,6 +186,15 @@ export const RegisterPage: React.FC = () => {
       return;
     }
 
+    if (!buildingNumber.trim()) {
+      setErrorMessage(
+        language === 'ta'
+          ? 'தயவுசெய்து உங்கள் கட்டிட எண் / கதவு எண்ணை உள்ளிடவும்.'
+          : 'Building number is required. Please enter your building or door number.'
+      );
+      return;
+    }
+
     if (!selectedDistrictId || !selectedDistrict) {
       setErrorMessage(
         language === 'ta'
@@ -199,6 +208,8 @@ export const RegisterPage: React.FC = () => {
 
     try {
       const coords = TN_DISTRICT_COORDS[selectedDistrict.name.en] || { lat: 11.6643, lng: 78.146 };
+      const trimmedBuildingNo = buildingNumber.trim();
+      const resolvedCity = city.trim() || selectedDistrict.name.en;
       const payload: any = {
         name,
         email,
@@ -210,8 +221,9 @@ export const RegisterPage: React.FC = () => {
         district: selectedDistrict.name.en,
         preferredLanguage: language,
         location: {
-          address: address || `${city || selectedDistrict.name.en} Handloom Cluster`,
-          city: city || selectedDistrict.name.en,
+          buildingNumber: trimmedBuildingNo,
+          address: `${trimmedBuildingNo}, ${resolvedCity}, ${selectedDistrict.name.en}`,
+          city: resolvedCity,
           district: selectedDistrict.name.en,
           districtId: selectedDistrict._id,
           pincode,
@@ -498,16 +510,16 @@ export const RegisterPage: React.FC = () => {
                   </div>
                 )}
 
-                {/* Location Cluster Fields with Full-Width Searchable Active District Selector */}
+                {/* Location Cluster Fields: Active District Selector + Building Number, Town & PIN */}
                 <div className="space-y-3">
                   {/* Searchable District Dropdown */}
                   <div className="relative" ref={dropdownRef}>
-                    <label className="text-xs font-extrabold text-[#561C24] dark:text-[#E8D8C4] uppercase tracking-wider mb-1.5 flex items-center justify-between">
+                    <label className="text-xs font-extrabold text-black dark:text-[#E8D8C4] uppercase tracking-wider mb-1.5 flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
                         <MapPin className="w-3.5 h-3.5 text-[#6D2932] dark:text-[#C7B7A3]" />
                         <span>{t('common.district', 'District')} *</span>
                         {activeDistricts.length > 0 && (
-                          <span className="text-[10px] font-semibold normal-case text-[#561C24]/70 dark:text-[#C7B7A3]">
+                          <span className="text-[10px] font-semibold normal-case text-black/70 dark:text-[#C7B7A3]">
                             ({activeDistricts.length} {language === 'ta' ? 'செயலில்' : 'active'})
                           </span>
                         )}
@@ -520,23 +532,23 @@ export const RegisterPage: React.FC = () => {
                     </label>
 
                     {isDistrictsLoading ? (
-                      <div className="w-full rounded-xl border border-royal-200 dark:border-royal-700 bg-royal-50/60 dark:bg-royal-900/50 py-2.5 px-3.5 text-xs text-slate-600 dark:text-slate-300 flex items-center gap-2">
-                        <RefreshCw className="w-3.5 h-3.5 animate-spin text-sunset-500 shrink-0" />
+                      <div className="w-full rounded-xl border border-[#C7B7A3] dark:border-[#6D2932] bg-[#f7efe4] dark:bg-[#3a1218] py-2.5 px-3.5 text-xs text-[#561C24] dark:text-[#E8D8C4] flex items-center gap-2">
+                        <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#6D2932] dark:text-[#C7B7A3] shrink-0" />
                         <span>{language === 'ta' ? 'மாவட்டங்கள் ஏற்றப்படுகின்றன...' : 'Loading active Tamil Nadu districts...'}</span>
                       </div>
                     ) : districtsError ? (
-                      <div className="w-full rounded-xl border border-red-200 dark:border-red-800/60 bg-red-50 dark:bg-red-950/30 p-2.5 text-xs text-red-700 dark:text-red-300 flex items-center justify-between gap-2">
+                      <div className="w-full rounded-xl border border-red-300 dark:border-red-800/60 bg-red-50/90 dark:bg-red-950/30 p-2.5 text-xs text-red-700 dark:text-red-300 flex items-center justify-between gap-2">
                         <span>{districtsError}</span>
                         <button
                           type="button"
                           onClick={fetchDistricts}
-                          className="shrink-0 text-[11px] px-2.5 py-1 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg flex items-center gap-1 transition-colors cursor-pointer"
+                          className="shrink-0 text-[11px] px-2.5 py-1 bg-[#561C24] hover:bg-[#6D2932] text-[#E8D8C4] font-bold rounded-lg flex items-center gap-1 transition-colors cursor-pointer"
                         >
                           <RefreshCw className="w-3 h-3" /> {language === 'ta' ? 'மீண்டும் முயல்க' : 'Retry'}
                         </button>
                       </div>
                     ) : activeDistricts.length === 0 ? (
-                      <div className="w-full rounded-xl border border-amber-200 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/30 p-3 text-xs text-amber-800 dark:text-amber-200 flex items-center justify-between gap-2">
+                      <div className="w-full rounded-xl border border-[#C7B7A3] dark:border-[#6D2932] bg-[#E8D8C4] dark:bg-[#3a1218] p-3 text-xs text-[#561C24] dark:text-[#E8D8C4] flex items-center justify-between gap-2">
                         <span>
                           {language === 'ta'
                             ? 'தற்போது செயலில் உள்ள மாவட்டங்கள் எதுவும் இல்லை. நிர்வாகியைத் தொடர்பு கொள்ளவும்.'
@@ -545,7 +557,7 @@ export const RegisterPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={fetchDistricts}
-                          className="shrink-0 text-[11px] px-2.5 py-1 bg-sunset-500 hover:bg-sunset-600 text-white font-bold rounded-lg flex items-center gap-1 cursor-pointer"
+                          className="shrink-0 text-[11px] px-2.5 py-1 bg-[#561C24] hover:bg-[#6D2932] text-[#E8D8C4] font-bold rounded-lg flex items-center gap-1 cursor-pointer"
                         >
                           <RefreshCw className="w-3 h-3" /> {language === 'ta' ? 'புதுப்பி' : 'Refresh'}
                         </button>
@@ -674,28 +686,42 @@ export const RegisterPage: React.FC = () => {
                     )}
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <Input
-                      label={language === 'ta' ? 'நகரம் / பகுதி' : 'Town / Area'}
-                      placeholder="e.g. Salem / Kanchipuram"
-                      required
-                      value={city}
-                      onChange={(e) => {
-                        setCity(e.target.value);
-                        setCityEdited(true);
-                      }}
-                    />
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                    <div className="sm:col-span-4">
+                      <Input
+                        label={language === 'ta' ? 'கட்டிட எண்' : 'Building Number'}
+                        placeholder="e.g. 14/2A"
+                        required
+                        value={buildingNumber}
+                        onChange={(e) => setBuildingNumber(e.target.value)}
+                      />
+                    </div>
 
-                    <Input
-                      label={t('common.pincode', 'PIN Code')}
-                      placeholder="e.g. 636001"
-                      required
-                      value={pincode}
-                      onChange={(e) => {
-                        setPincode(e.target.value);
-                        setPincodeEdited(true);
-                      }}
-                    />
+                    <div className="sm:col-span-5">
+                      <Input
+                        label={language === 'ta' ? 'நகரம் / பகுதி' : 'Town / Area'}
+                        placeholder="e.g. Salem / Kanchipuram"
+                        required
+                        value={city}
+                        onChange={(e) => {
+                          setCity(e.target.value);
+                          setCityEdited(true);
+                        }}
+                      />
+                    </div>
+
+                    <div className="sm:col-span-3">
+                      <Input
+                        label={t('common.pincode', 'PIN Code')}
+                        placeholder="e.g. 636001"
+                        required
+                        value={pincode}
+                        onChange={(e) => {
+                          setPincode(e.target.value);
+                          setPincodeEdited(true);
+                        }}
+                      />
+                    </div>
                   </div>
                 </div>
 
